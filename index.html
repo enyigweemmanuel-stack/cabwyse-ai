@@ -45,6 +45,43 @@ if(/who is driving|driver of|driver.*cab|cab.*driver/.test(s)){let cab=s.match(/
 if(/how many|fleet summary|summary|total vehicles|dashboard/.test(s)){let counts=['Available','On trip','Under maintenance'].map(st=>`${vehicles.filter(v=>v.status===st).length} ${st.toLowerCase()}`).join(', ');return `<p>The sample directory contains <strong>${vehicles.length} vehicles</strong>: ${counts}.</p><p>These are illustrative records, not live fleet figures.</p>`}
 if(/hello|hi\b|good morning|good afternoon|good evening/.test(s))return `Hello! What fleet task can I help you with? You can search by registration, chassis or cab number, or ask about incident reporting and safety procedures.`;
 return `<p>I can help with vehicle lookups, fleet availability, maintenance status, incident reporting and basic safety guidance.</p><p>Try a specific question such as <strong>“Find vehicle ABC-204-KD”</strong> or <strong>“How do I report a breakdown?”</strong></p><p><em>This prototype uses guided demo logic. A production version can connect to a secure AI model and an authorised fleet database.</em></p>`}
-function ask(q){if(!q.trim())return;addMsg(q,'user');input.value='';const t=document.createElement('div');t.className='msg';t.id='typing';t.innerHTML='<div class="mini">✦</div><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';messages.appendChild(t);messages.scrollTop=messages.scrollHeight;setTimeout(()=>{t.remove();addMsg(reply(q),'bot',true)},420)}
-document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
-</script></body></html>
+async function ask(q) {
+  if (!q.trim()) return;
+
+  addMsg(q, 'user');
+  input.value = '';
+
+  const t = document.createElement('div');
+  t.className = 'msg';
+  t.innerHTML = '<div class="mini">✦</div><div class="bubble">Cabwyse AI is thinking...</div>';
+  messages.appendChild(t);
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch(
+      'https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev/api/chat',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: q })
+      }
+    );
+
+    const data = await response.json();
+    t.remove();
+
+    if (!response.ok) {
+      addMsg(data.error || 'Sorry, something went wrong.');
+      return;
+    }
+
+    addMsg(data.reply || 'I could not generate a response.');
+
+  } catch (error) {
+    t.remove();
+    addMsg('Unable to connect to Cabwyse AI. Please try again.');
+  }
+}
+document.getElementById('chatForm').addEventListener('submit',e=>{
