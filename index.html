@@ -84,4 +84,10 @@ async function ask(q) {
     addMsg('Unable to connect to Cabwyse AI. Please try again.');
   }
 }
-document.getElementById('chatForm').addEventListener('submit',e=>{
+document.getElementById('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  ask(input.value);
+});
+</script>
+</body>
+</html>
