@@ -19,7 +19,7 @@
 --white:#fff;
 --green:#16845b;
 --red:#c74747;
---shadow:0 12px 35px rgba(16,36,58,.09);
+--shadow:0 12px 35px rgba(16,36,58,.09)
 }
 
 *{box-sizing:border-box}
@@ -48,27 +48,28 @@ flex-direction:column
 .brand{
 display:flex;
 align-items:center;
-gap:12px;
+gap:11px;
 padding:3px 7px 30px
 }
 
+/* CABWYSE LOGO - REDUCED SIZE */
 .brandmark{
-width:48px;
-height:48px;
-border-radius:12px;
+width:34px;
+height:34px;
+border-radius:8px;
 background:#fff;
 display:grid;
 place-items:center;
 overflow:hidden;
 flex-shrink:0;
-box-shadow:0 4px 14px rgba(0,0,0,.18)
+box-shadow:0 4px 14px rgba(0,0,0,.15)
 }
 
 .brandmark img{
 width:100%;
 height:100%;
 object-fit:contain;
-padding:3px
+padding:2px
 }
 
 .brand strong{
@@ -501,29 +502,8 @@ font-size:10px;
 margin:17px 0
 }
 
-.typing{
-display:inline-flex;
-gap:4px
-}
-
-.typing i{
-width:5px;
-height:5px;
-border-radius:50%;
-background:#8293a3;
-animation:pulse .8s infinite alternate
-}
-
-.typing i:nth-child(2){animation-delay:.2s}
-.typing i:nth-child(3){animation-delay:.4s}
-
 @keyframes pulse{
 to{opacity:.25;transform:translateY(-3px)}
-}
-
-button:focus-visible,input:focus-visible{
-outline:2px solid var(--orange);
-outline-offset:2px
 }
 
 @media(max-width:950px){
@@ -658,22 +638,27 @@ Fictional demonstration records only.<br><br>
 <div class="panel">
 <h3>Try a quick action</h3>
 <div class="quick">
+
 <button onclick="ask('Show all vehicles that are available')">
 <b>▣ Vehicle availability</b>
 Find available demo vehicles
 </button>
+
 <button onclick="ask('Show vehicles under maintenance')">
 <b>⚙ Maintenance status</b>
 View maintenance records
 </button>
+
 <button onclick="ask('What information should an incident report contain?')">
 <b>⚠ Incident checklist</b>
 Prepare an incident report
 </button>
+
 <button onclick="ask('Give me a fleet safety reminder')">
 <b>✓ Safety reminder</b>
 Review a practical safety tip
 </button>
+
 </div>
 </div>
 
@@ -719,127 +704,12 @@ return String(s).replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
-function addMsg(text,who='bot',html=false){
+function addMsg(text,who='bot'){
 const d=document.createElement('div');
 d.className='msg '+(who==='user'?'user':'');
-d.innerHTML=`<div class="mini">${who==='user'?'U':'✦'}</div><div class="bubble">${html?text:esc(text).replace(/\n/g,'<br>')}</div>`;
+d.innerHTML=`<div class="mini">${who==='user'?'U':'✦'}</div><div class="bubble">${esc(text).replace(/\n/g,'<br>')}</div>`;
 messages.appendChild(d);
 messages.scrollTop=messages.scrollHeight;
-}
-
-function vehicleCard(v){
-let cls=v.status==='Under maintenance'?'warn':'';
-return `<div class="vehicle">
-<div class="vehiclehead">
-<span>${esc(v.reg)} · Cab ${esc(v.cab)}</span>
-<span class="pill ${cls}">${esc(v.status)}</span>
-</div>
-<div class="vehiclegrid">
-<div class="field"><label>Vehicle</label><span>${esc(v.type)}</span></div>
-<div class="field"><label>Assigned driver</label><span>${esc(v.driver)}</span></div>
-<div class="field"><label>Chassis number</label><span>${esc(v.chassis)}</span></div>
-<div class="field"><label>Current location</label><span>${esc(v.location)}</span></div>
-<div class="field"><label>Driver contact (demo)</label><span>${esc(v.phone)}</span></div>
-<div class="field"><label>Business unit</label><span>${esc(v.unit)}</span></div>
-</div>
-</div>`;
-}
-
-function reply(q){
-const s=q.toLowerCase();
-let found=vehicles.find(v=>[v.reg,v.chassis,v.cab].some(x=>s.includes(x.toLowerCase())));
-
-if(found)
-return `<p>I found a matching vehicle in the sample fleet directory:</p>${vehicleCard(found)}<p><em>Demo record only. Confirm details through your authorised fleet system before taking action.</em></p>`;
-
-if(/available|free vehicle|idle/.test(s)){
-let a=vehicles.filter(v=>v.status==='Available');
-return `<p>There are <strong>${a.length} available vehicles</strong> in the fictional dataset:</p>${a.map(vehicleCard).join('')}`;
-}
-
-if(/maintenance|workshop|repair/.test(s)){
-let a=vehicles.filter(v=>v.status==='Under maintenance');
-return `<p><strong>${a.length} vehicle</strong> currently has a maintenance status in this sample:</p>${a.map(vehicleCard).join('')}<p>Check the workshop job card and obtain maintenance clearance before dispatch.</p>`;
-}
-
-if(/on trip|on journey|en route|travel/.test(s)){
-let a=vehicles.filter(v=>v.status==='On trip');
-return `<p>These sample vehicles are currently marked <strong>On trip</strong>:</p>${a.map(vehicleCard).join('')}`;
-}
-
-if(/breakdown|fault|mechanical/.test(s)){
-return `<p><strong>Breakdown reporting guide</strong></p>
-<ol>
-<li>Move the vehicle to a safe location if it can be done safely; switch on hazard lights and use warning triangles where appropriate.</li>
-<li>Inform the fleet controller or designated supervisor immediately.</li>
-<li>Share the vehicle registration, driver name, precise location, time and nature of the fault.</li>
-<li>Do not attempt repairs beyond your training or expose yourself to traffic hazards.</li>
-<li>Follow the approved recovery and maintenance process; document the incident and repair outcome.</li>
-</ol>
-<p>For an urgent safety risk, contact local emergency services and your organisation's emergency contact process.</p>`;
-}
-
-if(/accident|collision|crash/.test(s)){
-return `<p><strong>Accident response – immediate checklist</strong></p>
-<ol>
-<li>Stop safely, secure the scene where possible and switch on hazard lights.</li>
-<li>Check for injuries and request emergency medical assistance when needed.</li>
-<li>Do not put yourself or others at further risk. Avoid moving injured persons unless there is immediate danger.</li>
-<li>Notify the fleet supervisor and follow the organisation's incident escalation procedure.</li>
-<li>Record the location, time, vehicle details, people involved, witnesses and photographs only when safe and lawful.</li>
-<li>Do not admit liability or speculate about cause; provide factual information through the proper reporting channel.</li>
-</ol>
-<p><strong>Would you like a report template?</strong> Ask: “What should an incident report contain?”</p>`;
-}
-
-if(/incident report|report contain|report template|incident checklist/.test(s)){
-return `<p><strong>Fleet incident report – information checklist</strong></p>
-<ul>
-<li>Incident reference number and date/time</li>
-<li>Exact location and route</li>
-<li>Vehicle registration, chassis/cab number and assigned driver</li>
-<li>Incident type and factual description</li>
-<li>Injuries, damage and immediate hazards</li>
-<li>Other parties and witness contact details, where appropriate</li>
-<li>Actions taken, persons notified and response time</li>
-<li>Photographs or supporting documents, if safely obtained</li>
-<li>Supervisor review and corrective/preventive actions</li>
-</ul>
-<p>Use your organisation's approved form and escalation process for formal reporting.</p>`;
-}
-
-if(/safety reminder|safety tip|safe driving/.test(s)){
-return `<p><strong>Fleet safety reminder</strong></p>
-<ul>
-<li>Complete the pre-trip inspection before departure.</li>
-<li>Check tyres, lights, brakes, mirrors and required safety equipment.</li>
-<li>Wear the seat belt and obey speed limits.</li>
-<li>Never use a handheld phone while driving.</li>
-<li>Stop in a safe place and report defects; never operate an unsafe vehicle.</li>
-<li>For CNG vehicles, follow the approved inspection and refuelling procedures and never interfere with gas-system components.</li>
-</ul>`;
-}
-
-if(/who is driving|driver of|driver.*cab|cab.*driver/.test(s)){
-let cab=s.match(/\b\d{2,4}[a-z]?\b/i);
-if(cab){
-let v=vehicles.find(x=>x.cab.toLowerCase()===cab[0].toLowerCase());
-if(v)
-return `<p>Cab ${esc(v.cab)} is assigned to <strong>${esc(v.driver)}</strong> in this sample dataset.</p>${vehicleCard(v)}`;
-}
-}
-
-if(/how many|fleet summary|summary|total vehicles|dashboard/.test(s)){
-let counts=['Available','On trip','Under maintenance'].map(st=>`${vehicles.filter(v=>v.status===st).length} ${st.toLowerCase()}`).join(', ');
-return `<p>The sample directory contains <strong>${vehicles.length} vehicles</strong>: ${counts}.</p><p>These are illustrative records, not live fleet figures.</p>`;
-}
-
-if(/hello|hi\b|good morning|good afternoon|good evening/.test(s))
-return `Hello! What fleet task can I help you with? You can search by registration, chassis or cab number, or ask about incident reporting and safety procedures.`;
-
-return `<p>I can help with vehicle lookups, fleet availability, maintenance status, incident reporting and basic safety guidance.</p>
-<p>Try a specific question such as <strong>“Find vehicle ABC-204-KD”</strong> or <strong>“How do I report a breakdown?”</strong></p>
-<p><em>This prototype uses AI-powered responses through Cloudflare Workers AI and fictional fleet records.</em></p>`;
 }
 
 async function ask(q){
