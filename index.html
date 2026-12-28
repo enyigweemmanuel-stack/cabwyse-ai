@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243a">
-<title>Cabwyse AI | Intelligent Fleet Assistant</title>
+<title>Cabwyse AI | Fleet Intelligence</title>
 
 <style>
 :root{
@@ -21,1568 +21,971 @@
 --red:#c74747;
 --shadow:0 12px 35px rgba(16,36,58,.09)
 }
-
 *{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 
-body{
-margin:0;
-background:var(--bg);
-font-family:Inter,Segoe UI,Arial,sans-serif;
-color:var(--ink)
+/* LOGIN */
+.login-screen{
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:20px;background:linear-gradient(135deg,#10243a,#183752)
 }
-
-.app{
-min-height:100vh;
-display:grid;
-grid-template-columns:250px 1fr
+.login-card{
+width:100%;max-width:420px;background:white;border-radius:18px;
+padding:35px;box-shadow:0 25px 70px rgba(0,0,0,.25)
 }
+.login-brand{text-align:center;margin-bottom:27px}
+.login-brand img{width:75px;height:75px;object-fit:contain}
+.login-brand h1{font-size:23px;color:var(--navy);margin:10px 0 4px}
+.login-brand p{font-size:10px;letter-spacing:2px;color:var(--muted);margin:0}
+.login-card h2{font-size:18px;color:var(--navy);margin:0 0 7px}
+.login-description{font-size:12px;color:var(--muted);margin:0 0 23px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:700;color:#526477;margin-bottom:7px}
+.field input{
+width:100%;padding:13px;border:1px solid var(--line);
+border-radius:9px;font-size:13px;outline:none
+}
+.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #fff0e1}
+.login-button{
+width:100%;padding:14px;border:0;border-radius:9px;
+background:var(--orange);color:white;font-size:13px;font-weight:800
+}
+.login-button:hover{background:#df7919}
+.login-button:disabled{opacity:.6;cursor:wait}
+.login-error{
+background:#fff0f0;color:var(--red);border:1px solid #f4d0d0;
+padding:11px;border-radius:8px;font-size:11px;margin-bottom:15px;line-height:1.5
+}
+.login-foot{text-align:center;color:#9aa6b2;font-size:10px;margin-top:22px}
 
+/* APPLICATION */
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
 .sidebar{
-background:linear-gradient(180deg,#10243a,#142e47);
-color:#fff;
-padding:25px 18px;
-display:flex;
-flex-direction:column
+background:linear-gradient(180deg,#10243a,#142e47);color:#fff;
+padding:24px 17px;display:flex;flex-direction:column
 }
-
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-padding:3px 7px 30px
-}
-
+.brand{display:flex;align-items:center;gap:10px;padding:3px 7px 28px}
 .brandmark{
-width:34px;
-height:34px;
-border-radius:8px;
-background:#fff;
-display:grid;
-place-items:center;
-overflow:hidden;
-flex-shrink:0;
-box-shadow:0 4px 14px rgba(0,0,0,.15)
+width:36px;height:36px;border-radius:8px;background:white;
+display:grid;place-items:center;overflow:hidden;flex-shrink:0
 }
-
-.brandmark img{
-width:100%;
-height:100%;
-object-fit:contain;
-padding:2px
-}
-
-.brand strong{
-font-size:19px;
-letter-spacing:.5px
-}
-
-.brand small{
-display:block;
-color:#b7c5d2;
-font-size:10px;
-letter-spacing:1.5px;
-margin-top:3px
-}
-
-.navlabel{
-font-size:10px;
-color:#8298ac;
-letter-spacing:1.5px;
-margin:8px 9px 10px
-}
-
+.brandmark img{width:100%;height:100%;object-fit:contain;padding:2px}
+.brand strong{font-size:17px;letter-spacing:.5px}
+.brand small{display:block;color:#b7c5d2;font-size:9px;letter-spacing:1.4px;margin-top:3px}
+.navlabel{font-size:10px;color:#8298ac;letter-spacing:1.5px;margin:8px 9px 10px}
 .navitem{
-width:100%;
-border:0;
-background:transparent;
-padding:12px;
-border-radius:9px;
-color:#d5e0e9;
-font-size:13px;
-margin:3px 0;
-display:flex;
-gap:11px;
-align-items:center;
-text-align:left;
-cursor:pointer;
-font-family:inherit
+width:100%;border:0;background:transparent;padding:12px;
+border-radius:9px;color:#d5e0e9;font-size:12px;margin:3px 0;
+display:flex;gap:11px;align-items:center;text-align:left
 }
-
 .navitem:hover{background:#1d3b55}
-
-.navitem.active{
-background:#25445f;
-color:#fff;
-border-left:3px solid var(--orange)
-}
-
-.navitem span{
-font-size:16px;
-width:18px
-}
-
+.navitem.active{background:#25445f;color:white;border-left:3px solid var(--orange)}
+.navitem span{font-size:16px;width:18px}
 .sidefoot{
-margin-top:auto;
-border-top:1px solid #31506a;
-padding:17px 8px 0;
-color:#9eb0c0;
-font-size:11px;
-line-height:1.6
+margin-top:auto;border-top:1px solid #31506a;padding:16px 8px 0;
+color:#9eb0c0;font-size:10px;line-height:1.7
 }
-
-.main{
-padding:25px 32px;
-max-width:1500px;
-width:100%;
-margin:auto;
-min-width:0
-}
-
-.topbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:24px
-}
-
-.eyebrow{
-color:var(--orange);
-font-size:11px;
-font-weight:800;
-letter-spacing:1.7px
-}
-
-.topbar h1{
-font-size:25px;
-margin:5px 0 0;
-color:var(--navy)
-}
-
-.profile{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:12px;
-color:var(--muted)
-}
-
+.main{padding:25px 30px;max-width:1550px;width:100%;margin:auto;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;gap:12px}
+.eyebrow{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:1.7px}
+.topbar h1{font-size:24px;margin:5px 0 0;color:var(--navy)}
+.profile{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
 .avatar{
-width:35px;
-height:35px;
-border-radius:50%;
-display:grid;
-place-items:center;
-background:#e6edf4;
-color:var(--navy);
-font-weight:800
+width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+background:#e6edf4;color:var(--navy);font-weight:800
 }
-
-.layout{
-display:grid;
-grid-template-columns:minmax(0,1fr) 280px;
-gap:20px;
-align-items:start
+.profile b{color:var(--navy)}
+.logout{
+border:1px solid #dce4ec;background:white;color:var(--navy);
+padding:9px 12px;border-radius:8px;font-size:11px;font-weight:700
 }
-
-.chatcard,.panel,.stat,.directory-card{
-background:var(--white);
-border:1px solid var(--line);
-border-radius:15px;
+.logout:hover{border-color:var(--orange);color:#bd6815}
+.content-card,.panel,.stat{
+background:white;border:1px solid var(--line);border-radius:14px;
 box-shadow:var(--shadow)
 }
 
-.chatcard{
-overflow:hidden;
-display:flex;
-flex-direction:column;
-min-height:680px
-}
-
+/* CHAT */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.chatcard{overflow:hidden;display:flex;flex-direction:column;min-height:650px}
 .chathead{
-padding:17px 20px;
-border-bottom:1px solid var(--line);
-display:flex;
-align-items:center;
-justify-content:space-between
+padding:16px 19px;border-bottom:1px solid var(--line);
+display:flex;align-items:center;justify-content:space-between
 }
-
-.botid{
-display:flex;
-align-items:center;
-gap:11px
-}
-
+.botid{display:flex;align-items:center;gap:10px}
 .boticon{
-width:42px;
-height:42px;
-border-radius:13px;
-background:#fff1e4;
-color:#d87516;
-display:grid;
-place-items:center;
-font-size:23px;
-font-weight:800
+width:40px;height:40px;border-radius:12px;background:#fff1e4;
+color:#d87516;display:grid;place-items:center;font-size:22px;font-weight:800
 }
-
-.botid strong{
-display:block;
-color:var(--navy);
-font-size:14px
-}
-
-.botid small{
-color:var(--muted);
-font-size:11px
-}
-
-.online{
-font-size:10px;
-color:var(--green);
-font-weight:700
-}
-
+.botid strong{display:block;color:var(--navy);font-size:13px}
+.botid small{color:var(--muted);font-size:10px}
+.online{font-size:10px;color:var(--green);font-weight:700}
 .online:before{
-content:'';
-display:inline-block;
-width:7px;
-height:7px;
-border-radius:50%;
-background:#25ae79;
-margin-right:6px
+content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
+background:#25ae79;margin-right:6px
 }
-
-.demo{
-font-size:10px;
-color:#a65d13;
-background:#fff4e8;
-border:1px solid #f8dfc2;
-padding:6px 9px;
-border-radius:20px;
-font-weight:700
-}
-
 .messages{
-padding:22px;
-overflow-y:auto;
-flex:1;
-max-height:480px;
+padding:20px;overflow-y:auto;flex:1;max-height:470px;
 background:linear-gradient(#fff,#fbfcfe)
 }
-
-.msg{
-display:flex;
-gap:9px;
-margin:0 0 18px;
-align-items:flex-start
-}
-
+.msg{display:flex;gap:9px;margin:0 0 17px;align-items:flex-start}
 .msg.user{flex-direction:row-reverse}
-
 .mini{
-width:28px;
-height:28px;
-border-radius:9px;
-background:#fff0e0;
-color:#c96c10;
-display:grid;
-place-items:center;
-font-size:13px;
-flex-shrink:0
+width:28px;height:28px;border-radius:9px;background:#fff0e0;
+color:#c96c10;display:grid;place-items:center;font-size:12px;flex-shrink:0
 }
-
-.user .mini{
-background:#e7edf5;
-color:var(--navy)
-}
-
+.user .mini{background:#e7edf5;color:var(--navy)}
 .bubble{
-max-width:min(80%,620px);
-padding:12px 14px;
-border-radius:4px 13px 13px 13px;
-background:#f0f4f8;
-font-size:13px;
-line-height:1.55;
-color:#293747
-}
-
-.user .bubble{
-background:var(--navy2);
-color:#fff;
-border-radius:13px 4px 13px 13px
-}
-
-.bubble p{margin:0 0 8px}
-.bubble p:last-child{margin-bottom:0}
-.bubble ul,.bubble ol{margin:6px 0 0;padding-left:18px}
-.bubble li{margin:3px 0}
-.bubble strong{color:var(--navy)}
-.user .bubble strong{color:#fff}
-
-.suggestions{
-padding:0 20px 12px;
-display:flex;
-gap:7px;
-flex-wrap:wrap
-}
-
-.suggestions button{
-border:1px solid #dce5ed;
-background:#fff;
-color:#44576a;
-padding:8px 10px;
-border-radius:20px;
-font-size:10px;
-cursor:pointer
-}
-
-.suggestions button:hover{
-border-color:var(--orange);
-color:#b75f0a
-}
-
-.composer{
-border-top:1px solid var(--line);
-padding:15px 18px;
-display:flex;
-gap:10px;
-background:#fff
-}
-
-.composer input{
-flex:1;
-border:1px solid #dce4ec;
-border-radius:10px;
-padding:13px 14px;
-font-size:13px;
-outline:none;
-min-width:0
-}
-
-.composer input:focus{
-border-color:#e99a4d;
-box-shadow:0 0 0 3px #fff0e1
-}
-
-.send{
-border:0;
-background:var(--orange);
-color:#fff;
-border-radius:10px;
-padding:0 19px;
-font-weight:800;
-cursor:pointer
-}
-
-.send:hover{background:#df7919}
-
-.right{
-display:flex;
-flex-direction:column;
-gap:14px
-}
-
-.panel{padding:17px}
-
-.panel h3{
-font-size:13px;
-color:var(--navy);
-margin:0 0 13px
-}
-
-.statgrid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px
-}
-
-.stat{
-padding:13px;
-box-shadow:none
-}
-
-.stat strong{
-display:block;
-font-size:22px;
-color:var(--navy)
-}
-
-.stat span{
-font-size:10px;
-color:var(--muted)
-}
-
-.quick{
-display:flex;
-flex-direction:column;
-gap:7px
-}
-
-.quick button{
-background:#f8fafc;
-border:1px solid #e8edf2;
-border-radius:9px;
-padding:10px;
-text-align:left;
-color:#35485a;
-font-size:11px;
-cursor:pointer
-}
-
-.quick button:hover{
-background:#fff5e9;
-border-color:#f5d4b2
-}
-
-.quick b{
-display:block;
-color:var(--navy);
-font-size:11px;
-margin-bottom:3px
-}
-
-.notice{
-font-size:10px;
-color:#788797;
-line-height:1.7;
-background:#f7f9fb;
-border-radius:9px;
-padding:11px
-}
-
-.footer{
-text-align:center;
-color:#9aa6b2;
-font-size:10px;
-margin:17px 0
-}
-
-/* VEHICLE DIRECTORY */
-
-.directory-view{display:none}
-
-.directory-heading{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:15px;
-margin-bottom:18px
-}
-
-.directory-heading h2{
-color:var(--navy);
-font-size:20px;
-margin:0 0 6px
-}
-
-.directory-heading p{
-color:var(--muted);
-font-size:12px;
-margin:0;
-line-height:1.5
-}
-
-.directory-badge{
-background:#fff4e8;
-color:#a65d13;
-border:1px solid #f8dfc2;
-padding:7px 10px;
-border-radius:20px;
-font-size:10px;
-font-weight:800;
-white-space:nowrap
-}
-
-.directory-stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin-bottom:16px
-}
-
-.directory-stat{
-background:#fff;
-border:1px solid var(--line);
-border-radius:12px;
-padding:14px;
-box-shadow:var(--shadow)
-}
-
-.directory-stat strong{
-display:block;
-font-size:21px;
-color:var(--navy)
-}
-
-.directory-stat span{
-font-size:10px;
-color:var(--muted)
-}
-
-.directory-card{
-padding:17px;
-min-width:0
-}
-
-.directory-toolbar{
-display:grid;
-grid-template-columns:minmax(180px,1fr) 190px 190px;
-gap:10px;
-margin-bottom:15px
-}
-
-.directory-toolbar input,
-.directory-toolbar select{
-width:100%;
-padding:12px;
-border:1px solid #dce4ec;
-border-radius:9px;
-font-size:12px;
-background:#fff;
-color:var(--ink);
-outline:none;
-min-width:0
-}
-
-.directory-toolbar input:focus,
-.directory-toolbar select:focus{
-border-color:var(--orange);
-box-shadow:0 0 0 3px #fff0e1
-}
-
-.directory-table-wrap{
-width:100%;
-overflow-x:auto;
-border:1px solid var(--line);
-border-radius:10px
-}
-
-.directory-table{
-width:100%;
-border-collapse:collapse;
-min-width:850px;
-font-size:11px
-}
-
-.directory-table th{
-background:#f5f8fb;
-color:#617184;
-font-size:9px;
-letter-spacing:.5px;
-text-transform:uppercase;
-text-align:left;
-padding:13px 11px;
-white-space:nowrap
-}
-
-.directory-table td{
-padding:13px 11px;
-border-top:1px solid #edf0f4;
-color:#394b5d;
-white-space:nowrap
-}
-
-.directory-table tbody tr{
-cursor:pointer;
-transition:background .15s
-}
-
-.directory-table tbody tr:hover{
-background:#fff8f0
-}
-
-.directory-table tbody tr.selected{
-background:#fff2e4
-}
-
-.truck-number{
-font-weight:800;
-color:var(--navy)
-}
-
-.view-link{
-color:#c76b13;
-font-weight:800;
-font-size:10px
-}
-
-.directory-empty{
-text-align:center;
-padding:35px 15px;
-color:var(--muted);
-font-size:12px
-}
-
-.directory-bottom{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-top:14px;
-font-size:11px;
-color:var(--muted)
-}
-
-.pagination{
-display:flex;
-gap:6px;
-align-items:center
-}
-
-.pagination button{
-border:1px solid var(--line);
-background:#fff;
-border-radius:7px;
-padding:7px 10px;
-cursor:pointer;
-color:var(--navy);
-font-size:11px
-}
-
-.pagination button:disabled{
-opacity:.4;
-cursor:not-allowed
-}
-
-.vehicle-details{
-margin-top:17px;
-display:none;
-border:1px solid #dce5ed;
-border-radius:12px;
-overflow:hidden;
-background:#fff
-}
-
-.details-header{
-background:var(--navy);
-color:#fff;
-padding:16px 18px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px
-}
-
-.details-header h3{
-margin:0 0 4px;
-font-size:14px
-}
-
-.details-header p{
-margin:0;
-font-size:10px;
-color:#c4d1dd
-}
-
-.close-details{
-background:transparent;
-border:1px solid #6b8298;
-color:#fff;
-border-radius:7px;
-padding:7px 10px;
-cursor:pointer;
-font-size:11px
-}
-
-.details-content{padding:17px}
-
-.details-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:12px
-}
-
-.detail-field{
-padding:11px;
-background:#f7f9fb;
-border-radius:8px;
-min-width:0
-}
-
-.detail-field label{
-display:block;
-font-size:9px;
-color:#8290a0;
-text-transform:uppercase;
-letter-spacing:.5px;
-margin-bottom:5px
-}
-
-.detail-field strong{
-font-size:11px;
-color:var(--navy);
+max-width:min(82%,650px);padding:12px 14px;border-radius:4px 13px 13px 13px;
+background:#f0f4f8;font-size:12px;line-height:1.6;color:#293747;
 overflow-wrap:anywhere
 }
-
-.phone-field{
-background:#fff4e8;
-border:1px solid #f8dfc2
+.user .bubble{background:var(--navy2);color:white;border-radius:13px 4px 13px 13px}
+.bubble p{margin:0 0 8px}
+.bubble p:last-child{margin-bottom:0}
+.suggestions{padding:0 18px 12px;display:flex;gap:7px;flex-wrap:wrap}
+.suggestions button{
+border:1px solid #dce5ed;background:white;color:#44576a;
+padding:8px 10px;border-radius:20px;font-size:10px
 }
-
-.details-note{
-font-size:10px;
-color:var(--muted);
-line-height:1.6;
-margin:13px 0 0
+.suggestions button:hover{border-color:var(--orange);color:#b75f0a}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px;background:white}
+.composer input{
+flex:1;border:1px solid #dce4ec;border-radius:9px;
+padding:12px;font-size:12px;outline:none;min-width:0
 }
-
-@keyframes pulse{
-to{opacity:.25;transform:translateY(-3px)}
+.composer input:focus{border-color:var(--orange)}
+.send{border:0;background:var(--orange);color:white;border-radius:9px;padding:0 18px;font-weight:800}
+.right{display:flex;flex-direction:column;gap:13px}
+.panel{padding:16px}
+.panel h3{font-size:12px;color:var(--navy);margin:0 0 12px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:13px;box-shadow:none}
+.stat strong{display:block;font-size:21px;color:var(--navy)}
+.stat span{font-size:10px;color:var(--muted)}
+.quick{display:flex;flex-direction:column;gap:7px}
+.quick button{
+background:#f8fafc;border:1px solid #e8edf2;border-radius:8px;
+padding:10px;text-align:left;color:#35485a;font-size:10px
 }
+.quick button:hover{background:#fff5e9;border-color:#f5d4b2}
+.quick b{display:block;color:var(--navy);font-size:11px;margin-bottom:3px}
+.notice{font-size:10px;color:#788797;line-height:1.7;background:#f7f9fb;border-radius:8px;padding:11px}
 
-@media(max-width:1100px){
-.directory-toolbar{
-grid-template-columns:1fr 1fr
+/* DIRECTORY */
+.directory-view{display:none}
+.directory-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:17px}
+.directory-heading h2{color:var(--navy);font-size:20px;margin:0 0 6px}
+.directory-heading p{color:var(--muted);font-size:11px;margin:0;line-height:1.5}
+.directory-badge{
+background:#e9f8f1;color:var(--green);border:1px solid #ccebdc;
+padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800
 }
+.directory-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:15px}
+.directory-stat{background:white;border:1px solid var(--line);border-radius:11px;padding:13px;box-shadow:var(--shadow)}
+.directory-stat strong{display:block;font-size:21px;color:var(--navy)}
+.directory-stat span{font-size:10px;color:var(--muted)}
+.directory-card{padding:16px;min-width:0}
+.directory-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 190px 190px;gap:9px;margin-bottom:14px}
+.directory-toolbar input,.directory-toolbar select{
+width:100%;padding:11px;border:1px solid #dce4ec;border-radius:8px;
+font-size:11px;background:white;color:var(--ink);outline:none;min-width:0
+}
+.directory-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.directory-table{width:100%;border-collapse:collapse;min-width:850px;font-size:10px}
+.directory-table th{
+background:#f5f8fb;color:#617184;font-size:9px;letter-spacing:.4px;
+text-transform:uppercase;text-align:left;padding:12px 10px;white-space:nowrap
+}
+.directory-table td{padding:12px 10px;border-top:1px solid #edf0f4;color:#394b5d;white-space:nowrap}
+.directory-table tbody tr{cursor:pointer}
+.directory-table tbody tr:hover{background:#fff8f0}
+.truck-number{font-weight:800;color:var(--navy)}
+.view-link{color:#c76b13;font-weight:800;font-size:10px}
+.directory-empty{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.directory-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;font-size:10px;color:var(--muted)}
+.pagination{display:flex;gap:6px;align-items:center}
+.pagination button{
+border:1px solid var(--line);background:white;border-radius:7px;
+padding:7px 10px;color:var(--navy);font-size:10px
+}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+.vehicle-details{margin-top:16px;display:none;border:1px solid #dce5ed;border-radius:11px;overflow:hidden;background:white}
+.details-header{background:var(--navy);color:white;padding:14px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.details-header h3{margin:0 0 4px;font-size:13px}
+.details-header p{margin:0;font-size:10px;color:#c4d1dd}
+.close-details{background:transparent;border:1px solid #6b8298;color:white;border-radius:7px;padding:7px 10px;font-size:10px}
+.details-content{padding:15px}
+.details-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.detail-field{padding:10px;background:#f7f9fb;border-radius:8px;min-width:0}
+.detail-field label{display:block;font-size:9px;color:#8290a0;text-transform:uppercase;margin-bottom:5px}
+.detail-field strong{font-size:10px;color:var(--navy);overflow-wrap:anywhere}
+.phone-field{background:#fff4e8;border:1px solid #f8dfc2}
+.footer{text-align:center;color:#9aa6b2;font-size:10px;margin:17px 0}
+.loading{color:var(--muted);font-size:11px;padding:20px;text-align:center}
+@media(max-width:1050px){
+.layout{grid-template-columns:1fr}
+.right{display:grid;grid-template-columns:1fr 1fr}
+.directory-toolbar{grid-template-columns:1fr 1fr}
 .directory-toolbar input{grid-column:1/-1}
 .details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-@media(max-width:950px){
+@media(max-width:850px){
 .app{grid-template-columns:1fr}
 .sidebar{display:none}
-.main{padding:18px 14px}
-.layout{grid-template-columns:1fr}
-.right{display:grid;grid-template-columns:1fr 1fr}
-.chatcard{min-height:620px}
-.messages{max-height:430px}
+.main{padding:17px 13px}
+.chatcard{min-height:600px}
+.messages{max-height:420px}
 }
-
 @media(max-width:560px){
-.main{padding:14px 9px}
-.topbar h1{font-size:20px}
+.main{padding:13px 9px}
+.topbar h1{font-size:19px}
 .profile .who{display:none}
+.profile{gap:6px}
 .right{display:flex}
-.chathead{padding:13px}
-.messages{padding:15px;max-height:420px}
+.chathead{padding:12px}
+.messages{padding:14px}
 .bubble{max-width:88%}
-.suggestions{padding:0 12px 12px}
-.composer{padding:11px}
-.send{padding:0 14px}
+.composer{padding:10px}
+.send{padding:0 13px}
 .directory-heading{flex-direction:column}
-.directory-stats{gap:7px}
-.directory-stat{padding:10px}
+.directory-stats{gap:6px}
+.directory-stat{padding:9px}
 .directory-stat strong{font-size:18px}
 .directory-toolbar{grid-template-columns:1fr}
 .directory-toolbar input{grid-column:auto}
+.directory-card{padding:10px}
 .details-grid{grid-template-columns:1fr 1fr}
-.directory-card{padding:11px}
 .directory-bottom{align-items:flex-start;flex-direction:column}
+.login-card{padding:25px}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <div class="login-brand">
+   <img src="cabwyse%20logo.png" alt="Cabwyse Logo">
+   <h1>CABWYSE AI</h1>
+   <p>INTELLIGENT FLEET MANAGEMENT</p>
+  </div>
+
+  <h2>Welcome back</h2>
+  <p class="login-description">Sign in to access your authorised fleet workspace.</p>
+
+  <div id="loginError" class="login-error hidden"></div>
+
+  <form id="loginForm">
+   <div class="field">
+    <label for="loginEmail">Email address</label>
+    <input id="loginEmail" type="email" autocomplete="username"
+     placeholder="Enter your email address" required>
+   </div>
+
+   <div class="field">
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password"
+     autocomplete="current-password" placeholder="Enter your password" required>
+   </div>
+
+   <button class="login-button" id="loginButton" type="submit">Sign in securely</button>
+  </form>
+
+  <div class="login-foot">© 2026 Cabwyse AI · Secure fleet intelligence</div>
+ </div>
+</section>
+
+<!-- AUTHENTICATED APPLICATION -->
+<div class="app hidden" id="application">
 
 <aside class="sidebar">
+ <div class="brand">
+  <div class="brandmark"><img src="cabwyse%20logo.png" alt="Cabwyse"></div>
+  <div><strong>CABWYSE AI</strong><small>FLEET INTELLIGENCE</small></div>
+ </div>
 
-<div class="brand">
-<div class="brandmark">
-<img src="cabwyse%20logo.png" alt="Cabwyse Logo">
-</div>
-<div>
-<strong>CABWYSE AI</strong>
-<small>FLEET INTELLIGENCE</small>
-</div>
-</div>
+ <div class="navlabel">WORKSPACE</div>
 
-<div class="navlabel">WORKSPACE</div>
+ <button class="navitem active" id="assistantNav" onclick="showPage('assistant')">
+  <span>◉</span> AI Fleet Assistant
+ </button>
 
-<button class="navitem active" id="assistantNav" onclick="showPage('assistant')">
-<span>◉</span> AI Fleet Assistant
-</button>
+ <button class="navitem" id="directoryNav" onclick="showPage('directory')">
+  <span>▦</span> Vehicle Directory
+ </button>
 
-<button class="navitem" id="directoryNav" onclick="showPage('directory')">
-<span>▦</span> Vehicle Directory
-</button>
-
-<div class="navitem"><span>◷</span> Incident support</div>
-<div class="navitem"><span>▤</span> Help &amp; procedures</div>
-
-<div class="sidefoot">
-Prototype environment<br>
-Fictional demonstration records only.<br><br>
-© 2026 Cabwyse AI concept
-</div>
+ <div class="sidefoot">
+  Secure company workspace<br>
+  Access controlled by user permissions.<br><br>
+  © 2026 Cabwyse AI
+ </div>
 </aside>
 
 <main class="main">
 
 <header class="topbar">
-<div>
-<div class="eyebrow">SMARTER FLEET OPERATIONS</div>
-<h1 id="pageTitle">AI Fleet Assistant</h1>
-</div>
+ <div>
+  <div class="eyebrow">SMARTER FLEET OPERATIONS</div>
+  <h1 id="pageTitle">AI Fleet Assistant</h1>
+ </div>
 
-<div class="profile">
-<div class="avatar">CA</div>
-<div class="who">
-<b>Demo User</b><br>
-<span>Fleet operations</span>
-</div>
-</div>
+ <div class="profile">
+  <div class="avatar" id="avatar">CA</div>
+  <div class="who">
+   <b id="profileName">Loading...</b><br>
+   <span id="profileRole">Authenticated user</span>
+  </div>
+  <button class="logout" id="logoutButton">Logout</button>
+ </div>
 </header>
 
-<!-- AI ASSISTANT PAGE -->
-
+<!-- ASSISTANT -->
 <div id="assistantPage">
+ <div class="layout">
 
-<div class="layout">
+  <section class="content-card chatcard">
+   <div class="chathead">
+    <div class="botid">
+     <div class="boticon">✦</div>
+     <div>
+      <strong>Cabwyse Assistant</strong>
+      <small>Authenticated fleet intelligence assistant</small>
+     </div>
+    </div>
+    <div class="online">Connected</div>
+   </div>
 
-<section class="chatcard">
+   <div class="messages" id="messages" aria-live="polite">
+    <div class="msg">
+     <div class="mini">✦</div>
+     <div class="bubble">
+      <p>Welcome to <strong>Cabwyse AI</strong>.</p>
+      <p>Your authenticated fleet assistant is ready. You can ask about authorised vehicles, drivers, breakdowns and fleet procedures.</p>
+      <p>Your vehicle access is restricted according to your company permissions.</p>
+     </div>
+    </div>
+   </div>
 
-<div class="chathead">
-<div class="botid">
-<div class="boticon">✦</div>
-<div>
-<strong>Cabwyse Assistant</strong>
-<small>Ask about vehicles, incidents and fleet procedures</small>
-</div>
-</div>
+   <div class="suggestions">
+    <button onclick="ask('Find a vehicle by registration number')">Find a vehicle</button>
+    <button onclick="ask('How do I report a breakdown?')">Breakdown guidance</button>
+    <button onclick="ask('What should I do after an accident?')">Accident guidance</button>
+    <button onclick="ask('What information should an incident report contain?')">Incident checklist</button>
+   </div>
 
-<div style="text-align:right">
-<div class="online">Ready to assist</div>
-<div class="demo" style="margin-top:7px">DEMO MODE</div>
-</div>
-</div>
+   <form class="composer" id="chatForm">
+    <input id="userInput" autocomplete="off"
+     placeholder="Ask Cabwyse about fleet operations..." aria-label="Message">
+    <button class="send" type="submit">Send ➤</button>
+   </form>
+  </section>
 
-<div class="messages" id="messages" aria-live="polite">
-<div class="msg">
-<div class="mini">✦</div>
-<div class="bubble">
-<p>Hello! I'm <strong>Cabwyse AI</strong>, your intelligent fleet assistant.</p>
-<p>I can help you look up a vehicle, understand fleet procedures or prepare an incident report. Try asking:</p>
-<ul>
-<li>“Find vehicle ABC-204-KD”</li>
-<li>“Who is driving cab 018?”</li>
-<li>“How do I report a breakdown?”</li>
-<li>“What should I do after an accident?”</li>
-</ul>
-</div>
-</div>
-</div>
+  <aside class="right">
+   <div class="statgrid">
+    <div class="stat"><strong id="vehicleStat">—</strong><span>Accessible vehicles</span></div>
+    <div class="stat"><strong id="roleStat">—</strong><span>Account role</span></div>
+   </div>
 
-<div class="suggestions">
-<button onclick="ask('Find vehicle ABC-204-KD')">Find a vehicle</button>
-<button onclick="ask('Who is driving cab 018?')">Driver lookup</button>
-<button onclick="ask('How do I report a breakdown?')">Report a breakdown</button>
-<button onclick="ask('What should I do after an accident?')">Accident guidance</button>
-</div>
+   <div class="panel">
+    <h3>Quick actions</h3>
+    <div class="quick">
+     <button onclick="showPage('directory')">
+      <b>▣ Vehicle directory</b>View authorised vehicle records
+     </button>
+     <button onclick="ask('Give me a fleet safety reminder')">
+      <b>✓ Safety reminder</b>Review a practical safety tip
+     </button>
+     <button onclick="ask('Prepare a blank fleet incident report template')">
+      <b>⚠ Incident report</b>Prepare an incident report
+     </button>
+    </div>
+   </div>
 
-<form class="composer" id="chatForm">
-<input id="userInput" autocomplete="off" placeholder="Ask Cabwyse anything about fleet operations…" aria-label="Message Cabwyse AI">
-<button class="send" type="submit">Send ➤</button>
-</form>
+   <div class="panel">
+    <h3>Security and access</h3>
+    <div class="notice">
+     Your account is authenticated by the Cabwyse backend. Vehicle records and AI lookups are restricted by your assigned access permissions.
+    </div>
+   </div>
+  </aside>
 
-</section>
-
-<aside class="right">
-
-<div class="statgrid">
-<div class="stat"><strong>12</strong><span>Sample vehicles</span></div>
-<div class="stat"><strong>8</strong><span>Available</span></div>
-<div class="stat"><strong>3</strong><span>On trip</span></div>
-<div class="stat"><strong>1</strong><span>Under maintenance</span></div>
-</div>
-
-<div class="panel">
-<h3>Try a quick action</h3>
-<div class="quick">
-
-<button onclick="ask('Show all vehicles that are available')">
-<b>▣ Vehicle availability</b>
-Find available demo vehicles
-</button>
-
-<button onclick="ask('Show vehicles under maintenance')">
-<b>⚙ Maintenance status</b>
-View maintenance records
-</button>
-
-<button onclick="ask('What information should an incident report contain?')">
-<b>⚠ Incident checklist</b>
-Prepare an incident report
-</button>
-
-<button onclick="ask('Give me a fleet safety reminder')">
-<b>✓ Safety reminder</b>
-Review a practical safety tip
-</button>
-
-</div>
+ </div>
 </div>
 
-<div class="panel">
-<h3>About this prototype</h3>
-<div class="notice">
-This demonstration uses fictional fleet records and an AI-powered assistant hosted through Cloudflare Workers AI. It is not connected to a live fleet database. No real employee or company information is used.
-</div>
-</div>
-
-</aside>
-</div>
-</div>
-
-<!-- VEHICLE DIRECTORY PAGE -->
-
+<!-- VEHICLE DIRECTORY -->
 <section class="directory-view" id="directoryPage">
 
-<div class="directory-heading">
-<div>
-<h2>Vehicle Directory</h2>
-<p>Search and view vehicle records, driver information and fleet responsibilities.</p>
-</div>
-<div class="directory-badge">DEMO DATA</div>
-</div>
+ <div class="directory-heading">
+  <div>
+   <h2>Vehicle Directory</h2>
+   <p>Search and view vehicle records available to your account.</p>
+  </div>
+  <div class="directory-badge">LIVE DATABASE</div>
+ </div>
 
-<div class="directory-stats">
-<div class="directory-stat">
-<strong id="totalVehicles">12</strong>
-<span>Total vehicle records</span>
-</div>
-<div class="directory-stat">
-<strong id="fleetCount">4</strong>
-<span>Fleet groups</span>
-</div>
-<div class="directory-stat">
-<strong id="visibleVehicles">12</strong>
-<span>Records displayed</span>
-</div>
-</div>
+ <div class="directory-stats">
+  <div class="directory-stat">
+   <strong id="totalVehicles">0</strong>
+   <span>Accessible records loaded</span>
+  </div>
+  <div class="directory-stat">
+   <strong id="fleetCount">0</strong>
+   <span>Fleet groups</span>
+  </div>
+  <div class="directory-stat">
+   <strong id="visibleVehicles">0</strong>
+   <span>Matching records</span>
+  </div>
+ </div>
 
-<div class="directory-card">
+ <div class="content-card directory-card">
 
-<div class="directory-toolbar">
-<input
-type="search"
-id="vehicleSearch"
-placeholder="Search Truck No, Cab No, Chassis, Driver ID or Driver Name..."
-aria-label="Search vehicle directory"
-oninput="renderDirectory()">
+  <div class="directory-toolbar">
+   <input type="search" id="vehicleSearch"
+    placeholder="Search truck, cab, chassis, driver or ID...">
+   <select id="fleetFilter"><option value="">All Fleets</option></select>
+   <select id="modelFilter"><option value="">All Vehicle Models</option></select>
+  </div>
 
-<select id="fleetFilter" onchange="renderDirectory()">
-<option value="">All Fleets</option>
-</select>
+  <div id="directoryStatus" class="loading">Loading authorised vehicle records...</div>
 
-<select id="modelFilter" onchange="renderDirectory()">
-<option value="">All Vehicle Models</option>
-</select>
-</div>
+  <div class="directory-table-wrap">
+   <table class="directory-table">
+    <thead>
+     <tr>
+      <th>Truck No</th><th>Cab No</th><th>Chassis</th>
+      <th>Vehicle Model</th><th>Driver Name</th><th>Driver ID</th>
+      <th>Fleet</th><th>Truck Assignment</th><th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="vehicleTableBody"></tbody>
+   </table>
+  </div>
 
-<div class="directory-table-wrap">
-<table class="directory-table">
-<thead>
-<tr>
-<th>Truck No</th>
-<th>Cab No</th>
-<th>Chassis</th>
-<th>Vehicle Model</th>
-<th>Driver Name</th>
-<th>Driver ID</th>
-<th>Fleet</th>
-<th>Truck Assignment</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="vehicleTableBody"></tbody>
-</table>
-</div>
+  <div class="directory-bottom">
+   <div id="recordCount">No records loaded</div>
+   <div class="pagination">
+    <button id="previousPage">← Previous</button>
+    <span id="pageIndicator">Page 1</span>
+    <button id="nextPage">Next →</button>
+   </div>
+  </div>
 
-<div class="directory-bottom">
-<div id="recordCount">Showing 12 records</div>
-<div class="pagination">
-<button id="previousPage" onclick="changePage(-1)">← Previous</button>
-<span id="pageIndicator">Page 1</span>
-<button id="nextPage" onclick="changePage(1)">Next →</button>
-</div>
-</div>
-
-<div class="vehicle-details" id="vehicleDetails">
-<div class="details-header">
-<div>
-<h3 id="detailTitle">Vehicle Details</h3>
-<p>Complete vehicle and assigned personnel information</p>
-</div>
-<button class="close-details" onclick="closeVehicleDetails()">Close ✕</button>
-</div>
-
-<div class="details-content">
-<div class="details-grid" id="detailsGrid"></div>
-<p class="details-note">
-Driver phone numbers are shown only inside this vehicle details panel.
-The records currently displayed are fictional demonstration data.
-</p>
-</div>
-</div>
-
-</div>
-
-<p class="details-note">
-Note: This directory currently uses fictional sample records. It is not yet connected to your Excel workbook or a live company fleet database.
-</p>
-
+  <div class="vehicle-details" id="vehicleDetails">
+   <div class="details-header">
+    <div>
+     <h3 id="detailTitle">Vehicle Details</h3>
+     <p>Vehicle and assigned personnel information</p>
+    </div>
+    <button class="close-details" id="closeDetails">Close ✕</button>
+   </div>
+   <div class="details-content">
+    <div class="details-grid" id="detailsGrid"></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<div class="footer">
-Cabwyse AI · AI-powered demonstration prototype · Fictional data only
-</div>
-
+<div class="footer">Cabwyse AI · Secure fleet intelligence platform</div>
 </main>
 </div>
 
 <script>
+"use strict";
 
-/* DEMONSTRATION VEHICLE RECORDS
-   Replace these sample records with your authorised fleet dataset
-   when the data connection is implemented.
-*/
+/* CABWYSE BACKEND */
+const API = "https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev";
 
-const vehicles=[
+/* Session is held in sessionStorage, not localStorage.
+   Closing the browser tab ends the locally retained session. */
+const SESSION_KEY = "cabwyse_session_token";
 
-{
-truckNo:'ABC-204-KD',
-cabNo:'018',
-chassis:'CHS-DEMO-1001',
-model:'Howo 371 Tractor',
-driver:'Daniel Okoro',
-driverId:'DEMO-DR-001',
-fleet:'North Operations',
-phone:'0800 000 0101',
-assignment:'Lokoja–Abuja corridor',
-officer:'Not provided',
-manager:'Not provided',
-status:'On trip'
-},
+let currentUser = null;
+let vehicles = [];
+let currentPage = 1;
+const pageSize = 10;
+let selectedVehicle = null;
 
-{
-truckNo:'KJA-551-XY',
-cabNo:'024',
-chassis:'CHS-DEMO-1002',
-model:'Dongfeng CNG Truck',
-driver:'Musa Ibrahim',
-driverId:'DEMO-DR-002',
-fleet:'Central Operations',
-phone:'0800 000 0102',
-assignment:'Central Yard',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
+const $ = id => document.getElementById(id);
 
-{
-truckNo:'LAG-830-ZT',
-cabNo:'031',
-chassis:'CHS-DEMO-1003',
-model:'Howo 371 Tractor',
-driver:'Peter James',
-driverId:'DEMO-DR-003',
-fleet:'South Operations',
-phone:'0800 000 0103',
-assignment:'Workshop Bay 2',
-officer:'Not provided',
-manager:'Not provided',
-status:'Under maintenance'
-},
-
-{
-truckNo:'ABJ-117-AA',
-cabNo:'042',
-chassis:'CHS-DEMO-1004',
-model:'Mack Granite',
-driver:'Ibrahim Sani',
-driverId:'DEMO-DR-004',
-fleet:'Central Operations',
-phone:'0800 000 0104',
-assignment:'Central Yard',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
-
-{
-truckNo:'KOG-909-BB',
-cabNo:'018A',
-chassis:'CHS-DEMO-1005',
-model:'Dongfeng CNG Truck',
-driver:'Grace Eze',
-driverId:'DEMO-DR-005',
-fleet:'North Operations',
-phone:'0800 000 0105',
-assignment:'Ajaokuta–Kabba route',
-officer:'Not provided',
-manager:'Not provided',
-status:'On trip'
-},
-
-{
-truckNo:'ENU-672-CC',
-cabNo:'056',
-chassis:'CHS-DEMO-1006',
-model:'Howo 371 Tractor',
-driver:'Chinedu Obi',
-driverId:'DEMO-DR-006',
-fleet:'East Operations',
-phone:'0800 000 0106',
-assignment:'Enugu Depot',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
-
-{
-truckNo:'BEN-443-DD',
-cabNo:'063',
-chassis:'CHS-DEMO-1007',
-model:'Mercedes-Benz Actros',
-driver:'Emeka Udo',
-driverId:'DEMO-DR-007',
-fleet:'South Operations',
-phone:'0800 000 0107',
-assignment:'Benin–Lagos corridor',
-officer:'Not provided',
-manager:'Not provided',
-status:'On trip'
-},
-
-{
-truckNo:'IBA-228-EE',
-cabNo:'071',
-chassis:'CHS-DEMO-1008',
-model:'Howo 371 Tractor',
-driver:'Ayo Bello',
-driverId:'DEMO-DR-008',
-fleet:'West Operations',
-phone:'0800 000 0108',
-assignment:'Ibadan Depot',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
-
-{
-truckNo:'KAN-315-FF',
-cabNo:'082',
-chassis:'CHS-DEMO-1009',
-model:'Dongfeng CNG Truck',
-driver:'Salisu Abdullahi',
-driverId:'DEMO-DR-009',
-fleet:'North Operations',
-phone:'0800 000 0109',
-assignment:'Kano Yard',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
-
-{
-truckNo:'PHC-740-GG',
-cabNo:'093',
-chassis:'CHS-DEMO-1010',
-model:'Mack Granite',
-driver:'Blessing Nwosu',
-driverId:'DEMO-DR-010',
-fleet:'South Operations',
-phone:'0800 000 0110',
-assignment:'Port Harcourt–Aba route',
-officer:'Not provided',
-manager:'Not provided',
-status:'On trip'
-},
-
-{
-truckNo:'MIN-661-HH',
-cabNo:'104',
-chassis:'CHS-DEMO-1011',
-model:'Howo 371 Tractor',
-driver:'Tunde Yusuf',
-driverId:'DEMO-DR-011',
-fleet:'North Operations',
-phone:'0800 000 0111',
-assignment:'Minna Depot',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
-},
-
-{
-truckNo:'ILO-502-JJ',
-cabNo:'115',
-chassis:'CHS-DEMO-1012',
-model:'Dongfeng CNG Truck',
-driver:'Rita Okafor',
-driverId:'DEMO-DR-012',
-fleet:'West Operations',
-phone:'0800 000 0112',
-assignment:'Ilorin Yard',
-officer:'Not provided',
-manager:'Not provided',
-status:'Available'
+function getToken(){
+ return sessionStorage.getItem(SESSION_KEY);
 }
 
-];
-
-
-/* PAGE NAVIGATION */
-
-function showPage(page){
-
-const assistantPage=document.getElementById('assistantPage');
-const directoryPage=document.getElementById('directoryPage');
-
-const assistantNav=document.getElementById('assistantNav');
-const directoryNav=document.getElementById('directoryNav');
-
-const title=document.getElementById('pageTitle');
-
-if(page==='directory'){
-
-assistantPage.style.display='none';
-directoryPage.style.display='block';
-
-assistantNav.classList.remove('active');
-directoryNav.classList.add('active');
-
-title.textContent='Vehicle Directory';
-
-renderDirectory();
-
-}else{
-
-assistantPage.style.display='block';
-directoryPage.style.display='none';
-
-assistantNav.classList.add('active');
-directoryNav.classList.remove('active');
-
-title.textContent='AI Fleet Assistant';
-
+function setToken(token){
+ sessionStorage.setItem(SESSION_KEY,token);
 }
 
-window.scrollTo({top:0,behavior:'smooth'});
-
+function clearToken(){
+ sessionStorage.removeItem(SESSION_KEY);
 }
-
-
-/* DIRECTORY SEARCH AND FILTERS */
-
-let currentPage=1;
-const pageSize=10;
-let selectedVehicle=null;
-
-function populateFilters(){
-
-const fleets=[...new Set(vehicles.map(v=>v.fleet))].sort();
-const models=[...new Set(vehicles.map(v=>v.model))].sort();
-
-const fleetSelect=document.getElementById('fleetFilter');
-const modelSelect=document.getElementById('modelFilter');
-
-fleets.forEach(fleet=>{
-const option=document.createElement('option');
-option.value=fleet;
-option.textContent=fleet;
-fleetSelect.appendChild(option);
-});
-
-models.forEach(model=>{
-const option=document.createElement('option');
-option.value=model;
-option.textContent=model;
-modelSelect.appendChild(option);
-});
-
-document.getElementById('totalVehicles').textContent=vehicles.length;
-document.getElementById('fleetCount').textContent=fleets.length;
-
-}
-
-
-function getFilteredVehicles(){
-
-const search=document.getElementById('vehicleSearch').value.trim().toLowerCase();
-const fleet=document.getElementById('fleetFilter').value;
-const model=document.getElementById('modelFilter').value;
-
-return vehicles.filter(v=>{
-
-const searchable=[
-v.truckNo,
-v.cabNo,
-v.chassis,
-v.model,
-v.driver,
-v.driverId,
-v.fleet,
-v.assignment,
-v.officer,
-v.manager
-].join(' ').toLowerCase();
-
-return searchable.includes(search)
-&&(!fleet||v.fleet===fleet)
-&&(!model||v.model===model);
-
-});
-
-}
-
-
-function renderDirectory(){
-
-const results=getFilteredVehicles();
-
-const totalPages=Math.max(1,Math.ceil(results.length/pageSize));
-
-if(currentPage>totalPages)currentPage=totalPages;
-
-const start=(currentPage-1)*pageSize;
-const pageResults=results.slice(start,start+pageSize);
-
-const tbody=document.getElementById('vehicleTableBody');
-
-tbody.innerHTML='';
-
-document.getElementById('visibleVehicles').textContent=results.length;
-
-if(results.length===0){
-
-tbody.innerHTML=`
-<tr>
-<td colspan="9">
-<div class="directory-empty">
-No matching vehicle records found.<br>
-Try another registration number, cab number, chassis or Driver ID.
-</div>
-</td>
-</tr>`;
-
-}else{
-
-pageResults.forEach(v=>{
-
-const row=document.createElement('tr');
-
-if(selectedVehicle&&selectedVehicle.truckNo===v.truckNo){
-row.classList.add('selected');
-}
-
-row.innerHTML=`
-<td class="truck-number">${escapeHTML(v.truckNo)}</td>
-<td>${escapeHTML(v.cabNo)}</td>
-<td>${escapeHTML(v.chassis)}</td>
-<td>${escapeHTML(v.model)}</td>
-<td>${escapeHTML(v.driver)}</td>
-<td>${escapeHTML(v.driverId)}</td>
-<td>${escapeHTML(v.fleet)}</td>
-<td>${escapeHTML(v.assignment)}</td>
-<td><span class="view-link">View details →</span></td>
-`;
-
-row.addEventListener('click',()=>openVehicleDetails(v));
-
-tbody.appendChild(row);
-
-});
-
-}
-
-const first=results.length===0?0:start+1;
-const last=Math.min(start+pageSize,results.length);
-
-document.getElementById('recordCount').textContent=
-`Showing ${first}–${last} of ${results.length} records`;
-
-document.getElementById('pageIndicator').textContent=
-`Page ${currentPage} of ${totalPages}`;
-
-document.getElementById('previousPage').disabled=currentPage<=1;
-document.getElementById('nextPage').disabled=currentPage>=totalPages;
-
-}
-
-
-function changePage(direction){
-
-currentPage+=direction;
-closeVehicleDetails();
-renderDirectory();
-
-}
-
-
-/* VEHICLE DETAILS */
-
-function openVehicleDetails(v){
-
-selectedVehicle=v;
-
-document.getElementById('detailTitle').textContent=
-v.truckNo+' · '+v.model;
-
-const fields=[
-['Truck No',v.truckNo],
-['Cab No',v.cabNo],
-['Chassis',v.chassis],
-['Vehicle Model',v.model],
-['Driver Name',v.driver],
-['Driver ID',v.driverId],
-['Fleet',v.fleet],
-['Driver Phone',v.phone],
-['Truck Assignment',v.assignment],
-['Fleet Officer',v.officer],
-['Fleet Manager',v.manager]
-];
-
-const grid=document.getElementById('detailsGrid');
-
-grid.innerHTML='';
-
-fields.forEach(([label,value])=>{
-
-const div=document.createElement('div');
-
-div.className='detail-field'+
-(label==='Driver Phone'?' phone-field':'');
-
-div.innerHTML=`
-<label>${escapeHTML(label)}</label>
-<strong>${escapeHTML(value||'Not provided')}</strong>
-`;
-
-grid.appendChild(div);
-
-});
-
-document.getElementById('vehicleDetails').style.display='block';
-
-renderDirectory();
-
-document.getElementById('vehicleDetails').scrollIntoView({
-behavior:'smooth',
-block:'nearest'
-});
-
-}
-
-
-function closeVehicleDetails(){
-
-selectedVehicle=null;
-
-document.getElementById('vehicleDetails').style.display='none';
-
-renderDirectory();
-
-}
-
-
-/* SAFE HTML DISPLAY */
 
 function escapeHTML(value){
-
-return String(value??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
+/* API REQUEST HELPER */
+async function apiRequest(path,options={}){
+ const headers = {
+  "Content-Type":"application/json",
+  ...(options.headers || {})
+ };
 
-/* AI ASSISTANT */
+ const token = getToken();
 
-const messages=document.getElementById('messages');
-const input=document.getElementById('userInput');
+ if(token){
+  headers.Authorization = "Bearer " + token;
+ }
 
-function addMsg(text,who='bot'){
+ const response = await fetch(API + path,{
+  ...options,
+  headers
+ });
 
-const d=document.createElement('div');
+ let data;
 
-d.className='msg '+(who==='user'?'user':'');
+ try{
+  data = await response.json();
+ }catch{
+  throw new Error("The server returned an invalid response.");
+ }
 
-d.innerHTML=`
-<div class="mini">${who==='user'?'U':'✦'}</div>
-<div class="bubble">${escapeHTML(text).replace(/\n/g,'<br>')}</div>
-`;
+ if(response.status === 401 && path !== "/api/auth/login"){
+  clearToken();
+  currentUser = null;
+  showLogin("Your session has expired. Please sign in again.");
+  throw new Error("Your session has expired.");
+ }
 
-messages.appendChild(d);
-messages.scrollTop=messages.scrollHeight;
+ if(!response.ok){
+  throw new Error(data.error || "Request failed.");
+ }
 
+ return data;
 }
 
-
-async function ask(q){
-
-if(!q.trim())return;
-
-addMsg(q,'user');
-
-input.value='';
-
-const t=document.createElement('div');
-
-t.className='msg';
-
-t.innerHTML=`
-<div class="mini">✦</div>
-<div class="bubble">Cabwyse AI is thinking...</div>
-`;
-
-messages.appendChild(t);
-messages.scrollTop=messages.scrollHeight;
-
-try{
-
-const response=await fetch(
-'https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev/api/chat',
-{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({message:q})
-}
-);
-
-const data=await response.json();
-
-t.remove();
-
-if(!response.ok){
-
-addMsg(data.error||'Sorry, something went wrong.');
-return;
-
+/* LOGIN */
+function showLogin(message=""){
+ $("application").classList.add("hidden");
+ $("loginScreen").classList.remove("hidden");
+ $("loginError").textContent = message;
+ $("loginError").classList.toggle("hidden",!message);
 }
 
-addMsg(data.reply||'I could not generate a response.');
+function showApplication(user){
+ currentUser = user;
 
-}catch(error){
+ $("loginScreen").classList.add("hidden");
+ $("application").classList.remove("hidden");
 
-t.remove();
+ $("profileName").textContent = user.fullName || user.email;
+ $("profileRole").textContent = roleName(user.role);
+ $("avatar").textContent = initials(user.fullName || user.email);
+ $("roleStat").textContent = roleName(user.role);
 
-addMsg('Unable to connect to Cabwyse AI. Please try again.');
-
+ loadVehicles();
 }
 
+function roleName(role){
+ const roles = {
+  super_admin:"Super Admin",
+  company_admin:"Company Admin",
+  employee:"Employee"
+ };
+ return roles[role] || "User";
 }
 
-window.ask=ask;
+function initials(name){
+ return String(name).trim().split(/\s+/).slice(0,2)
+  .map(part=>part.charAt(0).toUpperCase()).join("");
+}
 
-document.getElementById('chatForm').addEventListener('submit',e=>{
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
 
-e.preventDefault();
-ask(input.value);
+ const button = $("loginButton");
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
 
+ $("loginError").classList.add("hidden");
+ button.disabled = true;
+ button.textContent = "Authenticating...";
+
+ try{
+  const result = await apiRequest("/api/auth/login",{
+   method:"POST",
+   headers:{},
+   body:JSON.stringify({email,password})
+  });
+
+  if(!result.token || !result.user){
+   throw new Error("The login response was incomplete.");
+  }
+
+  setToken(result.token);
+  $("loginPassword").value = "";
+
+  showApplication(result.user);
+
+ }catch(error){
+  $("loginError").textContent = error.message;
+  $("loginError").classList.remove("hidden");
+ }finally{
+  button.disabled = false;
+  button.textContent = "Sign in securely";
+ }
 });
 
+/* SESSION VERIFICATION */
+async function initialise(){
+ const token = getToken();
 
-/* INITIALISE DIRECTORY */
+ if(!token){
+  showLogin();
+  return;
+ }
 
-populateFilters();
-renderDirectory();
+ try{
+  const result = await apiRequest("/api/auth/me");
+  if(!result.user) throw new Error("Session verification failed.");
+  showApplication(result.user);
+ }catch(error){
+  clearToken();
+  showLogin("Please sign in to continue.");
+ }
+}
+
+/* LOGOUT */
+$("logoutButton").addEventListener("click",async()=>{
+ const token = getToken();
+
+ if(token){
+  try{
+   await apiRequest("/api/auth/logout",{method:"POST"});
+  }catch(error){
+   console.warn("Logout request:",error.message);
+  }
+ }
+
+ clearToken();
+ currentUser = null;
+ vehicles = [];
+ $("messages").innerHTML = "";
+ showLogin("You have been logged out.");
+ $("loginPassword").value = "";
+});
+
+/* PAGE NAVIGATION */
+function showPage(page){
+ const directory = page === "directory";
+
+ $("assistantPage").style.display = directory ? "none" : "block";
+ $("directoryPage").style.display = directory ? "block" : "none";
+
+ $("assistantNav").classList.toggle("active",!directory);
+ $("directoryNav").classList.toggle("active",directory);
+
+ $("pageTitle").textContent = directory ? "Vehicle Directory" : "AI Fleet Assistant";
+
+ if(directory && vehicles.length === 0){
+  loadVehicles();
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+window.showPage = showPage;
+
+/* VEHICLE DATA MAPPING */
+function mapVehicle(v){
+ return {
+  vehicleId:v.vehicle_id,
+  truckNo:v.truck_no,
+  cabNo:v.cab_no,
+  chassis:v.chassis,
+  model:v.vehicle_model,
+  driver:v.driver_name,
+  driverId:v.driver_id,
+  fleet:v.fleet,
+  phone:v.driver_phone,
+  assignment:v.truck_assignment,
+  officer:v.fleet_officer,
+  manager:v.fleet_manager
+ };
+}
+
+/* LOAD LIVE VEHICLES */
+async function loadVehicles(){
+ $("directoryStatus").textContent = "Loading authorised vehicle records...";
+
+ try{
+  const result = await apiRequest("/api/vehicles?limit=100&offset=0");
+
+  vehicles = (result.vehicles || []).map(mapVehicle);
+
+  $("vehicleStat").textContent = vehicles.length;
+  $("totalVehicles").textContent = vehicles.length;
+
+  populateFilters();
+  currentPage = 1;
+  renderDirectory();
+
+  $("directoryStatus").textContent = vehicles.length
+   ? vehicles.length + " authorised vehicle record(s) loaded."
+   : "No vehicle records are currently available to your account.";
+
+ }catch(error){
+  $("directoryStatus").textContent = "Unable to load vehicle records: " + error.message;
+  $("vehicleStat").textContent = "—";
+  $("vehicleTableBody").innerHTML =
+   '<tr><td colspan="9"><div class="directory-empty">Vehicle records could not be loaded.</div></td></tr>';
+ }
+}
+
+/* DIRECTORY FILTERS */
+function populateFilters(){
+ const fleets = [...new Set(vehicles.map(v=>v.fleet).filter(Boolean))].sort();
+ const models = [...new Set(vehicles.map(v=>v.model).filter(Boolean))].sort();
+
+ $("fleetFilter").innerHTML = '<option value="">All Fleets</option>';
+ $("modelFilter").innerHTML = '<option value="">All Vehicle Models</option>';
+
+ fleets.forEach(value=>{
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  $("fleetFilter").appendChild(option);
+ });
+
+ models.forEach(value=>{
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = value;
+  $("modelFilter").appendChild(option);
+ });
+
+ $("fleetCount").textContent = fleets.length;
+}
+
+function getFilteredVehicles(){
+ const search = $("vehicleSearch").value.trim().toLowerCase();
+ const fleet = $("fleetFilter").value;
+ const model = $("modelFilter").value;
+
+ return vehicles.filter(v=>{
+  const searchable = [
+   v.truckNo,v.cabNo,v.chassis,v.model,v.driver,
+   v.driverId,v.fleet,v.assignment,v.officer,v.manager
+  ].join(" ").toLowerCase();
+
+  return searchable.includes(search) &&
+   (!fleet || v.fleet === fleet) &&
+   (!model || v.model === model);
+ });
+}
+
+function renderDirectory(){
+ const results = getFilteredVehicles();
+ const totalPages = Math.max(1,Math.ceil(results.length/pageSize));
+
+ if(currentPage > totalPages) currentPage = totalPages;
+
+ const start = (currentPage-1)*pageSize;
+ const pageResults = results.slice(start,start+pageSize);
+
+ const tbody = $("vehicleTableBody");
+ tbody.innerHTML = "";
+
+ $("visibleVehicles").textContent = results.length;
+
+ if(!results.length){
+  tbody.innerHTML = '<tr><td colspan="9"><div class="directory-empty">No matching vehicle records found.</div></td></tr>';
+ }else{
+  pageResults.forEach(v=>{
+   const row = document.createElement("tr");
+
+   if(selectedVehicle && selectedVehicle.vehicleId === v.vehicleId){
+    row.style.background = "#fff2e4";
+   }
+
+   row.innerHTML = `
+    <td class="truck-number">${escapeHTML(v.truckNo)}</td>
+    <td>${escapeHTML(v.cabNo)}</td>
+    <td>${escapeHTML(v.chassis)}</td>
+    <td>${escapeHTML(v.model)}</td>
+    <td>${escapeHTML(v.driver)}</td>
+    <td>${escapeHTML(v.driverId)}</td>
+    <td>${escapeHTML(v.fleet)}</td>
+    <td>${escapeHTML(v.assignment)}</td>
+    <td><span class="view-link">View details →</span></td>
+   `;
+
+   row.addEventListener("click",()=>openVehicleDetails(v));
+   tbody.appendChild(row);
+  });
+ }
+
+ const first = results.length ? start+1 : 0;
+ const last = Math.min(start+pageSize,results.length);
+
+ $("recordCount").textContent = `Showing ${first}–${last} of ${results.length} records`;
+ $("pageIndicator").textContent = `Page ${currentPage} of ${totalPages}`;
+ $("previousPage").disabled = currentPage <= 1;
+ $("nextPage").disabled = currentPage >= totalPages;
+}
+
+$("vehicleSearch").addEventListener("input",()=>{
+ currentPage = 1;
+ renderDirectory();
+});
+
+$("fleetFilter").addEventListener("change",()=>{
+ currentPage = 1;
+ renderDirectory();
+});
+
+$("modelFilter").addEventListener("change",()=>{
+ currentPage = 1;
+ renderDirectory();
+});
+
+$("previousPage").addEventListener("click",()=>{
+ if(currentPage>1){
+  currentPage--;
+  closeVehicleDetails();
+  renderDirectory();
+ }
+});
+
+$("nextPage").addEventListener("click",()=>{
+ currentPage++;
+ closeVehicleDetails();
+ renderDirectory();
+});
+
+/* VEHICLE DETAILS */
+function openVehicleDetails(v){
+ selectedVehicle = v;
+
+ $("detailTitle").textContent = (v.truckNo || "Vehicle") + " · " + (v.model || "");
+
+ const fields = [
+  ["Truck No",v.truckNo],
+  ["Cab No",v.cabNo],
+  ["Chassis",v.chassis],
+  ["Vehicle Model",v.model],
+  ["Driver Name",v.driver],
+  ["Driver ID",v.driverId],
+  ["Fleet",v.fleet],
+  ["Driver Phone",v.phone],
+  ["Truck Assignment",v.assignment],
+  ["Fleet Officer",v.officer],
+  ["Fleet Manager",v.manager]
+ ];
+
+ const grid = $("detailsGrid");
+ grid.innerHTML = "";
+
+ fields.forEach(([label,value])=>{
+  const div = document.createElement("div");
+  div.className = "detail-field" + (label === "Driver Phone" ? " phone-field" : "");
+  div.innerHTML = `
+   <label>${escapeHTML(label)}</label>
+   <strong>${escapeHTML(value || "Not provided")}</strong>
+  `;
+  grid.appendChild(div);
+ });
+
+ $("vehicleDetails").style.display = "block";
+ renderDirectory();
+
+ $("vehicleDetails").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function closeVehicleDetails(){
+ selectedVehicle = null;
+ $("vehicleDetails").style.display = "none";
+ renderDirectory();
+}
+
+$("closeDetails").addEventListener("click",closeVehicleDetails);
+
+/* AI CHAT */
+const messages = $("messages");
+const input = $("userInput");
+
+function addMsg(text,who="bot"){
+ const d = document.createElement("div");
+ d.className = "msg " + (who === "user" ? "user" : "");
+
+ const icon = document.createElement("div");
+ icon.className = "mini";
+ icon.textContent = who === "user" ? "U" : "✦";
+
+ const bubble = document.createElement("div");
+ bubble.className = "bubble";
+
+ String(text).split("\n").forEach((line,index)=>{
+  if(index) bubble.appendChild(document.createElement("br"));
+  bubble.appendChild(document.createTextNode(line));
+ });
+
+ d.appendChild(icon);
+ d.appendChild(bubble);
+ messages.appendChild(d);
+ messages.scrollTop = messages.scrollHeight;
+}
+
+async function ask(question){
+ const q = String(question || "").trim();
+ if(!q) return;
+
+ if(!getToken()){
+  showLogin("Please sign in to use Cabwyse AI.");
+  return;
+ }
+
+ addMsg(q,"user");
+ input.value = "";
+
+ const waiting = document.createElement("div");
+ waiting.className = "msg";
+ waiting.innerHTML = '<div class="mini">✦</div><div class="bubble">Cabwyse AI is thinking...</div>';
+ messages.appendChild(waiting);
+ messages.scrollTop = messages.scrollHeight;
+
+ try{
+  const result = await apiRequest("/api/chat",{
+   method:"POST",
+   body:JSON.stringify({message:q})
+  });
+
+  waiting.remove();
+  addMsg(result.reply || "I could not generate a response.");
+
+ }catch(error){
+  waiting.remove();
+  addMsg(error.message || "Unable to connect to Cabwyse AI.");
+ }
+}
+
+window.ask = ask;
+
+$("chatForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ ask(input.value);
+});
+
+/* START APPLICATION */
+initialise();
 
 </script>
-
 </body>
 </html>
