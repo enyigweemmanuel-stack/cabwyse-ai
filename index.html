@@ -266,12 +266,17 @@ padding:7px 10px;color:var(--navy);font-size:10px
 .directory-bottom{align-items:flex-start;flex-direction:column}
 .login-card{padding:25px}
 }
+
 /* INCIDENT REPORTING */
 .incident-view {
   width: 100%;
   padding: 10px 0 30px;
 }
-
+.incident-header h2 {
+  color: var(--text, #10243a);
+  margin: 0 0 6px;
+  font-size: 24px;
+}
 .incident-header p,
 .incident-card > p,
 .incident-history-header p {
@@ -280,21 +285,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
   font-size: 13px;
   font-weight: 600;
 }
-
-.incident-header h2 {
-  color: var(--text, #10243a);
-  margin: 0 0 6px;
-  font-size: 24px;
-}
-
-.incident-header p,
-.incident-card > p,
-.incident-history-header p {
-  color: #7b8794;
-  margin: 0;
-  font-size: 13px;
-}
-
 .incident-card {
   background: #fff;
   border: 1px solid #e5e9ef;
@@ -303,32 +293,27 @@ padding:7px 10px;color:var(--navy);font-size:10px
   margin-bottom: 22px;
   box-shadow: 0 3px 12px rgba(16,36,58,.04);
 }
-
 .incident-card h3 {
   color: #10243a;
   margin: 0 0 7px;
   font-size: 18px;
 }
-
 .incident-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 22px;
 }
-
 .incident-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
 .incident-field label {
   font-size: 13px;
   font-weight: 600;
   color: #344256;
 }
-
 .incident-field input,
 .incident-field select,
 .incident-field textarea {
@@ -343,23 +328,19 @@ padding:7px 10px;color:var(--navy);font-size:10px
   font-size: 13px;
   outline: none;
 }
-
 .incident-field input:focus,
 .incident-field select:focus,
 .incident-field textarea:focus {
   border-color: #e87524;
   box-shadow: 0 0 0 3px rgba(232,117,36,.10);
 }
-
 .incident-field textarea {
   resize: vertical;
   min-height: 85px;
 }
-
 .incident-full {
   grid-column: 1 / -1;
 }
-
 .incident-submit,
 .incident-refresh {
   border: none;
@@ -369,27 +350,22 @@ padding:7px 10px;color:var(--navy);font-size:10px
   cursor: pointer;
   font-size: 13px;
 }
-
 .incident-submit {
   background: #e87524;
   color: #fff;
   margin-top: 20px;
 }
-
 .incident-submit:hover {
   background: #cf641b;
 }
-
 .incident-submit:disabled {
   opacity: .6;
   cursor: not-allowed;
 }
-
 .incident-refresh {
   background: #edf1f5;
   color: #10243a;
 }
-
 .incident-history-header {
   display: flex;
   justify-content: space-between;
@@ -397,57 +373,47 @@ padding:7px 10px;color:var(--navy);font-size:10px
   gap: 12px;
   margin-bottom: 18px;
 }
-
 #incidentMessage {
   margin-top: 16px;
   font-size: 13px;
 }
-
 .incident-alert {
   padding: 12px 14px;
   border-radius: 7px;
   line-height: 1.5;
 }
-
 .incident-alert.success {
   background: #eaf7ef;
   color: #176b39;
 }
-
 .incident-alert.error {
   background: #fff0ed;
   color: #a52d1b;
 }
-
 .incident-table-wrap {
   width: 100%;
   overflow-x: auto;
 }
-
 .incident-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 650px;
+  min-width: 900px;
   font-size: 13px;
 }
-
 .incident-table th,
 .incident-table td {
   padding: 13px 12px;
   border-bottom: 1px solid #edf0f3;
   text-align: left;
 }
-
 .incident-table th {
   color: #657386;
   background: #f7f9fb;
   font-weight: 600;
 }
-
 .incident-table td {
   color: #344256;
 }
-
 .incident-status {
   display: inline-block;
   padding: 5px 9px;
@@ -458,30 +424,25 @@ padding:7px 10px;color:var(--navy);font-size:10px
   font-weight: 600;
   text-transform: capitalize;
 }
-
 .incident-empty {
   color: #7b8794;
   font-size: 13px;
   padding: 16px 0;
 }
-
 @media (max-width: 700px) {
   .incident-card {
     padding: 17px;
   }
-
   .incident-form-grid {
     grid-template-columns: 1fr;
   }
-
   .incident-full {
     grid-column: auto;
   }
-
   .incident-history-header {
     align-items: flex-start;
   }
-} 
+}
 </style>
 </head>
 
@@ -495,28 +456,22 @@ padding:7px 10px;color:var(--navy);font-size:10px
    <h1>CABWYSE AI</h1>
    <p>INTELLIGENT FLEET MANAGEMENT</p>
   </div>
-
   <h2>Welcome back</h2>
   <p class="login-description">Sign in to access your authorised fleet workspace.</p>
-
   <div id="loginError" class="login-error hidden"></div>
-
   <form id="loginForm">
    <div class="field">
     <label for="loginEmail">Email address</label>
     <input id="loginEmail" type="email" autocomplete="username"
      placeholder="Enter your email address" required>
    </div>
-
    <div class="field">
     <label for="loginPassword">Password</label>
     <input id="loginPassword" type="password"
      autocomplete="current-password" placeholder="Enter your password" required>
    </div>
-
    <button class="login-button" id="loginButton" type="submit">Sign in securely</button>
   </form>
-
   <div class="login-foot">© 2026 Cabwyse AI · Secure fleet intelligence</div>
  </div>
 </section>
@@ -529,20 +484,16 @@ padding:7px 10px;color:var(--navy);font-size:10px
   <div class="brandmark"><img src="cabwyse%20logo.png" alt="Cabwyse"></div>
   <div><strong>CABWYSE AI</strong><small>FLEET INTELLIGENCE</small></div>
  </div>
-
  <div class="navlabel">WORKSPACE</div>
-
  <button class="navitem active" id="assistantNav" onclick="showPage('assistant')">
   <span>◉</span> AI Fleet Assistant
  </button>
-
  <button class="navitem" id="directoryNav" onclick="showPage('directory')">
   <span>▦</span> Vehicle Directory
  </button>
  <button class="navitem" id="incidentNav" onclick="showPage('incidents')">
   <span>⚠</span> Incident Reporting
-</button>
-
+ </button>
  <div class="sidefoot">
   Secure company workspace<br>
   Access controlled by user permissions.<br><br>
@@ -551,13 +502,11 @@ padding:7px 10px;color:var(--navy);font-size:10px
 </aside>
 
 <main class="main">
-
 <header class="topbar">
  <div>
   <div class="eyebrow">SMARTER FLEET OPERATIONS</div>
   <h1 id="pageTitle">AI Fleet Assistant</h1>
  </div>
-
  <div class="profile">
   <div class="avatar" id="avatar">CA</div>
   <div class="who">
@@ -571,7 +520,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
 <!-- ASSISTANT -->
 <div id="assistantPage">
  <div class="layout">
-
   <section class="content-card chatcard">
    <div class="chathead">
     <div class="botid">
@@ -583,7 +531,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
     </div>
     <div class="online">Connected</div>
    </div>
-
    <div class="messages" id="messages" aria-live="polite">
     <div class="msg">
      <div class="mini">✦</div>
@@ -594,14 +541,12 @@ padding:7px 10px;color:var(--navy);font-size:10px
      </div>
     </div>
    </div>
-
    <div class="suggestions">
     <button onclick="ask('Find a vehicle by registration number')">Find a vehicle</button>
     <button onclick="ask('How do I report a breakdown?')">Breakdown guidance</button>
     <button onclick="ask('What should I do after an accident?')">Accident guidance</button>
     <button onclick="ask('What information should an incident report contain?')">Incident checklist</button>
    </div>
-
    <form class="composer" id="chatForm">
     <input id="userInput" autocomplete="off"
      placeholder="Ask Cabwyse about fleet operations..." aria-label="Message">
@@ -614,7 +559,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
     <div class="stat"><strong id="vehicleStat">—</strong><span>Accessible vehicles</span></div>
     <div class="stat"><strong id="roleStat">—</strong><span>Account role</span></div>
    </div>
-
    <div class="panel">
     <h3>Quick actions</h3>
     <div class="quick">
@@ -629,7 +573,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
      </button>
     </div>
    </div>
-
    <div class="panel">
     <h3>Security and access</h3>
     <div class="notice">
@@ -637,13 +580,11 @@ padding:7px 10px;color:var(--navy);font-size:10px
     </div>
    </div>
   </aside>
-
  </div>
 </div>
 
 <!-- VEHICLE DIRECTORY -->
 <section class="directory-view" id="directoryPage">
-
  <div class="directory-heading">
   <div>
    <h2>Vehicle Directory</h2>
@@ -651,7 +592,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
   </div>
   <div class="directory-badge">LIVE DATABASE</div>
  </div>
-
  <div class="directory-stats">
   <div class="directory-stat">
    <strong id="totalVehicles">0</strong>
@@ -666,18 +606,14 @@ padding:7px 10px;color:var(--navy);font-size:10px
    <span>Matching records</span>
   </div>
  </div>
-
  <div class="content-card directory-card">
-
   <div class="directory-toolbar">
    <input type="search" id="vehicleSearch"
     placeholder="Search truck, cab, chassis, driver or ID...">
    <select id="fleetFilter"><option value="">All Fleets</option></select>
    <select id="modelFilter"><option value="">All Vehicle Models</option></select>
   </div>
-
   <div id="directoryStatus" class="loading">Loading authorised vehicle records...</div>
-
   <div class="directory-table-wrap">
    <table class="directory-table">
     <thead>
@@ -690,7 +626,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
     <tbody id="vehicleTableBody"></tbody>
    </table>
   </div>
-
   <div class="directory-bottom">
    <div id="recordCount">No records loaded</div>
    <div class="pagination">
@@ -699,7 +634,6 @@ padding:7px 10px;color:var(--navy);font-size:10px
     <button id="nextPage">Next →</button>
    </div>
   </div>
-
   <div class="vehicle-details" id="vehicleDetails">
    <div class="details-header">
     <div>
@@ -714,22 +648,21 @@ padding:7px 10px;color:var(--navy);font-size:10px
   </div>
  </div>
 </section>
+
 <!-- INCIDENT REPORTING PAGE -->
 <section id="incidentsPage" class="incident-view" style="display:none;">
-
   <div class="incident-header">
     <div>
       <h2>Fleet Incident Reporting Portal</h2>
       <p>Report and track fleet incidents across your organisation.</p>
     </div>
   </div>
-  <div id="incidentFormContainer" class="incident-card">
 
+  <div id="incidentFormContainer" class="incident-card">
     <h3>Submit New Incident</h3>
     <p>Provide accurate information about the incident.</p>
 
     <form id="incidentForm">
-
       <div class="incident-form-grid">
 
         <div class="incident-field">
@@ -763,6 +696,23 @@ padding:7px 10px;color:var(--navy);font-size:10px
           <label for="incidentDriver">Driver Name</label>
           <input type="text" id="incidentDriver" placeholder="Enter driver's name">
         </div>
+
+        <!-- NEW FIELDS -->
+        <div class="incident-field">
+          <label for="incidentFleet">Fleet</label>
+          <input type="text" id="incidentFleet" placeholder="Enter fleet">
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentCabNumber">Cab Number</label>
+          <input type="text" id="incidentCabNumber" placeholder="Enter cab number">
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentDriverId">Driver ID</label>
+          <input type="text" id="incidentDriverId" placeholder="Enter driver ID">
+        </div>
+        <!-- END NEW FIELDS -->
 
         <div class="incident-field">
           <label for="incidentCategory">Incident Category *</label>
@@ -803,15 +753,12 @@ padding:7px 10px;color:var(--navy);font-size:10px
           <label for="incidentWitnesses">Witnesses</label>
           <textarea id="incidentWitnesses" rows="3" placeholder="Enter witness names or details"></textarea>
         </div>
-
       </div>
 
       <div id="incidentMessage"></div>
-
       <button type="submit" id="submitIncidentBtn" class="incident-submit">
         Submit Incident Report
       </button>
-
     </form>
   </div>
 
@@ -825,14 +772,13 @@ padding:7px 10px;color:var(--navy);font-size:10px
         Refresh
       </button>
     </div>
-
     <div id="incidentHistory">
       <p>Incident reports will appear here.</p>
     </div>
   </div>
-
 </section>
 <!-- END INCIDENT REPORTING PAGE -->
+
 <div class="footer">Cabwyse AI · Secure fleet intelligence platform</div>
 </main>
 </div>
@@ -843,8 +789,7 @@ padding:7px 10px;color:var(--navy);font-size:10px
 /* CABWYSE BACKEND */
 const API = "https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev";
 
-/* Session is held in sessionStorage, not localStorage.
-   Closing the browser tab ends the locally retained session. */
+/* SESSION */
 const SESSION_KEY = "cabwyse_session_token";
 
 let currentUser = null;
@@ -973,7 +918,6 @@ $("loginForm").addEventListener("submit",async event=>{
 
   setToken(result.token);
   $("loginPassword").value = "";
-
   showApplication(result.user);
 
  }catch(error){
@@ -1057,6 +1001,7 @@ function showPage(page){
 }
 
 window.showPage = showPage;
+
 /* VEHICLE DATA MAPPING */
 function mapVehicle(v){
  return {
@@ -1090,6 +1035,11 @@ async function loadVehicles(){
   populateFilters();
   currentPage = 1;
   renderDirectory();
+
+  /* Refresh incident vehicle options if the incident page is open */
+  if($("incidentsPage").style.display !== "none"){
+   populateIncidentVehicles();
+  }
 
   $("directoryStatus").textContent = vehicles.length
    ? vehicles.length + " authorised vehicle record(s) loaded."
@@ -1259,7 +1209,6 @@ function openVehicleDetails(v){
 
  $("vehicleDetails").style.display = "block";
  renderDirectory();
-
  $("vehicleDetails").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -1336,15 +1285,15 @@ $("chatForm").addEventListener("submit",event=>{
  event.preventDefault();
  ask(input.value);
 });
-/* INCIDENT REPORTING FUNCTIONS */
 
-let incidentsLoaded = false;
+/* INCIDENT REPORTING FUNCTIONS */
 
 function showIncidentMessage(message, type="success"){
   $("incidentMessage").innerHTML =
     `<div class="incident-alert ${type}">${escapeHTML(message)}</div>`;
 }
 
+/* POPULATE VEHICLE DROPDOWN */
 function populateIncidentVehicles(){
   const select = $("incidentVehicle");
   const currentValue = select.value;
@@ -1353,25 +1302,45 @@ function populateIncidentVehicles(){
 
   vehicles.forEach(vehicle=>{
     const option = document.createElement("option");
+
     option.value = vehicle.vehicleId;
     option.textContent = `${vehicle.truckNo || "Unknown"} | Cab: ${vehicle.cabNo || "N/A"}`;
+
     option.dataset.registration = vehicle.truckNo || "";
     option.dataset.driver = vehicle.driver || "";
+    option.dataset.fleet = vehicle.fleet || "";
+    option.dataset.cabNumber = vehicle.cabNo || "";
+    option.dataset.driverId = vehicle.driverId || "";
+
     select.appendChild(option);
   });
 
   select.value = currentValue;
+
+  /* Restore the related fields when the dropdown is repopulated */
+  if(select.value){
+    select.dispatchEvent(new Event("change"));
+  }
 }
 
+/* AUTO-FILL VEHICLE, DRIVER, FLEET, CAB AND DRIVER ID */
 $("incidentVehicle").addEventListener("change",()=>{
   const option = $("incidentVehicle").selectedOptions[0];
 
   if(option && option.value){
     $("incidentRegistration").value = option.dataset.registration || "";
     $("incidentDriver").value = option.dataset.driver || "";
+    $("incidentFleet").value = option.dataset.fleet || "";
+    $("incidentCabNumber").value = option.dataset.cabNumber || "";
+    $("incidentDriverId").value = option.dataset.driverId || "";
+  } else {
+    $("incidentFleet").value = "";
+    $("incidentCabNumber").value = "";
+    $("incidentDriverId").value = "";
   }
 });
 
+/* LOAD INCIDENT HISTORY */
 async function loadIncidents(){
   const history = $("incidentHistory");
   history.innerHTML = '<p class="incident-empty">Loading incident reports...</p>';
@@ -1379,8 +1348,6 @@ async function loadIncidents(){
   try{
     const result = await apiRequest("/api/incidents?limit=50&offset=0");
     const reports = result.incidents || [];
-
-    incidentsLoaded = true;
 
     if(!reports.length){
       history.innerHTML = '<p class="incident-empty">No incident reports have been submitted yet.</p>';
@@ -1395,6 +1362,9 @@ async function loadIncidents(){
               <th>Reference</th>
               <th>Date</th>
               <th>Vehicle</th>
+              <th>Fleet</th>
+              <th>Cab Number</th>
+              <th>Driver ID</th>
               <th>Category</th>
               <th>Location</th>
               <th>Status</th>
@@ -1406,6 +1376,9 @@ async function loadIncidents(){
                 <td><strong>${escapeHTML(report.reference_no)}</strong></td>
                 <td>${escapeHTML(report.incident_date)}</td>
                 <td>${escapeHTML(report.vehicle_registration)}</td>
+                <td>${escapeHTML(report.fleet)}</td>
+                <td>${escapeHTML(report.cab_number)}</td>
+                <td>${escapeHTML(report.driver_id)}</td>
                 <td>${escapeHTML(report.category)}</td>
                 <td>${escapeHTML(report.location)}</td>
                 <td><span class="incident-status">${escapeHTML(report.status)}</span></td>
@@ -1421,6 +1394,7 @@ async function loadIncidents(){
   }
 }
 
+/* SUBMIT INCIDENT REPORT */
 $("incidentForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
@@ -1430,8 +1404,6 @@ $("incidentForm").addEventListener("submit",async event=>{
 
   $("incidentMessage").innerHTML = "";
 
-  const vehicleOption = $("incidentVehicle").selectedOptions[0];
-
   const report = {
     incidentDate: $("incidentDate").value,
     incidentTime: $("incidentTime").value,
@@ -1439,6 +1411,12 @@ $("incidentForm").addEventListener("submit",async event=>{
     vehicleId: $("incidentVehicle").value,
     vehicleRegistration: $("incidentRegistration").value.trim(),
     driverName: $("incidentDriver").value.trim(),
+
+    /* NEW INCIDENT INFORMATION */
+    fleet: $("incidentFleet").value.trim(),
+    cabNumber: $("incidentCabNumber").value.trim(),
+    driverId: $("incidentDriverId").value.trim(),
+
     category: $("incidentCategory").value,
     description: $("incidentDescription").value.trim(),
     injuries: $("incidentInjuries").value.trim(),
@@ -1469,9 +1447,9 @@ $("incidentForm").addEventListener("submit",async event=>{
   }
 });
 
+/* REFRESH INCIDENT HISTORY */
 $("refreshIncidentsBtn").addEventListener("click",loadIncidents);
 
-/* END INCIDENT REPORTING FUNCTIONS */
 /* START APPLICATION */
 initialise();
 
