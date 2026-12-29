@@ -266,6 +266,220 @@ padding:7px 10px;color:var(--navy);font-size:10px
 .directory-bottom{align-items:flex-start;flex-direction:column}
 .login-card{padding:25px}
 }
+/* INCIDENT REPORTING */
+.incident-view {
+  width: 100%;
+  padding: 10px 0 30px;
+}
+
+.incident-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.incident-header h2 {
+  color: var(--text, #10243a);
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.incident-header p,
+.incident-card > p,
+.incident-history-header p {
+  color: #7b8794;
+  margin: 0;
+  font-size: 13px;
+}
+
+.incident-card {
+  background: #fff;
+  border: 1px solid #e5e9ef;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(16,36,58,.04);
+}
+
+.incident-card h3 {
+  color: #10243a;
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.incident-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.incident-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.incident-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #344256;
+}
+
+.incident-field input,
+.incident-field select,
+.incident-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce2e9;
+  border-radius: 7px;
+  padding: 11px 12px;
+  background: #fff;
+  color: #253448;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.incident-field input:focus,
+.incident-field select:focus,
+.incident-field textarea:focus {
+  border-color: #e87524;
+  box-shadow: 0 0 0 3px rgba(232,117,36,.10);
+}
+
+.incident-field textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.incident-full {
+  grid-column: 1 / -1;
+}
+
+.incident-submit,
+.incident-refresh {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.incident-submit {
+  background: #e87524;
+  color: #fff;
+  margin-top: 20px;
+}
+
+.incident-submit:hover {
+  background: #cf641b;
+}
+
+.incident-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.incident-refresh {
+  background: #edf1f5;
+  color: #10243a;
+}
+
+.incident-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#incidentMessage {
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.incident-alert {
+  padding: 12px 14px;
+  border-radius: 7px;
+  line-height: 1.5;
+}
+
+.incident-alert.success {
+  background: #eaf7ef;
+  color: #176b39;
+}
+
+.incident-alert.error {
+  background: #fff0ed;
+  color: #a52d1b;
+}
+
+.incident-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.incident-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  font-size: 13px;
+}
+
+.incident-table th,
+.incident-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f3;
+  text-align: left;
+}
+
+.incident-table th {
+  color: #657386;
+  background: #f7f9fb;
+  font-weight: 600;
+}
+
+.incident-table td {
+  color: #344256;
+}
+
+.incident-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff3e8;
+  color: #b85c16;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.incident-empty {
+  color: #7b8794;
+  font-size: 13px;
+  padding: 16px 0;
+}
+
+@media (max-width: 700px) {
+  .incident-card {
+    padding: 17px;
+  }
+
+  .incident-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .incident-full {
+    grid-column: auto;
+  }
+
+  .incident-history-header {
+    align-items: flex-start;
+  }
+} 
 </style>
 </head>
 
@@ -323,6 +537,9 @@ padding:7px 10px;color:var(--navy);font-size:10px
  <button class="navitem" id="directoryNav" onclick="showPage('directory')">
   <span>▦</span> Vehicle Directory
  </button>
+ <button class="navitem" id="incidentNav" onclick="showPage('incidents')">
+  <span>⚠</span> Incident Reporting
+</button>
 
  <div class="sidefoot">
   Secure company workspace<br>
@@ -495,7 +712,126 @@ padding:7px 10px;color:var(--navy);font-size:10px
   </div>
  </div>
 </section>
+<!-- INCIDENT REPORTING PAGE -->
+<section id="incidentsPage" class="incident-view" style="display:none;">
 
+  <div class="incident-header">
+    <div>
+      <h2>Incident Reporting</h2>
+      <p>Report and track fleet incidents across your organisation.</p>
+    </div>
+  </div>
+
+  <div id="incidentFormContainer" class="incident-card">
+
+    <h3>Submit New Incident</h3>
+    <p>Provide accurate information about the incident.</p>
+
+    <form id="incidentForm">
+
+      <div class="incident-form-grid">
+
+        <div class="incident-field">
+          <label for="incidentDate">Incident Date *</label>
+          <input type="date" id="incidentDate" required>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentTime">Incident Time</label>
+          <input type="time" id="incidentTime">
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentLocation">Incident Location *</label>
+          <input type="text" id="incidentLocation" placeholder="Enter incident location" required>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentVehicle">Vehicle</label>
+          <select id="incidentVehicle">
+            <option value="">Select vehicle (optional)</option>
+          </select>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentRegistration">Vehicle Registration *</label>
+          <input type="text" id="incidentRegistration" placeholder="Enter vehicle registration" required>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentDriver">Driver Name</label>
+          <input type="text" id="incidentDriver" placeholder="Enter driver's name">
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentCategory">Incident Category *</label>
+          <select id="incidentCategory" required>
+            <option value="">Select category</option>
+            <option value="Road Traffic Accident">Road Traffic Accident</option>
+            <option value="Vehicle Breakdown">Vehicle Breakdown</option>
+            <option value="Fire Incident">Fire Incident</option>
+            <option value="Vehicle Damage">Vehicle Damage</option>
+            <option value="Cargo Incident">Cargo Incident</option>
+            <option value="Theft or Security">Theft or Security</option>
+            <option value="Near Miss">Near Miss</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="incident-field incident-full">
+          <label for="incidentDescription">Incident Description *</label>
+          <textarea id="incidentDescription" rows="4" placeholder="Describe what happened..." required></textarea>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentInjuries">Injuries</label>
+          <textarea id="incidentInjuries" rows="3" placeholder="Describe any injuries, or enter None"></textarea>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentDamage">Vehicle / Property Damage</label>
+          <textarea id="incidentDamage" rows="3" placeholder="Describe any damage, or enter None"></textarea>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentActions">Immediate Actions Taken</label>
+          <textarea id="incidentActions" rows="3" placeholder="Describe actions taken immediately"></textarea>
+        </div>
+
+        <div class="incident-field">
+          <label for="incidentWitnesses">Witnesses</label>
+          <textarea id="incidentWitnesses" rows="3" placeholder="Enter witness names or details"></textarea>
+        </div>
+
+      </div>
+
+      <div id="incidentMessage"></div>
+
+      <button type="submit" id="submitIncidentBtn" class="incident-submit">
+        Submit Incident Report
+      </button>
+
+    </form>
+  </div>
+
+  <div class="incident-card">
+    <div class="incident-history-header">
+      <div>
+        <h3>Incident History</h3>
+        <p>Previously submitted incident reports.</p>
+      </div>
+      <button type="button" id="refreshIncidentsBtn" class="incident-refresh">
+        Refresh
+      </button>
+    </div>
+
+    <div id="incidentHistory">
+      <p>Incident reports will appear here.</p>
+    </div>
+  </div>
+
+</section>
+<!-- END INCIDENT REPORTING PAGE -->
 <div class="footer">Cabwyse AI · Secure fleet intelligence platform</div>
 </main>
 </div>
@@ -689,24 +1025,37 @@ $("logoutButton").addEventListener("click",async()=>{
 
 /* PAGE NAVIGATION */
 function showPage(page){
- const directory = page === "directory";
 
- $("assistantPage").style.display = directory ? "none" : "block";
- $("directoryPage").style.display = directory ? "block" : "none";
+  const assistant = page === "assistant";
+  const directory = page === "directory";
+  const incidents = page === "incidents";
 
- $("assistantNav").classList.toggle("active",!directory);
- $("directoryNav").classList.toggle("active",directory);
+  $("assistantPage").style.display = assistant ? "block" : "none";
+  $("directoryPage").style.display = directory ? "block" : "none";
+  $("incidentsPage").style.display = incidents ? "block" : "none";
 
- $("pageTitle").textContent = directory ? "Vehicle Directory" : "AI Fleet Assistant";
+  $("assistantNav").classList.toggle("active",assistant);
+  $("directoryNav").classList.toggle("active",directory);
+  $("incidentNav").classList.toggle("active",incidents);
 
- if(directory && vehicles.length === 0){
-  loadVehicles();
- }
+  $("pageTitle").textContent =
+    assistant ? "AI Fleet Assistant" :
+    directory ? "Vehicle Directory" :
+    "Incident Reporting";
 
- window.scrollTo({top:0,behavior:"smooth"});
+  if(directory && vehicles.length === 0){
+    loadVehicles();
+  }
+
+  if(incidents){
+    populateIncidentVehicles();
+    loadIncidents();
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-window.showPage = showPage;
 
+window.showPage = showPage;
 /* VEHICLE DATA MAPPING */
 function mapVehicle(v){
  return {
@@ -986,7 +1335,142 @@ $("chatForm").addEventListener("submit",event=>{
  event.preventDefault();
  ask(input.value);
 });
+/* INCIDENT REPORTING FUNCTIONS */
 
+let incidentsLoaded = false;
+
+function showIncidentMessage(message, type="success"){
+  $("incidentMessage").innerHTML =
+    `<div class="incident-alert ${type}">${escapeHTML(message)}</div>`;
+}
+
+function populateIncidentVehicles(){
+  const select = $("incidentVehicle");
+  const currentValue = select.value;
+
+  select.innerHTML = '<option value="">Select vehicle (optional)</option>';
+
+  vehicles.forEach(vehicle=>{
+    const option = document.createElement("option");
+    option.value = vehicle.vehicleId;
+    option.textContent = `${vehicle.truckNo || "Unknown"} | Cab: ${vehicle.cabNo || "N/A"}`;
+    option.dataset.registration = vehicle.truckNo || "";
+    option.dataset.driver = vehicle.driver || "";
+    select.appendChild(option);
+  });
+
+  select.value = currentValue;
+}
+
+$("incidentVehicle").addEventListener("change",()=>{
+  const option = $("incidentVehicle").selectedOptions[0];
+
+  if(option && option.value){
+    $("incidentRegistration").value = option.dataset.registration || "";
+    $("incidentDriver").value = option.dataset.driver || "";
+  }
+});
+
+async function loadIncidents(){
+  const history = $("incidentHistory");
+  history.innerHTML = '<p class="incident-empty">Loading incident reports...</p>';
+
+  try{
+    const result = await apiRequest("/api/incidents?limit=50&offset=0");
+    const reports = result.incidents || [];
+
+    incidentsLoaded = true;
+
+    if(!reports.length){
+      history.innerHTML = '<p class="incident-empty">No incident reports have been submitted yet.</p>';
+      return;
+    }
+
+    history.innerHTML = `
+      <div class="incident-table-wrap">
+        <table class="incident-table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Date</th>
+              <th>Vehicle</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${reports.map(report=>`
+              <tr>
+                <td><strong>${escapeHTML(report.reference_no)}</strong></td>
+                <td>${escapeHTML(report.incident_date)}</td>
+                <td>${escapeHTML(report.vehicle_registration)}</td>
+                <td>${escapeHTML(report.category)}</td>
+                <td>${escapeHTML(report.location)}</td>
+                <td><span class="incident-status">${escapeHTML(report.status)}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }catch(error){
+    history.innerHTML =
+      `<p class="incident-empty">Unable to load reports: ${escapeHTML(error.message)}</p>`;
+  }
+}
+
+$("incidentForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button = $("submitIncidentBtn");
+  button.disabled = true;
+  button.textContent = "Submitting report...";
+
+  $("incidentMessage").innerHTML = "";
+
+  const vehicleOption = $("incidentVehicle").selectedOptions[0];
+
+  const report = {
+    incidentDate: $("incidentDate").value,
+    incidentTime: $("incidentTime").value,
+    location: $("incidentLocation").value.trim(),
+    vehicleId: $("incidentVehicle").value,
+    vehicleRegistration: $("incidentRegistration").value.trim(),
+    driverName: $("incidentDriver").value.trim(),
+    category: $("incidentCategory").value,
+    description: $("incidentDescription").value.trim(),
+    injuries: $("incidentInjuries").value.trim(),
+    vehicleDamage: $("incidentDamage").value.trim(),
+    immediateActions: $("incidentActions").value.trim(),
+    witnesses: $("incidentWitnesses").value.trim()
+  };
+
+  try{
+    const result = await apiRequest("/api/incidents",{
+      method:"POST",
+      body:JSON.stringify(report)
+    });
+
+    showIncidentMessage(
+      `Incident submitted successfully! Reference number: ${result.report.referenceNo}`
+    );
+
+    $("incidentForm").reset();
+
+    await loadIncidents();
+
+  }catch(error){
+    showIncidentMessage(error.message,"error");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Submit Incident Report";
+  }
+});
+
+$("refreshIncidentsBtn").addEventListener("click",loadIncidents);
+
+/* END INCIDENT REPORTING FUNCTIONS */
 /* START APPLICATION */
 initialise();
 
