@@ -300,9 +300,77 @@ padding:7px 10px;color:var(--navy);font-size:10px
 }
 .incident-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "date time cab"
+    "vehicle registration fleet"
+    "driver driverid location"
+    "category injuries damage"
+    "actions witnesses empty"
+    "description description description";
+  gap: 20px;
   margin-top: 22px;
+  align-items: start;
+}
+
+.incident-form-grid > .incident-field:nth-child(1) {
+  grid-area: date;
+}
+
+.incident-form-grid > .incident-field:nth-child(2) {
+  grid-area: time;
+}
+
+.incident-form-grid > .incident-field:nth-child(3) {
+  grid-area: location;
+}
+
+.incident-form-grid > .incident-field:nth-child(4) {
+  grid-area: vehicle;
+}
+
+.incident-form-grid > .incident-field:nth-child(5) {
+  grid-area: registration;
+}
+
+.incident-form-grid > .incident-field:nth-child(6) {
+  grid-area: driver;
+}
+
+.incident-form-grid > .incident-field:nth-child(7) {
+  grid-area: fleet;
+}
+
+.incident-form-grid > .incident-field:nth-child(8) {
+  grid-area: cab;
+}
+
+.incident-form-grid > .incident-field:nth-child(9) {
+  grid-area: driverid;
+}
+
+.incident-form-grid > .incident-field:nth-child(10) {
+  grid-area: category;
+}
+
+.incident-form-grid > .incident-field:nth-child(11) {
+  grid-area: description;
+}
+
+.incident-form-grid > .incident-field:nth-child(12) {
+  grid-area: injuries;
+}
+
+.incident-form-grid > .incident-field:nth-child(13) {
+  grid-area: damage;
+}
+
+.incident-form-grid > .incident-field:nth-child(14) {
+  grid-area: actions;
+}
+
+.incident-form-grid > .incident-field:nth-child(15) {
+  grid-area: witnesses;
 }
 .incident-field {
   display: flex;
@@ -430,15 +498,24 @@ padding:7px 10px;color:var(--navy);font-size:10px
   padding: 16px 0;
 }
 @media (max-width: 700px) {
+  @media (max-width: 700px) {
   .incident-card {
     padding: 17px;
   }
+
   .incident-form-grid {
     grid-template-columns: 1fr;
+    grid-template-areas: none;
   }
+
+  .incident-form-grid > .incident-field {
+    grid-area: auto;
+  }
+
   .incident-full {
     grid-column: auto;
   }
+
   .incident-history-header {
     align-items: flex-start;
   }
