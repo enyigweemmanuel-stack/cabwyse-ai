@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,212 +9,127 @@
 
 <style>
 :root{
---navy:#10243a;
---navy2:#183752;
---orange:#f28c28;
---ink:#1c2936;
---muted:#718096;
---line:#e5eaf0;
---bg:#f3f6fa;
---white:#fff;
---green:#16845b;
---red:#c74747;
---shadow:0 12px 35px rgba(16,36,58,.09)
+--navy:#10243a;--navy2:#183752;--orange:#f28c28;
+--ink:#1c2936;--muted:#718096;--line:#e5eaf0;
+--bg:#f3f6fa;--white:#fff;--green:#16845b;
+--red:#c74747;--shadow:0 12px 35px rgba(16,36,58,.09)
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
-button,input{font-family:inherit}
+button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
 /* LOGIN */
-.login-screen{
-min-height:100vh;display:flex;align-items:center;justify-content:center;
-padding:20px;background:linear-gradient(135deg,#10243a,#183752)
-}
-.login-card{
-width:100%;max-width:420px;background:white;border-radius:18px;
-padding:35px;box-shadow:0 25px 70px rgba(0,0,0,.25)
-}
-.login-brand{text-align:center;margin-bottom:27px}
-.login-brand img{width:120px;height:120px;object-fit:contain}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#10243a,#183752)}
+.login-card{width:100%;max-width:430px;background:white;border-radius:18px;padding:32px;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.login-brand{text-align:center;margin-bottom:25px}
+.login-brand img{width:110px;height:110px;object-fit:contain}
 .login-brand h1{font-size:23px;color:var(--navy);margin:10px 0 4px}
 .login-brand p{font-size:10px;letter-spacing:2px;color:var(--muted);margin:0}
 .login-card h2{font-size:18px;color:var(--navy);margin:0 0 7px}
-.login-description{font-size:12px;color:var(--muted);margin:0 0 23px}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:11px;font-weight:700;color:#526477;margin-bottom:7px}
-.field input{
-width:100%;padding:13px;border:1px solid var(--line);
-border-radius:9px;font-size:13px;outline:none
+.login-description{font-size:12px;color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:15px}
+.field label,.company-field label{display:block;font-size:11px;font-weight:700;color:#526477;margin-bottom:7px}
+.field input,.company-field input,.company-field select{
+width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:12px;outline:none;background:white
 }
-.field input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #fff0e1}
-.login-button{
-width:100%;padding:14px;border:0;border-radius:9px;
-background:var(--orange);color:white;font-size:13px;font-weight:800
-}
+.field input:focus,.company-field input:focus,.company-field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #fff0e1}
+.login-button{width:100%;padding:14px;border:0;border-radius:9px;background:var(--orange);color:white;font-size:13px;font-weight:800}
 .login-button:hover{background:#df7919}
 .login-button:disabled{opacity:.6;cursor:wait}
-.login-error{
-background:#fff0f0;color:var(--red);border:1px solid #f4d0d0;
-padding:11px;border-radius:8px;font-size:11px;margin-bottom:15px;line-height:1.5
-}
-.login-foot{text-align:center;color:#9aa6b2;font-size:10px;margin-top:22px}
+.login-error{background:#fff0f0;color:var(--red);border:1px solid #f4d0d0;padding:11px;border-radius:8px;font-size:11px;margin-bottom:15px;line-height:1.5}
+.login-foot{text-align:center;color:#9aa6b2;font-size:10px;margin-top:20px}
+.public-apply{text-align:center;margin-top:17px;font-size:11px;color:#68788a}
+.text-button{border:0;background:none;color:#c76b13;font-weight:800;font-size:11px;padding:5px}
 
 /* APPLICATION */
 .app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
-.sidebar{
-background:linear-gradient(180deg,#10243a,#142e47);color:#fff;
-padding:24px 17px;display:flex;flex-direction:column
-}
+.sidebar{background:linear-gradient(180deg,#10243a,#142e47);color:#fff;padding:24px 17px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:10px;padding:3px 7px 28px}
-.brandmark{
-width:36px;height:36px;border-radius:8px;background:white;
-display:grid;place-items:center;overflow:hidden;flex-shrink:0
-}
+.brandmark{width:36px;height:36px;border-radius:8px;background:white;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .brandmark img{width:100%;height:100%;object-fit:contain;padding:2px}
 .brand strong{font-size:17px;letter-spacing:.5px}
 .brand small{display:block;color:#b7c5d2;font-size:9px;letter-spacing:1.4px;margin-top:3px}
 .navlabel{font-size:10px;color:#8298ac;letter-spacing:1.5px;margin:8px 9px 10px}
-.navitem{
-width:100%;border:0;background:transparent;padding:12px;
-border-radius:9px;color:#d5e0e9;font-size:12px;margin:3px 0;
-display:flex;gap:11px;align-items:center;text-align:left
-}
+.navitem{width:100%;border:0;background:transparent;padding:12px;border-radius:9px;color:#d5e0e9;font-size:12px;margin:3px 0;display:flex;gap:11px;align-items:center;text-align:left}
 .navitem:hover{background:#1d3b55}
 .navitem.active{background:#25445f;color:white;border-left:3px solid var(--orange)}
 .navitem span{font-size:16px;width:18px}
-.sidefoot{
-margin-top:auto;border-top:1px solid #31506a;padding:16px 8px 0;
-color:#9eb0c0;font-size:10px;line-height:1.7
-}
+.sidefoot{margin-top:auto;border-top:1px solid #31506a;padding:16px 8px 0;color:#9eb0c0;font-size:10px;line-height:1.7}
 .main{padding:25px 30px;max-width:1550px;width:100%;margin:auto;min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px;gap:12px}
 .eyebrow{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:1.7px}
 .topbar h1{font-size:24px;margin:5px 0 0;color:var(--navy)}
 .profile{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
-.avatar{
-width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-background:#e6edf4;color:var(--navy);font-weight:800
-}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e6edf4;color:var(--navy);font-weight:800}
 .profile b{color:var(--navy)}
-.logout{
-border:1px solid #dce4ec;background:white;color:var(--navy);
-padding:9px 12px;border-radius:8px;font-size:11px;font-weight:700
-}
-.logout:hover{border-color:var(--orange);color:#bd6815}
-.content-card,.panel,.stat{
-background:white;border:1px solid var(--line);border-radius:14px;
-box-shadow:var(--shadow)
-}
+.logout{border:1px solid #dce4ec;background:white;color:var(--navy);padding:9px 12px;border-radius:8px;font-size:11px;font-weight:700}
+.content-card,.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 
-/* CHAT */
+/* ASSISTANT */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
 .chatcard{overflow:hidden;display:flex;flex-direction:column;min-height:650px}
-.chathead{
-padding:16px 19px;border-bottom:1px solid var(--line);
-display:flex;align-items:center;justify-content:space-between
-}
+.chathead{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .botid{display:flex;align-items:center;gap:10px}
-.boticon{
-width:40px;height:40px;border-radius:12px;background:#fff1e4;
-color:#d87516;display:grid;place-items:center;font-size:22px;font-weight:800
-}
+.boticon{width:40px;height:40px;border-radius:12px;background:#fff1e4;color:#d87516;display:grid;place-items:center;font-size:22px;font-weight:800}
 .botid strong{display:block;color:var(--navy);font-size:13px}
 .botid small{color:var(--muted);font-size:10px}
 .online{font-size:10px;color:var(--green);font-weight:700}
-.online:before{
-content:'';display:inline-block;width:7px;height:7px;border-radius:50%;
-background:#25ae79;margin-right:6px
-}
-.messages{
-padding:20px;overflow-y:auto;flex:1;max-height:470px;
-background:linear-gradient(#fff,#fbfcfe)
-}
+.online:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#25ae79;margin-right:6px}
+.messages{padding:20px;overflow-y:auto;flex:1;max-height:470px;background:linear-gradient(#fff,#fbfcfe)}
 .msg{display:flex;gap:9px;margin:0 0 17px;align-items:flex-start}
 .msg.user{flex-direction:row-reverse}
-.mini{
-width:28px;height:28px;border-radius:9px;background:#fff0e0;
-color:#c96c10;display:grid;place-items:center;font-size:12px;flex-shrink:0
-}
+.mini{width:28px;height:28px;border-radius:9px;background:#fff0e0;color:#c96c10;display:grid;place-items:center;font-size:12px;flex-shrink:0}
 .user .mini{background:#e7edf5;color:var(--navy)}
-.bubble{
-max-width:min(82%,650px);padding:12px 14px;border-radius:4px 13px 13px 13px;
-background:#f0f4f8;font-size:12px;line-height:1.6;color:#293747;
-overflow-wrap:anywhere
-}
+.bubble{max-width:min(82%,650px);padding:12px 14px;border-radius:4px 13px 13px 13px;background:#f0f4f8;font-size:12px;line-height:1.6;color:#293747;overflow-wrap:anywhere}
 .user .bubble{background:var(--navy2);color:white;border-radius:13px 4px 13px 13px}
 .bubble p{margin:0 0 8px}
 .bubble p:last-child{margin-bottom:0}
 .suggestions{padding:0 18px 12px;display:flex;gap:7px;flex-wrap:wrap}
-.suggestions button{
-border:1px solid #dce5ed;background:white;color:#44576a;
-padding:8px 10px;border-radius:20px;font-size:10px
-}
-.suggestions button:hover{border-color:var(--orange);color:#b75f0a}
+.suggestions button{border:1px solid #dce5ed;background:white;color:#44576a;padding:8px 10px;border-radius:20px;font-size:10px}
 .composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px;background:white}
-.composer input{
-flex:1;border:1px solid #dce4ec;border-radius:9px;
-padding:12px;font-size:12px;outline:none;min-width:0
-}
-.composer input:focus{border-color:var(--orange)}
+.composer input{flex:1;border:1px solid #dce4ec;border-radius:9px;padding:12px;font-size:12px;outline:none;min-width:0}
 .send{border:0;background:var(--orange);color:white;border-radius:9px;padding:0 18px;font-weight:800}
 .right{display:flex;flex-direction:column;gap:13px}
-.panel{padding:16px}
-.panel h3{font-size:12px;color:var(--navy);margin:0 0 12px}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{padding:13px;box-shadow:none}
 .stat strong{display:block;font-size:21px;color:var(--navy)}
 .stat span{font-size:10px;color:var(--muted)}
+.panel{padding:16px}
+.panel h3{font-size:12px;color:var(--navy);margin:0 0 12px}
 .quick{display:flex;flex-direction:column;gap:7px}
-.quick button{
-background:#f8fafc;border:1px solid #e8edf2;border-radius:8px;
-padding:10px;text-align:left;color:#35485a;font-size:10px
-}
-.quick button:hover{background:#fff5e9;border-color:#f5d4b2}
+.quick button{background:#f8fafc;border:1px solid #e8edf2;border-radius:8px;padding:10px;text-align:left;color:#35485a;font-size:10px}
 .quick b{display:block;color:var(--navy);font-size:11px;margin-bottom:3px}
 .notice{font-size:10px;color:#788797;line-height:1.7;background:#f7f9fb;border-radius:8px;padding:11px}
 
 /* DIRECTORY */
-.directory-view{display:none}
+.directory-view,.incident-view,.company-view,.settings-view{display:none;width:100%;padding:10px 0 30px}
 .directory-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:17px}
-.directory-heading h2{color:var(--navy);font-size:20px;margin:0 0 6px}
-.directory-heading p{color:var(--muted);font-size:11px;margin:0;line-height:1.5}
-.directory-badge{
-background:#e9f8f1;color:var(--green);border:1px solid #ccebdc;
-padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800
-}
+.directory-heading h2,.incident-header h2,.company-heading h2{color:var(--navy);font-size:22px;margin:0 0 6px}
+.directory-heading p,.incident-header p,.company-heading p{color:var(--muted);font-size:11px;margin:0;line-height:1.5}
+.directory-badge{background:#e9f8f1;color:var(--green);border:1px solid #ccebdc;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800}
 .directory-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:15px}
 .directory-stat{background:white;border:1px solid var(--line);border-radius:11px;padding:13px;box-shadow:var(--shadow)}
 .directory-stat strong{display:block;font-size:21px;color:var(--navy)}
 .directory-stat span{font-size:10px;color:var(--muted)}
 .directory-card{padding:16px;min-width:0}
 .directory-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) 190px 190px;gap:9px;margin-bottom:14px}
-.directory-toolbar input,.directory-toolbar select{
-width:100%;padding:11px;border:1px solid #dce4ec;border-radius:8px;
-font-size:11px;background:white;color:var(--ink);outline:none;min-width:0
-}
-.directory-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px}
-.directory-table{width:100%;border-collapse:collapse;min-width:850px;font-size:10px}
-.directory-table th{
-background:#f5f8fb;color:#617184;font-size:9px;letter-spacing:.4px;
-text-transform:uppercase;text-align:left;padding:12px 10px;white-space:nowrap
-}
-.directory-table td{padding:12px 10px;border-top:1px solid #edf0f4;color:#394b5d;white-space:nowrap}
+.directory-toolbar input,.directory-toolbar select{width:100%;padding:11px;border:1px solid #dce4ec;border-radius:8px;font-size:11px;background:white;min-width:0}
+.directory-table-wrap,.company-table-wrap,.incident-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+.directory-table,.company-table,.incident-table{width:100%;border-collapse:collapse;min-width:800px;font-size:10px}
+.directory-table th,.company-table th,.incident-table th{background:#f5f8fb;color:#617184;text-align:left;padding:12px 10px;font-size:9px;text-transform:uppercase;white-space:nowrap}
+.directory-table td,.company-table td,.incident-table td{padding:12px 10px;border-top:1px solid #edf0f4;color:#394b5d;white-space:nowrap}
 .directory-table tbody tr{cursor:pointer}
-.directory-table tbody tr:hover{background:#fff8f0}
 .truck-number{font-weight:800;color:var(--navy)}
-.view-link{color:#c76b13;font-weight:800;font-size:10px}
-.directory-empty{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.view-link{color:#c76b13;font-weight:800}
+.directory-empty,.company-empty{padding:25px;text-align:center;color:var(--muted);font-size:11px}
 .directory-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;font-size:10px;color:var(--muted)}
 .pagination{display:flex;gap:6px;align-items:center}
-.pagination button{
-border:1px solid var(--line);background:white;border-radius:7px;
-padding:7px 10px;color:var(--navy);font-size:10px
-}
+.pagination button,.company-secondary,.incident-refresh{border:1px solid var(--line);background:white;border-radius:7px;padding:8px 11px;color:var(--navy);font-size:10px;font-weight:700}
 .pagination button:disabled{opacity:.4;cursor:not-allowed}
 .vehicle-details{margin-top:16px;display:none;border:1px solid #dce5ed;border-radius:11px;overflow:hidden;background:white}
-.details-header{background:var(--navy);color:white;padding:14px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.details-header{background:var(--navy);color:white;padding:14px 17px;display:flex;justify-content:space-between;align-items:center}
 .details-header h3{margin:0 0 4px;font-size:13px}
 .details-header p{margin:0;font-size:10px;color:#c4d1dd}
 .close-details{background:transparent;border:1px solid #6b8298;color:white;border-radius:7px;padding:7px 10px;font-size:10px}
@@ -223,228 +138,89 @@ padding:7px 10px;color:var(--navy);font-size:10px
 .detail-field{padding:10px;background:#f7f9fb;border-radius:8px;min-width:0}
 .detail-field label{display:block;font-size:9px;color:#8290a0;text-transform:uppercase;margin-bottom:5px}
 .detail-field strong{font-size:10px;color:var(--navy);overflow-wrap:anywhere}
-.phone-field{background:#fff4e8;border:1px solid #f8dfc2}
+
+/* INCIDENTS */
+.incident-card,.company-card{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:17px 0;box-shadow:var(--shadow)}
+.incident-card h3,.company-card h3{color:var(--navy);font-size:15px;margin:0 0 7px}
+.incident-card>p,.incident-history-header p,.company-card p{color:var(--muted);font-size:11px;margin:0 0 15px}
+.incident-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.incident-field,.company-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.incident-field label{font-size:11px;font-weight:700;color:#344256}
+.incident-field input,.incident-field select,.incident-field textarea{width:100%;border:1px solid #dce2e9;border-radius:7px;padding:11px;background:white;color:#253448;font-size:12px;min-width:0}
+.incident-field textarea{resize:vertical;min-height:75px}
+.incident-full{grid-column:1/-1}
+.incident-submit,.company-action{border:0;border-radius:8px;padding:12px 17px;background:var(--orange);color:white;font-size:11px;font-weight:800;margin-top:15px}
+.incident-submit:disabled,.company-action:disabled{opacity:.6;cursor:wait}
+.incident-history-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.incident-status,.company-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e9f8f1;color:var(--green);font-size:9px;font-weight:800;text-transform:capitalize}
+.incident-alert,.company-message{padding:11px;border-radius:8px;font-size:11px;line-height:1.6;margin-top:12px}
+.success{background:#eaf7ef;color:#176b39}
+.error{background:#fff0ed;color:#a52d1b}
+.incident-empty{color:var(--muted);font-size:12px;padding:15px 0}
+
+/* COMPANY MANAGEMENT */
+.company-heading{margin-bottom:18px}
+.company-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.company-stat{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.company-stat strong{display:block;font-size:24px;color:var(--navy);margin-bottom:5px}
+.company-stat span{font-size:10px;color:var(--muted)}
+.company-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.company-tab{padding:10px 13px;border:1px solid var(--line);background:white;border-radius:8px;font-size:10px;color:#45576a}
+.company-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.company-panel{display:none}
+.company-panel.active{display:block}
+.company-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.company-table{min-width:850px;font-size:10px}
+.company-status.pending{background:#fff4e5;color:#a96314}
+.company-status.suspended,.company-status.rejected{background:#fff0f0;color:var(--red)}
+.company-row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.company-row-actions button{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:white;color:var(--navy);font-size:9px;font-weight:700}
+.company-row-actions button.danger{color:var(--red)}
+.company-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.company-toolbar input{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:11px;min-width:200px}
+.settings-card{max-width:650px}
+.loading{text-align:center;padding:20px;color:var(--muted);font-size:11px}
 .footer{text-align:center;color:#9aa6b2;font-size:10px;margin:17px 0}
-.loading{color:var(--muted);font-size:11px;padding:20px;text-align:center}
 
 @media(max-width:1050px){
-.layout{grid-template-columns:1fr}
-.right{display:grid;grid-template-columns:1fr 1fr}
-.directory-toolbar{grid-template-columns:1fr 1fr}
-.directory-toolbar input{grid-column:1/-1}
+.layout{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr 1fr}
+.directory-toolbar{grid-template-columns:1fr 1fr}.directory-toolbar input{grid-column:1/-1}
 .details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:850px){
-.app{grid-template-columns:1fr}
-.sidebar{display:none}
-.main{padding:17px 13px}
-.chatcard{min-height:600px}
+.app{grid-template-columns:1fr}.sidebar{display:none}
+.main{padding:17px 13px}.chatcard{min-height:600px}
 .messages{max-height:420px}
 }
+@media(max-width:700px){
+.incident-form-grid{grid-template-columns:1fr}
+.incident-full{grid-column:auto}
+}
 @media(max-width:560px){
-.main{padding:13px 9px}
-.topbar h1{font-size:19px}
-.profile .who{display:none}
-.profile{gap:6px}
-.right{display:flex}
-.chathead{padding:12px}
-.messages{padding:14px}
-.bubble{max-width:88%}
-.composer{padding:10px}
-.send{padding:0 13px}
+.main{padding:13px 9px}.topbar h1{font-size:19px}
+.profile .who{display:none}.profile{gap:6px}
+.right{display:flex}.chathead{padding:12px}
+.messages{padding:14px}.bubble{max-width:88%}
+.composer{padding:10px}.send{padding:0 13px}
 .directory-heading{flex-direction:column}
-.directory-stats{gap:6px}
-.directory-stat{padding:9px}
+.directory-stats{gap:6px}.directory-stat{padding:9px}
 .directory-stat strong{font-size:18px}
 .directory-toolbar{grid-template-columns:1fr}
 .directory-toolbar input{grid-column:auto}
-.directory-card{padding:10px}
+.directory-card,.incident-card,.company-card{padding:13px}
 .details-grid{grid-template-columns:1fr 1fr}
 .directory-bottom{align-items:flex-start;flex-direction:column}
-.login-card{padding:25px}
-}
-
-/* INCIDENT REPORTING */
-.incident-view{
-width:100%;
-padding:10px 0 30px;
-}
-.incident-header h2{
-color:var(--navy);
-margin:0 0 6px;
-font-size:24px;
-}
-.incident-header p,
-.incident-card > p,
-.incident-history-header p{
-color:#7b8794;
-margin:0;
-font-size:13px;
-font-weight:600;
-}
-.incident-card{
-background:#fff;
-border:1px solid #e5e9ef;
-border-radius:12px;
-padding:24px;
-margin-bottom:22px;
-box-shadow:0 3px 12px rgba(16,36,58,.04);
-}
-.incident-card h3{
-color:#10243a;
-margin:0 0 7px;
-font-size:18px;
-}
-
-/* THREE-COLUMN INCIDENT FORM */
-.incident-form-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-grid-template-areas:
-"date time cab"
-"vehicle registration fleet"
-"driver driverid location"
-"category injuries damage"
-"actions witnesses ."
-"description description description";
-gap:20px;
-margin-top:22px;
-align-items:start;
-}
-
-.incident-form-grid > .incident-field:nth-child(1){grid-area:date}
-.incident-form-grid > .incident-field:nth-child(2){grid-area:time}
-.incident-form-grid > .incident-field:nth-child(3){grid-area:location}
-.incident-form-grid > .incident-field:nth-child(4){grid-area:vehicle}
-.incident-form-grid > .incident-field:nth-child(5){grid-area:registration}
-.incident-form-grid > .incident-field:nth-child(6){grid-area:driver}
-.incident-form-grid > .incident-field:nth-child(7){grid-area:fleet}
-.incident-form-grid > .incident-field:nth-child(8){grid-area:cab}
-.incident-form-grid > .incident-field:nth-child(9){grid-area:driverid}
-.incident-form-grid > .incident-field:nth-child(10){grid-area:category}
-.incident-form-grid > .incident-field:nth-child(11){grid-area:description}
-.incident-form-grid > .incident-field:nth-child(12){grid-area:injuries}
-.incident-form-grid > .incident-field:nth-child(13){grid-area:damage}
-.incident-form-grid > .incident-field:nth-child(14){grid-area:actions}
-.incident-form-grid > .incident-field:nth-child(15){grid-area:witnesses}
-
-.incident-field{
-display:flex;
-flex-direction:column;
-gap:8px;
-min-width:0;
-}
-.incident-field label{
-font-size:13px;
-font-weight:600;
-color:#344256;
-}
-.incident-field input,
-.incident-field select,
-.incident-field textarea{
-width:100%;
-box-sizing:border-box;
-border:1px solid #dce2e9;
-border-radius:7px;
-padding:11px 12px;
-background:#fff;
-color:#253448;
-font:inherit;
-font-size:13px;
-outline:none;
-min-width:0;
-}
-.incident-field input:focus,
-.incident-field select:focus,
-.incident-field textarea:focus{
-border-color:#e87524;
-box-shadow:0 0 0 3px rgba(232,117,36,.10);
-}
-.incident-field textarea{
-resize:vertical;
-min-height:85px;
-}
-.incident-full{grid-column:1/-1}
-.incident-submit,
-.incident-refresh{
-border:none;
-border-radius:7px;
-padding:12px 20px;
-font-weight:600;
-cursor:pointer;
-font-size:13px;
-}
-.incident-submit{
-background:#e87524;
-color:#fff;
-margin-top:20px;
-}
-.incident-submit:hover{background:#cf641b}
-.incident-submit:disabled{opacity:.6;cursor:not-allowed}
-.incident-refresh{background:#edf1f5;color:#10243a}
-.incident-history-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:18px;
-}
-#incidentMessage{margin-top:16px;font-size:13px}
-.incident-alert{
-padding:12px 14px;
-border-radius:7px;
-line-height:1.5;
-}
-.incident-alert.success{background:#eaf7ef;color:#176b39}
-.incident-alert.error{background:#fff0ed;color:#a52d1b}
-.incident-table-wrap{width:100%;overflow-x:auto}
-.incident-table{
-width:100%;
-border-collapse:collapse;
-min-width:900px;
-font-size:13px;
-}
-.incident-table th,
-.incident-table td{
-padding:13px 12px;
-border-bottom:1px solid #edf0f3;
-text-align:left;
-}
-.incident-table th{
-color:#657386;
-background:#f7f9fb;
-font-weight:600;
-}
-.incident-table td{color:#344256}
-.incident-status{
-display:inline-block;
-padding:5px 9px;
-border-radius:20px;
-background:#fff3e8;
-color:#b85c16;
-font-size:11px;
-font-weight:600;
-text-transform:capitalize;
-}
-.incident-empty{color:#7b8794;font-size:13px;padding:16px 0}
-
-/* MOBILE INCIDENT FORM */
-@media(max-width:700px){
-.incident-card{padding:17px}
-.incident-form-grid{
-grid-template-columns:minmax(0,1fr);
-grid-template-areas:none;
-}
-.incident-form-grid > .incident-field{grid-area:auto}
-.incident-full{grid-column:auto}
-.incident-history-header{align-items:flex-start}
+.company-stats{grid-template-columns:1fr 1fr;gap:7px}
+.company-stat{padding:11px}.company-stat strong{font-size:20px}
+.company-form-grid{grid-template-columns:1fr}
+.company-tabs{gap:5px}.company-tab{padding:9px;font-size:9px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 <section id="loginScreen" class="login-screen">
 <div class="login-card">
 <div class="login-brand">
@@ -452,9 +228,10 @@ grid-template-areas:none;
 <h1>CABWYSE AI</h1>
 <p>INTELLIGENT FLEET MANAGEMENT</p>
 </div>
-<h2>Welcome back</h2>
-<p class="login-description">Sign in to access your authorised fleet workspace.</p>
+<h2 id="loginHeading">Welcome back</h2>
+<p class="login-description" id="loginDescription">Sign in to access your authorised fleet workspace.</p>
 <div id="loginError" class="login-error hidden"></div>
+
 <form id="loginForm">
 <div class="field">
 <label for="loginEmail">Email address</label>
@@ -466,11 +243,39 @@ grid-template-areas:none;
 </div>
 <button class="login-button" id="loginButton" type="submit">Sign in securely</button>
 </form>
+
+<div class="public-apply">
+Need a company account?
+<button class="text-button" onclick="showPublicApplication()">Apply for access</button>
+</div>
 <div class="login-foot">© 2026 Cabwyse AI · Secure fleet intelligence</div>
 </div>
 </section>
 
-<!-- AUTHENTICATED APPLICATION -->
+<!-- PUBLIC COMPANY APPLICATION -->
+<section id="publicApplicationScreen" class="login-screen hidden">
+<div class="login-card">
+<div class="login-brand">
+<img src="cabwyse%20logo.png" alt="Cabwyse Logo">
+<h1>CABWYSE AI</h1>
+<p>COMPANY REGISTRATION</p>
+</div>
+<h2>Apply for company access</h2>
+<p class="login-description">Submit your organisation's details for review by the Cabwyse Super Administrator.</p>
+<div id="publicApplicationMessage"></div>
+<form id="publicApplicationForm">
+<div class="field"><label>Company name *</label><input id="applyCompanyName" required maxlength="200"></div>
+<div class="field"><label>Contact person's full name *</label><input id="applyContactName" required maxlength="200"></div>
+<div class="field"><label>Contact email *</label><input id="applyContactEmail" type="email" required></div>
+<div class="field"><label>Company registration number</label><input id="applyRegistration"></div>
+<div class="field"><label>Contact phone</label><input id="applyPhone" type="tel"></div>
+<button class="login-button" id="applyButton" type="submit">Submit company application</button>
+</form>
+<div class="public-apply"><button class="text-button" onclick="showLogin()">← Return to sign in</button></div>
+</div>
+</section>
+
+<!-- MAIN APPLICATION -->
 <div class="app hidden" id="application">
 <aside class="sidebar">
 <div class="brand">
@@ -481,6 +286,17 @@ grid-template-areas:none;
 <button class="navitem active" id="assistantNav" onclick="showPage('assistant')"><span>◉</span> AI Fleet Assistant</button>
 <button class="navitem" id="directoryNav" onclick="showPage('directory')"><span>▦</span> Vehicle Directory</button>
 <button class="navitem" id="incidentNav" onclick="showPage('incidents')"><span>⚠</span> Incident Reporting</button>
+
+<div id="superAdminNavigation" class="hidden">
+<div class="navlabel">ADMINISTRATION</div>
+<button class="navitem" id="companyNav" onclick="showPage('companies')"><span>▣</span> Company Management</button>
+</div>
+
+<div id="companyAdminNavigation" class="hidden">
+<div class="navlabel">ACCOUNT</div>
+<button class="navitem" id="settingsNav" onclick="showPage('settings')"><span>⚙</span> Account Settings</button>
+</div>
+
 <div class="sidefoot">
 Secure company workspace<br>
 Access controlled by user permissions.<br><br>
@@ -506,21 +322,15 @@ Access controlled by user permissions.<br><br>
 <div class="layout">
 <section class="content-card chatcard">
 <div class="chathead">
-<div class="botid">
-<div class="boticon">✦</div>
-<div><strong>Cabwyse Assistant</strong><small>Authenticated fleet intelligence assistant</small></div>
-</div>
+<div class="botid"><div class="boticon">✦</div><div><strong>Cabwyse Assistant</strong><small>Authenticated fleet intelligence assistant</small></div></div>
 <div class="online">Connected</div>
 </div>
 <div class="messages" id="messages" aria-live="polite">
-<div class="msg">
-<div class="mini">✦</div>
-<div class="bubble">
+<div class="msg"><div class="mini">✦</div><div class="bubble">
 <p>Welcome to <strong>Cabwyse AI</strong>.</p>
-<p>Your authenticated fleet assistant is ready. You can ask about authorised vehicles, drivers, breakdowns and fleet procedures.</p>
+<p>Your authenticated fleet assistant is ready. Ask about authorised vehicles, drivers, breakdowns and fleet procedures.</p>
 <p>Your vehicle access is restricted according to your company permissions.</p>
-</div>
-</div>
+</div></div>
 </div>
 <div class="suggestions">
 <button onclick="ask('Find a vehicle by registration number')">Find a vehicle</button>
@@ -544,12 +354,12 @@ Access controlled by user permissions.<br><br>
 <div class="quick">
 <button onclick="showPage('directory')"><b>▣ Vehicle directory</b>View authorised vehicle records</button>
 <button onclick="ask('Give me a fleet safety reminder')"><b>✓ Safety reminder</b>Review a practical safety tip</button>
-<button onclick="ask('Prepare a blank fleet incident report template')"><b>⚠ Incident report</b>Prepare an incident report</button>
+<button onclick="showPage('incidents')"><b>⚠ Incident reporting</b>Submit or review an incident</button>
 </div>
 </div>
 <div class="panel">
 <h3>Security and access</h3>
-<div class="notice">Your account is authenticated by the Cabwyse backend. Vehicle records and AI lookups are restricted by your assigned access permissions.</div>
+<div class="notice">Your account is authenticated by the Cabwyse backend. Vehicle records and AI lookups are restricted by your assigned permissions.</div>
 </div>
 </aside>
 </div>
@@ -575,147 +385,180 @@ Access controlled by user permissions.<br><br>
 <div id="directoryStatus" class="loading">Loading authorised vehicle records...</div>
 <div class="directory-table-wrap">
 <table class="directory-table">
-<thead><tr>
-<th>Truck No</th><th>Cab No</th><th>Chassis</th><th>Vehicle Model</th><th>Driver Name</th><th>Driver ID</th><th>Fleet</th><th>Truck Assignment</th><th>Action</th>
-</tr></thead>
+<thead><tr><th>Truck No</th><th>Cab No</th><th>Chassis</th><th>Vehicle Model</th><th>Driver Name</th><th>Driver ID</th><th>Fleet</th><th>Truck Assignment</th><th>Action</th></tr></thead>
 <tbody id="vehicleTableBody"></tbody>
 </table>
 </div>
 <div class="directory-bottom">
 <div id="recordCount">No records loaded</div>
-<div class="pagination">
-<button id="previousPage">← Previous</button>
-<span id="pageIndicator">Page 1</span>
-<button id="nextPage">Next →</button>
-</div>
+<div class="pagination"><button id="previousPage">← Previous</button><span id="pageIndicator">Page 1</span><button id="nextPage">Next →</button></div>
 </div>
 <div class="vehicle-details" id="vehicleDetails">
-<div class="details-header">
-<div><h3 id="detailTitle">Vehicle Details</h3><p>Vehicle and assigned personnel information</p></div>
-<button class="close-details" id="closeDetails">Close ✕</button>
-</div>
+<div class="details-header"><div><h3 id="detailTitle">Vehicle Details</h3><p>Vehicle and assigned personnel information</p></div><button class="close-details" id="closeDetails">Close ✕</button></div>
 <div class="details-content"><div class="details-grid" id="detailsGrid"></div></div>
 </div>
 </div>
 </section>
 
-<!-- INCIDENT REPORTING PAGE -->
-<section id="incidentsPage" class="incident-view" style="display:none;">
+<!-- INCIDENT REPORTING -->
+<section id="incidentsPage" class="incident-view">
 <div class="incident-header">
-<div>
 <h2>Fleet Incident Reporting Portal</h2>
 <p>Report and track fleet incidents across your organisation.</p>
 </div>
-</div>
-
 <div id="incidentFormContainer" class="incident-card">
 <h3>Submit New Incident</h3>
 <p>Provide accurate information about the incident.</p>
-
 <form id="incidentForm">
 <div class="incident-form-grid">
-
-<div class="incident-field">
-<label for="incidentDate">Incident Date *</label>
-<input type="date" id="incidentDate" required>
-</div>
-
-<div class="incident-field">
-<label for="incidentTime">Incident Time</label>
-<input type="time" id="incidentTime">
-</div>
-
-<div class="incident-field">
-<label for="incidentLocation">Incident Location *</label>
-<input type="text" id="incidentLocation" placeholder="Enter incident location" required>
-</div>
-
-<div class="incident-field">
-<label for="incidentVehicle">Vehicle</label>
-<select id="incidentVehicle"><option value="">Select vehicle (optional)</option></select>
-</div>
-
-<div class="incident-field">
-<label for="incidentRegistration">Vehicle Registration *</label>
-<input type="text" id="incidentRegistration" placeholder="Enter vehicle registration" required>
-</div>
-
-<div class="incident-field">
-<label for="incidentDriver">Driver Name</label>
-<input type="text" id="incidentDriver" placeholder="Enter driver's name">
-</div>
-
-<div class="incident-field">
-<label for="incidentFleet">Fleet</label>
-<input type="text" id="incidentFleet" placeholder="Enter fleet">
-</div>
-
-<div class="incident-field">
-<label for="incidentCabNumber">Cab Number</label>
-<input type="text" id="incidentCabNumber" placeholder="Enter cab number">
-</div>
-
-<div class="incident-field">
-<label for="incidentDriverId">Driver ID</label>
-<input type="text" id="incidentDriverId" placeholder="Enter driver ID">
-</div>
-
-<div class="incident-field">
-<label for="incidentCategory">Incident Category *</label>
+<div class="incident-field"><label>Incident Date *</label><input type="date" id="incidentDate" required></div>
+<div class="incident-field"><label>Incident Time</label><input type="time" id="incidentTime"></div>
+<div class="incident-field"><label>Incident Location *</label><input id="incidentLocation" required placeholder="Enter incident location"></div>
+<div class="incident-field"><label>Vehicle</label><select id="incidentVehicle"><option value="">Select vehicle (optional)</option></select></div>
+<div class="incident-field"><label>Vehicle Registration *</label><input id="incidentRegistration" required placeholder="Enter vehicle registration"></div>
+<div class="incident-field"><label>Driver Name</label><input id="incidentDriver" placeholder="Enter driver's name"></div>
+<div class="incident-field"><label>Fleet</label><input id="incidentFleet" placeholder="Enter fleet"></div>
+<div class="incident-field"><label>Cab Number</label><input id="incidentCabNumber" placeholder="Enter cab number"></div>
+<div class="incident-field"><label>Driver ID</label><input id="incidentDriverId" placeholder="Enter driver ID"></div>
+<div class="incident-field"><label>Incident Category *</label>
 <select id="incidentCategory" required>
 <option value="">Select category</option>
-<option value="Road Traffic Accident">Road Traffic Accident</option>
-<option value="Vehicle Breakdown">Vehicle Breakdown</option>
-<option value="Fire Incident">Fire Incident</option>
-<option value="Vehicle Damage">Vehicle Damage</option>
-<option value="Cargo Incident">Cargo Incident</option>
-<option value="Theft or Security">Theft or Security</option>
-<option value="Near Miss">Near Miss</option>
-<option value="Other">Other</option>
-</select>
+<option>Road Traffic Accident</option><option>Vehicle Breakdown</option><option>Fire Incident</option><option>Vehicle Damage</option><option>Cargo Incident</option><option>Theft or Security</option><option>Near Miss</option><option>Other</option>
+</select></div>
+<div class="incident-field incident-full"><label>Incident Description *</label><textarea id="incidentDescription" rows="4" required placeholder="Describe what happened..."></textarea></div>
+<div class="incident-field"><label>Injuries</label><textarea id="incidentInjuries" rows="3" placeholder="Describe any injuries, or enter None"></textarea></div>
+<div class="incident-field"><label>Vehicle / Property Damage</label><textarea id="incidentDamage" rows="3" placeholder="Describe any damage"></textarea></div>
+<div class="incident-field"><label>Immediate Actions Taken</label><textarea id="incidentActions" rows="3" placeholder="Describe actions taken"></textarea></div>
+<div class="incident-field"><label>Witnesses</label><textarea id="incidentWitnesses" rows="3" placeholder="Enter witness details"></textarea></div>
 </div>
-
-<div class="incident-field incident-full">
-<label for="incidentDescription">Incident Description *</label>
-<textarea id="incidentDescription" rows="4" placeholder="Describe what happened..." required></textarea>
-</div>
-
-<div class="incident-field">
-<label for="incidentInjuries">Injuries</label>
-<textarea id="incidentInjuries" rows="3" placeholder="Describe any injuries, or enter None"></textarea>
-</div>
-
-<div class="incident-field">
-<label for="incidentDamage">Vehicle / Property Damage</label>
-<textarea id="incidentDamage" rows="3" placeholder="Describe any damage, or enter None"></textarea>
-</div>
-
-<div class="incident-field">
-<label for="incidentActions">Immediate Actions Taken</label>
-<textarea id="incidentActions" rows="3" placeholder="Describe actions taken immediately"></textarea>
-</div>
-
-<div class="incident-field">
-<label for="incidentWitnesses">Witnesses</label>
-<textarea id="incidentWitnesses" rows="3" placeholder="Enter witness names or details"></textarea>
-</div>
-
-</div>
-
 <div id="incidentMessage"></div>
 <button type="submit" id="submitIncidentBtn" class="incident-submit">Submit Incident Report</button>
 </form>
 </div>
-
 <div class="incident-card">
-<div class="incident-history-header">
-<div><h3>Incident History</h3><p>Previously submitted incident reports.</p></div>
-<button type="button" id="refreshIncidentsBtn" class="incident-refresh">Refresh</button>
-</div>
-<div id="incidentHistory"><p>Incident reports will appear here.</p></div>
+<div class="incident-history-header"><div><h3>Incident History</h3><p>Previously submitted incident reports.</p></div><button type="button" id="refreshIncidentsBtn" class="incident-refresh">Refresh</button></div>
+<div id="incidentHistory"><p class="incident-empty">Incident reports will appear here.</p></div>
 </div>
 </section>
-<!-- END INCIDENT REPORTING PAGE -->
+
+<!-- COMPANY MANAGEMENT -->
+<section id="companiesPage" class="company-view">
+<div class="company-heading">
+<h2>Company Management</h2>
+<p>Manage company registration, applications, administrators and account status.</p>
+</div>
+
+<div class="company-stats">
+<div class="company-stat"><strong id="statCompanies">0</strong><span>Total companies</span></div>
+<div class="company-stat"><strong id="statApproved">0</strong><span>Approved companies</span></div>
+<div class="company-stat"><strong id="statPending">0</strong><span>Pending applications</span></div>
+<div class="company-stat"><strong id="statAdmins">0</strong><span>Company administrators</span></div>
+</div>
+
+<div class="company-tabs">
+<button class="company-tab active" onclick="companyTab('overview',this)">Overview</button>
+<button class="company-tab" onclick="companyTab('applications',this)">Applications</button>
+<button class="company-tab" onclick="companyTab('allcompanies',this)">All Companies</button>
+<button class="company-tab" onclick="companyTab('register',this)">Register Company</button>
+<button class="company-tab" onclick="companyTab('administrators',this)">Administrators</button>
+</div>
+
+<div id="companyPanelOverview" class="company-panel active">
+<div class="company-card">
+<h3>Company Management Overview</h3>
+<p>Use this dashboard to review company activity and manage access to Cabwyse AI.</p>
+<div id="companyOverviewMessage" class="loading">Loading company information...</div>
+</div>
+</div>
+
+<div id="companyPanelApplications" class="company-panel">
+<div class="company-card">
+<h3>Company Applications</h3>
+<p>Review applications submitted by organisations seeking access.</p>
+<div id="applicationsMessage"></div>
+<div class="company-table-wrap"><table class="company-table">
+<thead><tr><th>Company</th><th>Contact</th><th>Email</th><th>Phone</th><th>Registration</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="applicationsBody"></tbody>
+</table></div>
+</div>
+</div>
+
+<div id="companyPanelAllcompanies" class="company-panel">
+<div class="company-card">
+<h3>Registered Companies</h3>
+<p>View companies, their user counts and current access status.</p>
+<div class="company-toolbar"><input id="companySearch" placeholder="Search company name or email..."><button class="company-secondary" onclick="loadCompanies()">Refresh companies</button></div>
+<div class="company-table-wrap"><table class="company-table">
+<thead><tr><th>Company</th><th>Email</th><th>Registration</th><th>Users</th><th>Admins</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="companiesBody"></tbody>
+</table></div>
+</div>
+</div>
+
+<div id="companyPanelRegister" class="company-panel">
+<div class="company-card">
+<h3>Register a Company</h3>
+<p>Create an approved company directly. You can create its administrator account afterwards.</p>
+<form id="registerCompanyForm">
+<div class="company-form-grid">
+<div class="company-field"><label>Company name *</label><input id="newCompanyName" required maxlength="200"></div>
+<div class="company-field"><label>Contact email *</label><input id="newCompanyEmail" type="email" required></div>
+<div class="company-field"><label>Registration number</label><input id="newCompanyRegistration"></div>
+<div class="company-field"><label>Contact phone</label><input id="newCompanyPhone"></div>
+</div>
+<div id="registerCompanyMessage"></div>
+<button class="company-action" id="registerCompanyButton" type="submit">Register company</button>
+</form>
+</div>
+</div>
+
+<div id="companyPanelAdministrators" class="company-panel">
+<div class="company-card">
+<h3>Company Administrators</h3>
+<p>Select a company to view its administrators or create a new administrator account.</p>
+<div class="company-field">
+<label>Select company</label>
+<select id="adminCompanySelect"><option value="">Select a company</option></select>
+</div>
+<div id="adminCompanyDetails"></div>
+<div id="adminCreateArea" class="hidden">
+<hr style="border:0;border-top:1px solid #e5eaf0;margin:20px 0">
+<h3>Create Company Administrator</h3>
+<p>The Super Admin assigns the initial password. The administrator may change it later in Account Settings.</p>
+<form id="createAdminForm">
+<div class="company-form-grid">
+<div class="company-field"><label>Administrator full name *</label><input id="newAdminName" required maxlength="200"></div>
+<div class="company-field"><label>Email address *</label><input id="newAdminEmail" type="email" required></div>
+<div class="company-field"><label>Initial password * (minimum 12 characters)</label><input id="newAdminPassword" type="password" minlength="12" maxlength="128" required></div>
+<div class="company-field"><label>Confirm initial password *</label><input id="confirmAdminPassword" type="password" minlength="12" maxlength="128" required></div>
+</div>
+<div id="createAdminMessage"></div>
+<button class="company-action" id="createAdminButton" type="submit">Create administrator account</button>
+</form>
+</div>
+<div id="administratorList" style="margin-top:20px"></div>
+</div>
+</div>
+</section>
+
+<!-- ACCOUNT SETTINGS -->
+<section id="settingsPage" class="settings-view">
+<div class="company-heading">
+<h2>Account Settings</h2>
+<p>Manage your Cabwyse AI administrator account.</p>
+</div>
+<div class="company-card settings-card">
+<h3>Change Password</h3>
+<p>Changing your password is optional. You are not required to change it when you first sign in.</p>
+<form id="changePasswordForm">
+<div class="company-field"><label>Current password *</label><input id="currentPassword" type="password" required></div>
+<div class="company-field" style="margin-top:13px"><label>New password * (minimum 12 characters)</label><input id="newPassword" type="password" minlength="12" maxlength="128" required></div>
+<div class="company-field" style="margin-top:13px"><label>Confirm new password *</label><input id="confirmNewPassword" type="password" minlength="12" maxlength="128" required></div>
+<div id="passwordMessage"></div>
+<button class="company-action" id="changePasswordButton" type="submit">Change password</button>
+</form>
+</div>
+</section>
 
 <div class="footer">Cabwyse AI · Secure fleet intelligence platform</div>
 </main>
@@ -724,75 +567,123 @@ Access controlled by user permissions.<br><br>
 <script>
 "use strict";
 
-const API = "https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev";
-const SESSION_KEY = "cabwyse_session_token";
+const API="https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev";
+const SESSION_KEY="cabwyse_session_token";
 
-let currentUser = null;
-let vehicles = [];
-let currentPage = 1;
-const pageSize = 10;
-let selectedVehicle = null;
+let currentUser=null;
+let vehicles=[];
+let companies=[];
+let currentPage=1;
+const pageSize=10;
+let selectedVehicle=null;
+let selectedAdminCompany=null;
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function getToken(){return sessionStorage.getItem(SESSION_KEY)}
 function setToken(token){sessionStorage.setItem(SESSION_KEY,token)}
 function clearToken(){sessionStorage.removeItem(SESSION_KEY)}
 
 function escapeHTML(value){
-return String(value ?? "").replace(/[&<>"']/g,c=>({
+return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-/* API REQUEST HELPER */
 async function apiRequest(path,options={}){
 const headers={"Content-Type":"application/json",...(options.headers||{})};
 const token=getToken();
-if(token) headers.Authorization="Bearer "+token;
+if(token)headers.Authorization="Bearer "+token;
 
 const response=await fetch(API+path,{...options,headers});
 let data;
 try{data=await response.json()}
 catch{throw new Error("The server returned an invalid response.")}
 
-if(response.status===401 && path!=="/api/auth/login"){
+if(response.status===401&&path!=="/api/auth/login"){
 clearToken();
 currentUser=null;
 showLogin("Your session has expired. Please sign in again.");
 throw new Error("Your session has expired.");
 }
-if(!response.ok) throw new Error(data.error||"Request failed.");
+if(!response.ok)throw new Error(data.error||"Request failed.");
 return data;
 }
 
-/* LOGIN */
+/* LOGIN AND PUBLIC APPLICATION */
 function showLogin(message=""){
 $("application").classList.add("hidden");
+$("publicApplicationScreen").classList.add("hidden");
 $("loginScreen").classList.remove("hidden");
 $("loginError").textContent=message;
 $("loginError").classList.toggle("hidden",!message);
+}
+window.showLogin=showLogin;
+
+function showPublicApplication(){
+$("loginScreen").classList.add("hidden");
+$("publicApplicationScreen").classList.remove("hidden");
+$("publicApplicationMessage").innerHTML="";
+}
+window.showPublicApplication=showPublicApplication;
+
+$("publicApplicationForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const button=$("applyButton");
+button.disabled=true;
+button.textContent="Submitting...";
+$("publicApplicationMessage").innerHTML="";
+try{
+const result=await fetch(API+"/api/companies/apply",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+companyName:$("applyCompanyName").value.trim(),
+contactName:$("applyContactName").value.trim(),
+contactEmail:$("applyContactEmail").value.trim(),
+registrationNumber:$("applyRegistration").value.trim(),
+contactPhone:$("applyPhone").value.trim()
+})
+});
+const data=await result.json();
+if(!result.ok)throw new Error(data.error||"Application could not be submitted.");
+$("publicApplicationMessage").innerHTML='<div class="company-message success">Your company application has been submitted successfully. The Cabwyse Super Administrator will review it.</div>';
+$("publicApplicationForm").reset();
+}catch(error){
+$("publicApplicationMessage").innerHTML='<div class="company-message error">'+escapeHTML(error.message)+'</div>';
+}finally{
+button.disabled=false;
+button.textContent="Submit company application";
+}
+});
+
+function roleName(role){
+return{super_admin:"Super Admin",company_admin:"Company Admin",employee:"Employee"}[role]||"User";
+}
+function initials(name){
+return String(name).trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("");
 }
 
 function showApplication(user){
 currentUser=user;
 $("loginScreen").classList.add("hidden");
+$("publicApplicationScreen").classList.add("hidden");
 $("application").classList.remove("hidden");
+
 $("profileName").textContent=user.fullName||user.email;
 $("profileRole").textContent=roleName(user.role);
 $("avatar").textContent=initials(user.fullName||user.email);
 $("roleStat").textContent=roleName(user.role);
+
+const isSuperAdmin=user.role==="super_admin";
+const isCompanyAdmin=user.role==="company_admin";
+$("superAdminNavigation").classList.toggle("hidden",!isSuperAdmin);
+$("companyAdminNavigation").classList.toggle("hidden",!isCompanyAdmin);
+
+showPage("assistant");
 loadVehicles();
 }
-
-function roleName(role){
-const roles={super_admin:"Super Admin",company_admin:"Company Admin",employee:"Employee"};
-return roles[role]||"User";
-}
-
-function initials(name){
-return String(name).trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0).toUpperCase()).join("");
-}
+window.showApplication=showApplication;
 
 $("loginForm").addEventListener("submit",async event=>{
 event.preventDefault();
@@ -802,12 +693,12 @@ const password=$("loginPassword").value;
 $("loginError").classList.add("hidden");
 button.disabled=true;
 button.textContent="Authenticating...";
-
 try{
 const result=await apiRequest("/api/auth/login",{
-method:"POST",headers:{},body:JSON.stringify({email,password})
+method:"POST",
+body:JSON.stringify({email,password})
 });
-if(!result.token||!result.user) throw new Error("The login response was incomplete.");
+if(!result.token||!result.user)throw new Error("The login response was incomplete.");
 setToken(result.token);
 $("loginPassword").value="";
 showApplication(result.user);
@@ -820,13 +711,11 @@ button.textContent="Sign in securely";
 }
 });
 
-/* SESSION VERIFICATION */
 async function initialise(){
-const token=getToken();
-if(!token){showLogin();return}
+if(!getToken()){showLogin();return}
 try{
 const result=await apiRequest("/api/auth/me");
-if(!result.user) throw new Error("Session verification failed.");
+if(!result.user)throw new Error("Session verification failed.");
 showApplication(result.user);
 }catch(error){
 clearToken();
@@ -834,65 +723,56 @@ showLogin("Please sign in to continue.");
 }
 }
 
-/* LOGOUT */
 $("logoutButton").addEventListener("click",async()=>{
-const token=getToken();
-if(token){
+if(getToken()){
 try{await apiRequest("/api/auth/logout",{method:"POST"})}
 catch(error){console.warn("Logout request:",error.message)}
 }
 clearToken();
 currentUser=null;
 vehicles=[];
+companies=[];
 $("messages").innerHTML="";
-showLogin("You have been logged out.");
 $("loginPassword").value="";
+showLogin("You have been logged out.");
 });
 
 /* PAGE NAVIGATION */
 function showPage(page){
-const assistant=page==="assistant";
-const directory=page==="directory";
-const incidents=page==="incidents";
+if(!currentUser)return;
+if(page==="companies"&&currentUser.role!=="super_admin")return;
+if(page==="settings"&&currentUser.role!=="company_admin")return;
 
-$("assistantPage").style.display=assistant?"block":"none";
-$("directoryPage").style.display=directory?"block":"none";
-$("incidentsPage").style.display=incidents?"block":"none";
+const pages=["assistant","directory","incidents","companies","settings"];
+pages.forEach(name=>{
+const el=$(name==="companies"?"companiesPage":name==="settings"?"settingsPage":name==="directory"?"directoryPage":name==="incidents"?"incidentsPage":"assistantPage");
+el.style.display=name===page?(name==="assistant"?"block":"block"):"none";
+});
+["assistant","directory","incidents","company","settings"].forEach(name=>{
+const nav=$(name+"Nav");
+if(nav)nav.classList.toggle("active",name===page||(name==="company"&&page==="companies"));
+});
 
-$("assistantNav").classList.toggle("active",assistant);
-$("directoryNav").classList.toggle("active",directory);
-$("incidentNav").classList.toggle("active",incidents);
+const titles={assistant:"AI Fleet Assistant",directory:"Vehicle Directory",incidents:"Incident Reporting",companies:"Company Management",settings:"Account Settings"};
+$("pageTitle").textContent=titles[page]||"Cabwyse AI";
 
-$("pageTitle").textContent=assistant?"AI Fleet Assistant":directory?"Vehicle Directory":"Incident Reporting";
-
-if(directory&&vehicles.length===0) loadVehicles();
-if(incidents){
-populateIncidentVehicles();
-loadIncidents();
-}
+if(page==="directory")renderDirectory();
+if(page==="incidents"){populateIncidentVehicles();loadIncidents()}
+if(page==="companies")loadCompanyDashboard();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 window.showPage=showPage;
 
-/* VEHICLE DATA MAPPING */
+/* VEHICLE DIRECTORY */
 function mapVehicle(v){
 return{
-vehicleId:v.vehicle_id,
-truckNo:v.truck_no,
-cabNo:v.cab_no,
-chassis:v.chassis,
-model:v.vehicle_model,
-driver:v.driver_name,
-driverId:v.driver_id,
-fleet:v.fleet,
-phone:v.driver_phone,
-assignment:v.truck_assignment,
-officer:v.fleet_officer,
-manager:v.fleet_manager
+vehicleId:v.vehicle_id,truckNo:v.truck_no,cabNo:v.cab_no,
+chassis:v.chassis,model:v.vehicle_model,driver:v.driver_name,
+driverId:v.driver_id,fleet:v.fleet,phone:v.driver_phone,
+assignment:v.truck_assignment,officer:v.fleet_officer,manager:v.fleet_manager
 };
 }
 
-/* LOAD LIVE VEHICLES */
 async function loadVehicles(){
 $("directoryStatus").textContent="Loading authorised vehicle records...";
 try{
@@ -903,12 +783,8 @@ $("totalVehicles").textContent=vehicles.length;
 populateFilters();
 currentPage=1;
 renderDirectory();
-
-if($("incidentsPage").style.display!=="none") populateIncidentVehicles();
-
-$("directoryStatus").textContent=vehicles.length
-?vehicles.length+" authorised vehicle record(s) loaded."
-:"No vehicle records are currently available to your account.";
+populateIncidentVehicles();
+$("directoryStatus").textContent=vehicles.length?vehicles.length+" authorised vehicle record(s) loaded.":"No vehicle records are currently available to your account.";
 }catch(error){
 $("directoryStatus").textContent="Unable to load vehicle records: "+error.message;
 $("vehicleStat").textContent="—";
@@ -916,26 +792,13 @@ $("vehicleTableBody").innerHTML='<tr><td colspan="9"><div class="directory-empty
 }
 }
 
-/* DIRECTORY FILTERS */
 function populateFilters(){
 const fleets=[...new Set(vehicles.map(v=>v.fleet).filter(Boolean))].sort();
 const models=[...new Set(vehicles.map(v=>v.model).filter(Boolean))].sort();
-
 $("fleetFilter").innerHTML='<option value="">All Fleets</option>';
 $("modelFilter").innerHTML='<option value="">All Vehicle Models</option>';
-
-fleets.forEach(value=>{
-const option=document.createElement("option");
-option.value=value;
-option.textContent=value;
-$("fleetFilter").appendChild(option);
-});
-models.forEach(value=>{
-const option=document.createElement("option");
-option.value=value;
-option.textContent=value;
-$("modelFilter").appendChild(option);
-});
+fleets.forEach(value=>{const o=document.createElement("option");o.value=value;o.textContent=value;$("fleetFilter").appendChild(o)});
+models.forEach(value=>{const o=document.createElement("option");o.value=value;o.textContent=value;$("modelFilter").appendChild(o)});
 $("fleetCount").textContent=fleets.length;
 }
 
@@ -950,9 +813,10 @@ return searchable.includes(search)&&(!fleet||v.fleet===fleet)&&(!model||v.model=
 }
 
 function renderDirectory(){
+if(!$("vehicleTableBody"))return;
 const results=getFilteredVehicles();
 const totalPages=Math.max(1,Math.ceil(results.length/pageSize));
-if(currentPage>totalPages) currentPage=totalPages;
+if(currentPage>totalPages)currentPage=totalPages;
 const start=(currentPage-1)*pageSize;
 const pageResults=results.slice(start,start+pageSize);
 const tbody=$("vehicleTableBody");
@@ -964,17 +828,13 @@ tbody.innerHTML='<tr><td colspan="9"><div class="directory-empty">No matching ve
 }else{
 pageResults.forEach(v=>{
 const row=document.createElement("tr");
-if(selectedVehicle&&selectedVehicle.vehicleId===v.vehicleId) row.style.background="#fff2e4";
+if(selectedVehicle&&selectedVehicle.vehicleId===v.vehicleId)row.style.background="#fff2e4";
 row.innerHTML=`
 <td class="truck-number">${escapeHTML(v.truckNo)}</td>
-<td>${escapeHTML(v.cabNo)}</td>
-<td>${escapeHTML(v.chassis)}</td>
-<td>${escapeHTML(v.model)}</td>
-<td>${escapeHTML(v.driver)}</td>
-<td>${escapeHTML(v.driverId)}</td>
-<td>${escapeHTML(v.fleet)}</td>
-<td>${escapeHTML(v.assignment)}</td>
-<td><span class="view-link">View details →</span></td>`;
+<td>${escapeHTML(v.cabNo)}</td><td>${escapeHTML(v.chassis)}</td>
+<td>${escapeHTML(v.model)}</td><td>${escapeHTML(v.driver)}</td>
+<td>${escapeHTML(v.driverId)}</td><td>${escapeHTML(v.fleet)}</td>
+<td>${escapeHTML(v.assignment)}</td><td><span class="view-link">View details →</span></td>`;
 row.addEventListener("click",()=>openVehicleDetails(v));
 tbody.appendChild(row);
 });
@@ -990,84 +850,51 @@ $("nextPage").disabled=currentPage>=totalPages;
 $("vehicleSearch").addEventListener("input",()=>{currentPage=1;renderDirectory()});
 $("fleetFilter").addEventListener("change",()=>{currentPage=1;renderDirectory()});
 $("modelFilter").addEventListener("change",()=>{currentPage=1;renderDirectory()});
-$("previousPage").addEventListener("click",()=>{
-if(currentPage>1){currentPage--;closeVehicleDetails();renderDirectory()}
-});
-$("nextPage").addEventListener("click",()=>{
-currentPage++;closeVehicleDetails();renderDirectory();
-});
+$("previousPage").addEventListener("click",()=>{if(currentPage>1){currentPage--;closeVehicleDetails();renderDirectory()}});
+$("nextPage").addEventListener("click",()=>{currentPage++;closeVehicleDetails();renderDirectory()});
 
-/* VEHICLE DETAILS */
 function openVehicleDetails(v){
 selectedVehicle=v;
 $("detailTitle").textContent=(v.truckNo||"Vehicle")+" · "+(v.model||"");
-const fields=[
-["Truck No",v.truckNo],["Cab No",v.cabNo],["Chassis",v.chassis],
-["Vehicle Model",v.model],["Driver Name",v.driver],["Driver ID",v.driverId],
-["Fleet",v.fleet],["Driver Phone",v.phone],["Truck Assignment",v.assignment],
-["Fleet Officer",v.officer],["Fleet Manager",v.manager]
-];
-const grid=$("detailsGrid");
-grid.innerHTML="";
+const fields=[["Truck No",v.truckNo],["Cab No",v.cabNo],["Chassis",v.chassis],["Vehicle Model",v.model],["Driver Name",v.driver],["Driver ID",v.driverId],["Fleet",v.fleet],["Driver Phone",v.phone],["Truck Assignment",v.assignment],["Fleet Officer",v.officer],["Fleet Manager",v.manager]];
+$("detailsGrid").innerHTML="";
 fields.forEach(([label,value])=>{
 const div=document.createElement("div");
-div.className="detail-field"+(label==="Driver Phone"?" phone-field":"");
+div.className="detail-field";
 div.innerHTML=`<label>${escapeHTML(label)}</label><strong>${escapeHTML(value||"Not provided")}</strong>`;
-grid.appendChild(div);
+$("detailsGrid").appendChild(div);
 });
 $("vehicleDetails").style.display="block";
 renderDirectory();
 $("vehicleDetails").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-
-function closeVehicleDetails(){
-selectedVehicle=null;
-$("vehicleDetails").style.display="none";
-renderDirectory();
-}
+function closeVehicleDetails(){selectedVehicle=null;$("vehicleDetails").style.display="none";renderDirectory()}
 $("closeDetails").addEventListener("click",closeVehicleDetails);
 
 /* AI CHAT */
 const messages=$("messages");
 const input=$("userInput");
-
 function addMsg(text,who="bot"){
 const d=document.createElement("div");
 d.className="msg "+(who==="user"?"user":"");
-const icon=document.createElement("div");
-icon.className="mini";
-icon.textContent=who==="user"?"U":"✦";
-const bubble=document.createElement("div");
-bubble.className="bubble";
-String(text).split("\n").forEach((line,index)=>{
-if(index) bubble.appendChild(document.createElement("br"));
-bubble.appendChild(document.createTextNode(line));
-});
-d.appendChild(icon);
-d.appendChild(bubble);
-messages.appendChild(d);
-messages.scrollTop=messages.scrollHeight;
+const icon=document.createElement("div");icon.className="mini";icon.textContent=who==="user"?"U":"✦";
+const bubble=document.createElement("div");bubble.className="bubble";
+String(text).split("\n").forEach((line,index)=>{if(index)bubble.appendChild(document.createElement("br"));bubble.appendChild(document.createTextNode(line))});
+d.appendChild(icon);d.appendChild(bubble);messages.appendChild(d);messages.scrollTop=messages.scrollHeight;
 }
-
 async function ask(question){
 const q=String(question||"").trim();
-if(!q) return;
+if(!q)return;
 if(!getToken()){showLogin("Please sign in to use Cabwyse AI.");return}
-addMsg(q,"user");
-input.value="";
+addMsg(q,"user");input.value="";
 const waiting=document.createElement("div");
 waiting.className="msg";
 waiting.innerHTML='<div class="mini">✦</div><div class="bubble">Cabwyse AI is thinking...</div>';
-messages.appendChild(waiting);
-messages.scrollTop=messages.scrollHeight;
+messages.appendChild(waiting);messages.scrollTop=messages.scrollHeight;
 try{
 const result=await apiRequest("/api/chat",{method:"POST",body:JSON.stringify({message:q})});
-waiting.remove();
-addMsg(result.reply||"I could not generate a response.");
-}catch(error){
-waiting.remove();
-addMsg(error.message||"Unable to connect to Cabwyse AI.");
-}
+waiting.remove();addMsg(result.reply||"I could not generate a response.");
+}catch(error){waiting.remove();addMsg(error.message||"Unable to connect to Cabwyse AI.")}
 }
 window.ask=ask;
 $("chatForm").addEventListener("submit",event=>{event.preventDefault();ask(input.value)});
@@ -1076,13 +903,11 @@ $("chatForm").addEventListener("submit",event=>{event.preventDefault();ask(input
 function showIncidentMessage(message,type="success"){
 $("incidentMessage").innerHTML=`<div class="incident-alert ${type}">${escapeHTML(message)}</div>`;
 }
-
-/* POPULATE VEHICLE DROPDOWN */
 function populateIncidentVehicles(){
 const select=$("incidentVehicle");
+if(!select)return;
 const currentValue=select.value;
 select.innerHTML='<option value="">Select vehicle (optional)</option>';
-
 vehicles.forEach(vehicle=>{
 const option=document.createElement("option");
 option.value=vehicle.vehicleId;
@@ -1094,12 +919,9 @@ option.dataset.cabNumber=vehicle.cabNo||"";
 option.dataset.driverId=vehicle.driverId||"";
 select.appendChild(option);
 });
-
 select.value=currentValue;
-if(select.value) select.dispatchEvent(new Event("change"));
+if(select.value)select.dispatchEvent(new Event("change"));
 }
-
-/* AUTO-FILL VEHICLE INFORMATION */
 $("incidentVehicle").addEventListener("change",()=>{
 const option=$("incidentVehicle").selectedOptions[0];
 if(option&&option.value){
@@ -1115,91 +937,310 @@ $("incidentDriverId").value="";
 }
 });
 
-/* LOAD INCIDENT HISTORY */
 async function loadIncidents(){
 const history=$("incidentHistory");
 history.innerHTML='<p class="incident-empty">Loading incident reports...</p>';
 try{
 const result=await apiRequest("/api/incidents?limit=50&offset=0");
 const reports=result.incidents||[];
-if(!reports.length){
-history.innerHTML='<p class="incident-empty">No incident reports have been submitted yet.</p>';
-return;
-}
-history.innerHTML=`
-<div class="incident-table-wrap">
-<table class="incident-table">
-<thead><tr>
-<th>Reference</th><th>Date</th><th>Vehicle</th><th>Fleet</th>
-<th>Cab Number</th><th>Driver ID</th><th>Category</th><th>Location</th><th>Status</th>
-</tr></thead>
-<tbody>
-${reports.map(report=>`
-<tr>
-<td><strong>${escapeHTML(report.reference_no)}</strong></td>
-<td>${escapeHTML(report.incident_date)}</td>
-<td>${escapeHTML(report.vehicle_registration)}</td>
-<td>${escapeHTML(report.fleet)}</td>
-<td>${escapeHTML(report.cab_number)}</td>
-<td>${escapeHTML(report.driver_id)}</td>
-<td>${escapeHTML(report.category)}</td>
-<td>${escapeHTML(report.location)}</td>
-<td><span class="incident-status">${escapeHTML(report.status)}</span></td>
-</tr>`).join("")}
-</tbody>
-</table>
-</div>`;
-}catch(error){
-history.innerHTML=`<p class="incident-empty">Unable to load reports: ${escapeHTML(error.message)}</p>`;
-}
+if(!reports.length){history.innerHTML='<p class="incident-empty">No incident reports have been submitted yet.</p>';return}
+history.innerHTML=`<div class="incident-table-wrap"><table class="incident-table">
+<thead><tr><th>Reference</th><th>Date</th><th>Vehicle</th><th>Fleet</th><th>Cab Number</th><th>Driver ID</th><th>Category</th><th>Location</th><th>Status</th></tr></thead>
+<tbody>${reports.map(r=>`<tr>
+<td><strong>${escapeHTML(r.reference_no)}</strong></td>
+<td>${escapeHTML(r.incident_date)}</td><td>${escapeHTML(r.vehicle_registration)}</td>
+<td>${escapeHTML(r.fleet)}</td><td>${escapeHTML(r.cab_number)}</td>
+<td>${escapeHTML(r.driver_id)}</td><td>${escapeHTML(r.category)}</td>
+<td>${escapeHTML(r.location)}</td><td><span class="incident-status">${escapeHTML(r.status)}</span></td>
+</tr>`).join("")}</tbody></table></div>`;
+}catch(error){history.innerHTML=`<p class="incident-empty">Unable to load reports: ${escapeHTML(error.message)}</p>`}
 }
 
-/* SUBMIT INCIDENT REPORT */
 $("incidentForm").addEventListener("submit",async event=>{
 event.preventDefault();
 const button=$("submitIncidentBtn");
-button.disabled=true;
-button.textContent="Submitting report...";
+button.disabled=true;button.textContent="Submitting report...";
 $("incidentMessage").innerHTML="";
-
 const report={
-incidentDate:$("incidentDate").value,
-incidentTime:$("incidentTime").value,
-location:$("incidentLocation").value.trim(),
-vehicleId:$("incidentVehicle").value,
+incidentDate:$("incidentDate").value,incidentTime:$("incidentTime").value,
+location:$("incidentLocation").value.trim(),vehicleId:$("incidentVehicle").value,
 vehicleRegistration:$("incidentRegistration").value.trim(),
-driverName:$("incidentDriver").value.trim(),
-fleet:$("incidentFleet").value.trim(),
-cabNumber:$("incidentCabNumber").value.trim(),
-driverId:$("incidentDriverId").value.trim(),
-category:$("incidentCategory").value,
-description:$("incidentDescription").value.trim(),
-injuries:$("incidentInjuries").value.trim(),
-vehicleDamage:$("incidentDamage").value.trim(),
-immediateActions:$("incidentActions").value.trim(),
-witnesses:$("incidentWitnesses").value.trim()
+driverName:$("incidentDriver").value.trim(),fleet:$("incidentFleet").value.trim(),
+cabNumber:$("incidentCabNumber").value.trim(),driverId:$("incidentDriverId").value.trim(),
+category:$("incidentCategory").value,description:$("incidentDescription").value.trim(),
+injuries:$("incidentInjuries").value.trim(),vehicleDamage:$("incidentDamage").value.trim(),
+immediateActions:$("incidentActions").value.trim(),witnesses:$("incidentWitnesses").value.trim()
 };
-
 try{
-const result=await apiRequest("/api/incidents",{
-method:"POST",
-body:JSON.stringify(report)
-});
+const result=await apiRequest("/api/incidents",{method:"POST",body:JSON.stringify(report)});
 showIncidentMessage(`Incident submitted successfully! Reference number: ${result.report.referenceNo}`);
 $("incidentForm").reset();
 await loadIncidents();
-}catch(error){
-showIncidentMessage(error.message,"error");
-}finally{
-button.disabled=false;
-button.textContent="Submit Incident Report";
-}
+}catch(error){showIncidentMessage(error.message,"error")}
+finally{button.disabled=false;button.textContent="Submit Incident Report"}
 });
-
 $("refreshIncidentsBtn").addEventListener("click",loadIncidents);
 
-/* START APPLICATION */
+/* COMPANY MANAGEMENT */
+function companyMessage(elementId,message,type="success"){
+$(elementId).innerHTML=`<div class="company-message ${type}">${escapeHTML(message)}</div>`;
+}
+function companyTab(name,button){
+document.querySelectorAll(".company-tab").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".company-panel").forEach(p=>p.classList.remove("active"));
+button.classList.add("active");
+$("companyPanel"+name).classList.add("active");
+if(name==="applications")loadApplications();
+if(name==="allcompanies")loadCompanies();
+if(name==="administrators")loadCompanies();
+}
+window.companyTab=companyTab;
+
+async function loadCompanyDashboard(){
+if(!currentUser||currentUser.role!=="super_admin")return;
+$("companyOverviewMessage").textContent="Loading company information...";
+try{
+await Promise.all([loadCompanies(),loadApplications()]);
+const pending=applicationsCache.filter(a=>a.status==="pending").length;
+const approved=companies.filter(c=>c.approval_status==="approved").length;
+const admins=companies.reduce((sum,c)=>sum+Number(c.total_admins||0),0);
+$("statCompanies").textContent=companies.length;
+$("statApproved").textContent=approved;
+$("statPending").textContent=pending;
+$("statAdmins").textContent=admins;
+$("companyOverviewMessage").innerHTML=`
+<p><strong>${companies.length}</strong> registered company records.</p>
+<p><strong>${approved}</strong> approved companies currently have access.</p>
+<p><strong>${pending}</strong> applications are awaiting review.</p>
+<p><strong>${admins}</strong> Company Administrator accounts are registered.</p>
+<p>Use the tabs above to register companies, review applications, manage company status and create administrators.</p>`;
+}catch(error){$("companyOverviewMessage").textContent="Unable to load company information: "+error.message}
+}
+
+async function loadCompanies(){
+try{
+const result=await apiRequest("/api/admin/companies");
+companies=result.companies||[];
+renderCompanies();
+populateAdminCompanySelect();
+const approved=companies.filter(c=>c.approval_status==="approved").length;
+$("statCompanies").textContent=companies.length;
+$("statApproved").textContent=approved;
+$("statAdmins").textContent=companies.reduce((sum,c)=>sum+Number(c.total_admins||0),0);
+}catch(error){
+$("companiesBody").innerHTML=`<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`;
+throw error;
+}
+}
+
+function renderCompanies(){
+const search=($("companySearch").value||"").toLowerCase();
+const rows=companies.filter(c=>(c.company_name+" "+c.contact_email).toLowerCase().includes(search));
+$("companiesBody").innerHTML=rows.length?rows.map(c=>{
+const status=c.approval_status||"unknown";
+const action=status==="suspended"
+?`<button onclick="changeCompanyStatus('${c.company_id}','approved')">Reactivate</button>`
+:status==="approved"
+?`<button class="danger" onclick="changeCompanyStatus('${c.company_id}','suspended')">Suspend</button>`
+:"";
+return `<tr>
+<td><strong>${escapeHTML(c.company_name)}</strong></td>
+<td>${escapeHTML(c.contact_email)}</td>
+<td>${escapeHTML(c.registration_number||"—")}</td>
+<td>${escapeHTML(c.total_users||0)}</td>
+<td>${escapeHTML(c.total_admins||0)}</td>
+<td><span class="company-status ${escapeHTML(status)}">${escapeHTML(status)}</span></td>
+<td><div class="company-row-actions">
+<button onclick="openCompanyAdmins('${c.company_id}')">Administrators</button>${action}
+</div></td></tr>`;
+}).join(""):'<tr><td colspan="7"><div class="company-empty">No companies found.</div></td></tr>';
+}
+$("companySearch").addEventListener("input",renderCompanies);
+
+async function changeCompanyStatus(companyId,status){
+const action=status==="suspended"?"suspend":"reactivate";
+if(!confirm("Are you sure you want to "+action+" this company?"))return;
+try{
+const result=await apiRequest("/api/admin/companies/"+encodeURIComponent(companyId)+"/status",{
+method:"POST",body:JSON.stringify({status})
+});
+alert(result.message||"Company status updated.");
+await loadCompanies();
+}catch(error){alert(error.message)}
+}
+window.changeCompanyStatus=changeCompanyStatus;
+
+let applicationsCache=[];
+async function loadApplications(){
+$("applicationsBody").innerHTML='<tr><td colspan="7">Loading applications...</td></tr>';
+try{
+const result=await apiRequest("/api/admin/applications");
+applicationsCache=result.applications||[];
+const pending=applicationsCache.filter(a=>a.status==="pending").length;
+$("statPending").textContent=pending;
+$("applicationsBody").innerHTML=applicationsCache.length?applicationsCache.map(a=>{
+const status=a.status||"pending";
+const actions=status==="pending"?`
+<button onclick="reviewApplication('${a.application_id}','approve')">Approve</button>
+<button class="danger" onclick="reviewApplication('${a.application_id}','reject')">Reject</button>`:"Reviewed";
+return `<tr>
+<td><strong>${escapeHTML(a.company_name)}</strong></td>
+<td>${escapeHTML(a.contact_name)}</td>
+<td>${escapeHTML(a.contact_email)}</td>
+<td>${escapeHTML(a.contact_phone||"—")}</td>
+<td>${escapeHTML(a.registration_number||"—")}</td>
+<td><span class="company-status ${escapeHTML(status)}">${escapeHTML(status)}</span></td>
+<td><div class="company-row-actions">${actions}</div></td>
+</tr>`;
+}).join(""):'<tr><td colspan="7"><div class="company-empty">No company applications have been received.</div></td></tr>';
+}catch(error){$("applicationsBody").innerHTML=`<tr><td colspan="7">${escapeHTML(error.message)}</td></tr>`}
+}
+
+async function reviewApplication(applicationId,decision){
+const word=decision==="approve"?"approve":"reject";
+if(!confirm("Are you sure you want to "+word+" this application?"))return;
+try{
+const result=await apiRequest("/api/admin/applications/"+encodeURIComponent(applicationId),{
+method:"POST",body:JSON.stringify({decision})
+});
+alert(result.message||"Application reviewed.");
+await loadApplications();
+await loadCompanies();
+}catch(error){alert(error.message)}
+}
+window.reviewApplication=reviewApplication;
+
+/* DIRECT COMPANY REGISTRATION */
+$("registerCompanyForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const button=$("registerCompanyButton");
+button.disabled=true;button.textContent="Registering...";
+$("registerCompanyMessage").innerHTML="";
+try{
+const result=await apiRequest("/api/admin/companies",{
+method:"POST",
+body:JSON.stringify({
+companyName:$("newCompanyName").value.trim(),
+contactEmail:$("newCompanyEmail").value.trim(),
+registrationNumber:$("newCompanyRegistration").value.trim(),
+contactPhone:$("newCompanyPhone").value.trim()
+})
+});
+companyMessage("registerCompanyMessage",result.message||"Company registered successfully.");
+$("registerCompanyForm").reset();
+await loadCompanies();
+}catch(error){companyMessage("registerCompanyMessage",error.message,"error")}
+finally{button.disabled=false;button.textContent="Register company"}
+});
+
+/* ADMINISTRATOR MANAGEMENT */
+function populateAdminCompanySelect(){
+const select=$("adminCompanySelect");
+if(!select)return;
+const previous=select.value;
+select.innerHTML='<option value="">Select a company</option>';
+companies.filter(c=>c.approval_status==="approved").forEach(c=>{
+const option=document.createElement("option");
+option.value=c.company_id;
+option.textContent=c.company_name;
+select.appendChild(option);
+});
+if(companies.some(c=>c.company_id===previous&&c.approval_status==="approved"))select.value=previous;
+}
+
+$("adminCompanySelect").addEventListener("change",()=>{
+selectedAdminCompany=$("adminCompanySelect").value||null;
+$("adminCreateArea").classList.toggle("hidden",!selectedAdminCompany);
+$("adminCompanyDetails").textContent="";
+$("administratorList").innerHTML="";
+if(selectedAdminCompany)loadAdministrators(selectedAdminCompany);
+});
+
+async function openCompanyAdmins(companyId){
+showPage("companies");
+const tab=document.querySelectorAll(".company-tab")[4];
+companyTab("administrators",tab);
+await loadCompanies();
+$("adminCompanySelect").value=companyId;
+selectedAdminCompany=companyId;
+$("adminCreateArea").classList.remove("hidden");
+await loadAdministrators(companyId);
+}
+window.openCompanyAdmins=openCompanyAdmins;
+
+async function loadAdministrators(companyId){
+$("administratorList").innerHTML='<div class="loading">Loading administrators...</div>';
+try{
+const result=await apiRequest("/api/admin/companies/"+encodeURIComponent(companyId)+"/admins");
+$("adminCompanyDetails").innerHTML=`<p><strong>${escapeHTML(result.company.company_name)}</strong></p>`;
+const admins=result.administrators||[];
+$("administratorList").innerHTML=admins.length?`
+<h3>Registered Administrators</h3>
+<div class="company-table-wrap"><table class="company-table">
+<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th></tr></thead>
+<tbody>${admins.map(a=>`<tr>
+<td>${escapeHTML(a.full_name)}</td><td>${escapeHTML(a.email)}</td>
+<td>${escapeHTML(a.role)}</td>
+<td><span class="company-status">${escapeHTML(a.account_status)}</span></td>
+<td>${escapeHTML(a.created_at||"—")}</td>
+</tr>`).join("")}</tbody></table></div>`:'<div class="company-empty">No Company Administrators have been created for this company.</div>';
+}catch(error){$("administratorList").innerHTML=`<div class="company-message error">${escapeHTML(error.message)}</div>`}
+}
+
+$("createAdminForm").addEventListener("submit",async event=>{
+event.preventDefault();
+if(!selectedAdminCompany){companyMessage("createAdminMessage","Select a company first.","error");return}
+const password=$("newAdminPassword").value;
+const confirmation=$("confirmAdminPassword").value;
+if(password!==confirmation){companyMessage("createAdminMessage","The passwords do not match.","error");return}
+if(password.length<12){companyMessage("createAdminMessage","The password must contain at least 12 characters.","error");return}
+
+const button=$("createAdminButton");
+button.disabled=true;button.textContent="Creating account...";
+$("createAdminMessage").innerHTML="";
+try{
+const result=await apiRequest("/api/admin/companies/"+encodeURIComponent(selectedAdminCompany)+"/admins",{
+method:"POST",
+body:JSON.stringify({
+fullName:$("newAdminName").value.trim(),
+email:$("newAdminEmail").value.trim(),
+password
+})
+});
+companyMessage("createAdminMessage",result.message||"Administrator created successfully.");
+$("createAdminForm").reset();
+await loadAdministrators(selectedAdminCompany);
+await loadCompanies();
+}catch(error){companyMessage("createAdminMessage",error.message,"error")}
+finally{button.disabled=false;button.textContent="Create administrator account"}
+});
+
+/* COMPANY ADMIN PASSWORD CHANGE */
+$("changePasswordForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const current=$("currentPassword").value;
+const next=$("newPassword").value;
+const confirmNext=$("confirmNewPassword").value;
+if(next!==confirmNext){companyMessage("passwordMessage","The new passwords do not match.","error");return}
+if(next.length<12){companyMessage("passwordMessage","Your new password must contain at least 12 characters.","error");return}
+if(next===current){companyMessage("passwordMessage","Your new password must be different from your current password.","error");return}
+
+const button=$("changePasswordButton");
+button.disabled=true;button.textContent="Changing password...";
+$("passwordMessage").innerHTML="";
+try{
+const result=await apiRequest("/api/auth/change-password",{
+method:"POST",body:JSON.stringify({currentPassword:current,newPassword:next})
+});
+companyMessage("passwordMessage",result.message||"Password changed successfully.");
+$("changePasswordForm").reset();
+}catch(error){companyMessage("passwordMessage",error.message,"error")}
+finally{button.disabled=false;button.textContent="Change password"}
+});
+
+/* START */
 initialise();
 </script>
 </body>
 </html>
+```
