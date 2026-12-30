@@ -245,9 +245,21 @@ finally{button.disabled=false;button.textContent="Sign in securely";}
 async function logout(){try{await api("/api/auth/logout",{method:"POST",body:"{}"});}catch(e){}sessionStorage.removeItem(SESSION_KEY);token="";
 currentUser=null;showLogin();}
 async function renderPage(){
-const titles={overview:"Overview",applications:"Company Applications",companies:"All Companies","register-company":"Register Company",
-administrators:"Administrators",vehicles:"Vehicle Management","vehicle-add":"Add Vehicle","vehicle-import":"Bulk Import",assignments:"Vehicle
-Assignment",sharing:"Vehicle Sharing",incidents:"Incident Reports",ai:"AI Fleet Assistant",settings:"Account Settings"};
+const titles = {
+  overview: "Overview",
+  applications: "Company Applications",
+  companies: "All Companies",
+  "register-company": "Register Company",
+  administrators: "Administrators",
+  vehicles: "Vehicle Management",
+  "vehicle-add": "Add Vehicle",
+  "vehicle-import": "Bulk Import",
+  assignments: "Vehicle Assignment",
+  sharing: "Vehicle Sharing",
+  incidents: "Incident Reports",
+  ai: "AI Fleet Assistant",
+  settings: "Account Settings"
+};
 document.getElementById("topTitle").textContent=titles[currentPage]||"Cabwyse AI";
 const root=document.getElementById("pageContent");root.innerHTML='<div class="panel">Loading…</div>';
 switch(currentPage){
