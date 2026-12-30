@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Cabwyse AI | Fleet Management</title>
+<style>
+:root{--navy:#10243a;--navy2:#173650;--orange:#f28c28;--bg:#f3f6fa;--ink:#1b2938;--muted:#718096;--line:#e4eaf1;--white:#fff;--green:#168653;--red:#c0392b;--shadow:0 8px 28px rgba(16,36,58,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#0c1d30,#173e59)}.login-card{width:min(430px,100%);background:white;border-radius:18px;padding:34px;box-shadow:var(--shadow)}.login-logo{display:block;width:94px;height:94px;object-fit:contain;margin:0 auto 12px}.login-brand{text-align:center;font-size:25px;font-weight:850;letter-spacing:-.8px;color:var(--navy)}.login-brand span{color:var(--orange)}.access-prompt{text-align:center;margin:20px 0 0;font-size:13px;color:#657487}.access-link{border:0;background:none;padding:0;color:#d97718;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.side-logo{width:42px;height:42px;object-fit:contain;vertical-align:middle;margin-right:9px}.brand{font-size:25px;font-weight:850;letter-spacing:-.8px;color:var(--navy)}.brand span{color:var(--orange)}.sub{color:var(--muted);font-size:13px;margin:7px 0 25px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:700;color:#526274}.field input,.field select,.field textarea{border:1px solid #d8e0e9;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f28c2820}.field textarea{min-height:88px;resize:vertical}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;background:var(--navy);color:white}.btn:hover{filter:brightness(1.12)}.btn.orange{background:var(--orange);color:#172536}.btn.light{background:#edf2f7;color:var(--navy)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.app{display:flex;min-height:100vh}.sidebar{width:255px;background:var(--navy);color:#dce7f1;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:10;overflow:auto}.side-brand{padding:23px 22px 19px;border-bottom:1px solid #ffffff18}.side-brand .brand{color:#fff}.side-brand small{display:block;color:#9fb2c4;font-size:11px;margin-top:6px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8da3b7;padding:20px 22px 8px;font-weight:800}.nav{padding:0 12px}.nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;color:#c7d5e2;padding:11px 12px;border-radius:9px;margin:2px 0;font-size:13px;font-weight:650}.nav button:hover,.nav button.active{background:#ffffff16;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--orange)}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:16px;border-top:1px solid #ffffff18}.user-mini{font-size:12px;line-height:1.5;margin-bottom:12px}.user-mini b{display:block;color:#fff}.main{margin-left:255px;width:calc(100% - 255px);min-width:0}.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.topbar h2{font-size:17px;margin:0}.top-actions{display:flex;align-items:center;gap:12px}.role-pill{background:#fff2e5;color:#9c5512;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800}.content{padding:26px 28px 50px;max-width:1500px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 6px;color:var(--navy)}.page-head p{margin:0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 8px #10243a08}.stat .k{color:var(--muted);font-size:12px;font-weight:700}.stat .v{font-size:28px;font-weight:850;color:var(--navy);margin-top:8px}.stat .hint{font-size:11px;color:var(--muted);margin-top:5px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;margin-bottom:18px;box-shadow:0 2px 8px #10243a06}.panel h3{font-size:15px;margin:0 0 15px;color:var(--navy)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:160px;background:#fff}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#66788a;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:12px 10px}td{border-top:1px solid var(--line);padding:12px 10px;vertical-align:middle}td .muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:30px}.badge{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#edf2f7;color:#516273}.badge.green{background:#e7f6ee;color:#147447}.badge.red{background:#ffeded;color:#b52d25}.badge.orange{background:#fff2e5;color:#a45c14}.actions{display:flex;gap:6px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:14px}.notice{padding:12px 14px;border-radius:9px;background:#edf5fb;color:#31536d;font-size:12px;margin:12px 0}.notice.warn{background:#fff5e8;color:#895414}.notice.error{background:#fff0ef;color:#a32e26}.notice.success{background:#eaf7ef;color:#176c43}.modal-backdrop{position:fixed;inset:0;background:#07152299;display:grid;place-items:center;padding:18px;z-index:50}.modal{background:#fff;border-radius:15px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 60px #0004}.modal.access-modal{width:min(560px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0;color:var(--navy)}.close{border:0;background:#eef2f6;border-radius:8px;padding:6px 10px}.chat-box{height:390px;overflow:auto;background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:12px}.bubble{max-width:85%;padding:11px 13px;border-radius:12px;margin:9px 0;font-size:13px;line-height:1.55;white-space:pre-wrap}.bubble.user{background:var(--navy);color:white;margin-left:auto}.bubble.ai{background:white;border:1px solid var(--line)}.chat-send{display:flex;gap:8px}.chat-send input{flex:1;border:1px solid var(--line);border-radius:9px;padding:11px}.mobile-menu{display:none}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.mobile-menu{display:inline-flex}.topbar{padding:0 15px}.content{padding:20px 14px 40px}.cards{gap:9px}.stat{padding:13px}.stat .v{font-size:23px}.grid2,.grid3{grid-template-columns:1fr}.page-head{flex-direction:column}.top-actions .role-pill{display:none}}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <img class="login-logo" src="cabwyse%20logo.png" alt="Cabwyse logo">
+    <div class="login-brand">CABWYSE<span> AI</span></div>
+    <div class="sub" style="text-align:center">Intelligent Fleet Management Platform</div>
+    <div id="loginMessage"></div>
+    <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+    <button class="btn orange" style="width:100%;margin-top:10px" type="submit">Sign in securely</button>
+    <p style="font-size:11px;color:#8290a0;margin:18px 0 0;text-align:center">Authorised users only</p>
+    <p class="access-prompt">Need a company account? <button class="access-link" type="button" onclick="showAccessApplication()">Apply for Access</button></p>
+  </form>
+</div>
+<div id="appScreen" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand"><div class="brand"><img class="side-logo" src="cabwyse%20logo.png" alt="Cabwyse logo">CABWYSE<span> AI</span></div><small>Fleet intelligence platform</small></div>
+    <div id="navigation"></div>
+    <div class="side-bottom"><div class="user-mini"><b id="sideUser">User</b><span id="sideEmail"></span></div><button class="btn light" style="width:100%" onclick="logout()">Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="btn light mobile-menu" onclick="toggleMenu()">☰</button><h2 id="topTitle">Overview</h2></div>
+      <div class="top-actions"><span id="rolePill" class="role-pill">ROLE</span><span id="topName" style="font-size:12px;font-weight:700"></span></div>
+    </header>
+    <section id="pageContent" class="content"></section>
+  </main>
+</div>
+<div id="modalRoot"></div>
+<script>
+const API = "https://cabwyse-ai-backend.enyigwe-emmanuel.workers.dev";
+const SESSION_KEY = "cabwyse_session_token";
+let token = sessionStorage.getItem(SESSION_KEY) || "";
+let currentUser = null;
+let currentPage = "overview";
+let vehiclesCache = [];
+let companiesCache = [];
+let applicationsCache = [];
+let incidentsCache = [];
+let sharesCache = [];
+
+const SUPER_NAV = [
+  ["overview","▦","Overview","PLATFORM"],
+  ["applications","▤","Company Applications"],
+  ["companies","▣","All Companies"],
+  ["register-company","＋","Register Company"],
+  ["administrators","♙","Administrators"],
+  ["vehicles","▤","Vehicle Management","FLEET"],
+  ["vehicle-add","＋","Add Vehicle"],
+  ["vehicle-import","⇧","Bulk Import"],
+  ["assignments","⇄","Vehicle Assignment"],
+  ["sharing","↗","Vehicle Sharing"],
+  ["incidents","⚠","Incident Reports","OPERATIONS"],
+  ["ai","✦","AI Fleet Assistant"],
+  ["settings","⚙","Account Settings"]
+];
+const COMPANY_NAV = [
+  ["overview","▦","Overview","MY COMPANY"],
+  ["vehicles","▤","Vehicle Directory","FLEET"],
+  ["vehicle-add","＋","Add Vehicle"],
+  ["vehicle-import","⇧","Bulk Import"],
+  ["incidents","⚠","Incident Reports","OPERATIONS"],
+  ["ai","✦","AI Fleet Assistant"],
+  ["settings","⚙","Account Settings"]
+];
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(v){return v?esc(v):'<span class="muted">—</span>';}
+function badge(value){let s=String(value||"unknown").toLowerCase();let c=["approved","active","available","submitted"].includes(s)?"green":["rejected","suspended","inactive","revoked"].includes(s)?"red":["pending","under maintenance","on trip"].includes(s)?"orange":"";return `<span class="badge ${c}">${esc(value||"Unknown")}</span>`;}
+function notice(msg,type=""){return `<div class="notice ${type}">${esc(msg)}</div>`;}
+function setMessage(id,msg,type="error"){const el=document.getElementById(id);if(el)el.innerHTML=notice(msg,type);}
+async function api(path, options={}){
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  if(token)headers.Authorization="Bearer "+token;
+  const res=await fetch(API+path,{...options,headers});
+  let data={};try{data=await res.json();}catch(e){}
+  if(!res.ok)throw new Error(data.error||data.message||`Request failed (${res.status})`);
+  return data;
+}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open");}
+function roleName(role){return role==="super_admin"?"SUPER ADMIN":role==="company_admin"?"COMPANY ADMIN":String(role||"USER").replaceAll("_"," ").toUpperCase();}
+function isSuper(){return currentUser?.role==="super_admin";}
+function navItems(){return isSuper()?SUPER_NAV:COMPANY_NAV;}
+function renderNav(){
+  let html="",last="";
+  navItems().forEach(([id,ico,label,group])=>{
+    if(group&&group!==last){html+=`<div class="nav-label">${esc(group)}</div>`;last=group;}
+    html+=`<div class="nav"><button class="${currentPage===id?"active":""}" onclick="navigate('${id}')"><span class="ico">${ico}</span>${esc(label)}</button></div>`;
+  });
+  document.getElementById("navigation").innerHTML=html;
+}
+function navigate(page){
+  const allowed=navItems().some(x=>x[0]===page);
+  if(!allowed)page="overview";
+  currentPage=page;renderNav();document.getElementById("sidebar").classList.remove("open");
+  renderPage().catch(e=>showError(e.message));
+}
+function showError(msg){document.getElementById("pageContent").innerHTML=notice(msg,"error");}
+function pageHead(title,desc,action=""){return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`;}
+function statCard(label,value,hint=""){return `<div class="stat"><div class="k">${label}</div><div class="v">${value}</div><div class="hint">${hint}</div></div>`;}
+function tableEmpty(cols,msg="No records found."){return `<tr><td class="empty" colspan="${cols}">${msg}</td></tr>`;}
+function openModal(title,body){document.getElementById("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>${title}</h3><button class="close" onclick="closeModal()">✕</button></div>${body}</div></div>`;}
+function closeModal(){document.getElementById("modalRoot").innerHTML="";}
+function showAccessApplication(){
+  openModal("Apply for Company Access", `
+    <div class="access-modal-intro" style="font-size:13px;color:#657487;margin-bottom:14px">Submit your organisation's details. The Cabwyse AI team will review your application before company access is granted.</div>
+    <div id="accessApplicationMessage"></div>
+    <form id="accessApplicationForm" onsubmit="submitAccessApplication(event)">
+      <div class="field"><label>Company name *</label><input name="companyName" required maxlength="180" placeholder="Registered company name"></div>
+      <div class="field"><label>Contact person's full name *</label><input name="contactName" required maxlength="140" placeholder="Full name"></div>
+      <div class="field"><label>Business email address *</label><input name="contactEmail" type="email" required maxlength="180" placeholder="name@company.com"></div>
+      <div class="field"><label>Company registration number (optional)</label><input name="registrationNumber" maxlength="100" placeholder="CAC registration number"></div>
+      <div class="field"><label>Contact phone number (optional)</label><input name="contactPhone" type="tel" maxlength="40" placeholder="Phone number"></div>
+      <div class="form-actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button id="accessSubmitButton" type="submit" class="btn orange">Submit application</button></div>
+    </form>`);
+}
+async function submitAccessApplication(event){
+  event.preventDefault();
+  const form=event.target;
+  const button=document.getElementById("accessSubmitButton");
+  const message=document.getElementById("accessApplicationMessage");
+  const values=formData(form);
+  button.disabled=true;button.textContent="Submitting…";message.innerHTML="";
+  try{
+    const result=await api("/api/companies/apply",{method:"POST",body:JSON.stringify(values)});
+    message.innerHTML=notice(result.message||"Your company access application has been submitted successfully. Our team will review it.","success");
+    form.reset();
+    button.textContent="Application submitted";
+  }catch(error){
+    message.innerHTML=notice(error.message||"Unable to submit your application. Please try again.","error");
+    button.disabled=false;button.textContent="Submit application";
+  }
+}
+function field(label,name,value="",type="text",required=false){return `<div class="field"><label>${label}${required?" *":""}</label><input name="${name}" type="${type}" value="${esc(value)}" ${required?"required":""}></div>`;}
+function selectField(label,name,options,value=""){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o)}" ${o===value?"selected":""}>${esc(o||"Select")}</option>`).join("")}</select></div>`;}
+function textareaField(label,name,value=""){return `<div class="field"><label>${label}</label><textarea name="${name}">${esc(value)}</textarea></div>`;}
+function formData(form){return Object.fromEntries(new FormData(form).entries());}
+async function boot(){
+  if(!token){showLogin();return;}
+  try{const me=await api("/api/auth/me");currentUser=me.user;showApp();}
+  catch(e){sessionStorage.removeItem(SESSION_KEY);token="";showLogin();}
+}
+function showLogin(){document.getElementById("loginScreen").classList.remove("hidden");document.getElementById("appScreen").classList.add("hidden");}
+function showApp(){
+  document.getElementById("loginScreen").classList.add("hidden");document.getElementById("appScreen").classList.remove("hidden");
+  document.getElementById("sideUser").textContent=currentUser.fullName||"User";
+  document.getElementById("sideEmail").textContent=currentUser.email||"";
+  document.getElementById("topName").textContent=currentUser.fullName||"";
+  document.getElementById("rolePill").textContent=roleName(currentUser.role);
+  currentPage="overview";renderNav();renderPage().catch(e=>showError(e.message));
+}
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=document.getElementById("loginMessage");msg.innerHTML="";
+  const button=e.target.querySelector("button");button.disabled=true;button.textContent="Signing in…";
+  try{const result=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:document.getElementById("loginEmail").value,password:document.getElementById("loginPassword").value})});
+    token=result.token;sessionStorage.setItem(SESSION_KEY,token);currentUser=result.user;showApp();
+  }catch(err){msg.innerHTML=notice(err.message,"error");}
+  finally{button.disabled=false;button.textContent="Sign in securely";}
+});
+async function logout(){try{await api("/api/auth/logout",{method:"POST",body:"{}"});}catch(e){}sessionStorage.removeItem(SESSION_KEY);token="";currentUser=null;showLogin();}
+async function renderPage(){
+  const titles={overview:"Overview",applications:"Company Applications",companies:"All Companies","register-company":"Register Company",administrators:"Administrators",vehicles:"Vehicle Management","vehicle-add":"Add Vehicle","vehicle-import":"Bulk Import",assignments:"Vehicle Assignment",sharing:"Vehicle Sharing",incidents:"Incident Reports",ai:"AI Fleet Assistant",settings:"Account Settings"};
+  document.getElementById("topTitle").textContent=titles[currentPage]||"Cabwyse AI";
+  const root=document.getElementById("pageContent");root.innerHTML='<div class="panel">Loading…</div>';
+  switch(currentPage){
+    case "overview":return renderOverview();
+    case "applications":return renderApplications();
+    case "companies":return renderCompanies();
+    case "register-company":return renderRegisterCompany();
+    case "administrators":return renderAdministrators();
+    case "vehicles":return renderVehicles();
+    case "vehicle-add":return renderVehicleForm();
+    case "vehicle-import":return renderImport();
+    case "assignments":return renderAssignments();
+    case "sharing":return renderSharing();
+    case "incidents":return renderIncidents();
+    case "ai":return renderAI();
+    case "settings":return renderSettings();
+    default:return renderOverview();
+  }
+}
+async function loadVehicles(){const d=await api("/api/vehicles?limit=100");vehiclesCache=d.vehicles||[];return vehiclesCache;}
+async function loadCompanies(){const d=await api("/api/admin/companies");companiesCache=d.companies||[];return companiesCache;}
+async function renderOverview(){
+  const root=document.getElementById("pageContent");
+  const jobs=[loadVehicles(),api("/api/incidents?limit=100")];
+  if(isSuper())jobs.push(loadCompanies(),api("/api/admin/applications"));
+  const results=await Promise.all(jobs);const vs=results[0],inc=results[1].incidents||[];
+  incidentsCache=inc;
+  let html=pageHead("Welcome, "+esc(currentUser.fullName||"User"),isSuper()?"Platform-wide fleet and company activity.":"Your company fleet and operational activity.");
+  html+='<div class="cards">'+statCard("Accessible vehicles",vs.length,"Vehicles visible to your role")+statCard("Incident reports",inc.length,"Reports in the latest 100 records");
+  if(isSuper()){const cs=results[2],apps=results[3].applications||[];companiesCache=cs.companies||[];applicationsCache=apps;html+=statCard("Companies",companiesCache.length,"Registered companies")+statCard("Pending applications",apps.filter(x=>x.status==="pending").length,"Awaiting review");}
+  else{html+=statCard("Available vehicles",vs.filter(v=>v.vehicle_status==="Available").length,"Currently marked available")+statCard("Vehicles on trip",vs.filter(v=>v.vehicle_status==="On Trip").length,"Currently marked on trip");}
+  html+='</div><div class="panel"><h3>Fleet snapshot</h3><div class="table-wrap"><table><thead><tr><th>Registration</th><th>Cab No.</th><th>Make / Model</th><th>Fuel</th><th>Status</th>';
+  if(isSuper())html+='<th>Owner company</th>';html+='</tr></thead><tbody>';
+  html+=vs.slice(0,8).map(v=>`<tr><td><b>${fmt(v.truck_no)}</b></td><td>${fmt(v.cab_no)}</td><td>${fmt([v.vehicle_make,v.vehicle_model].filter(Boolean).join(" "))}</td><td>${fmt(v.fuel_type)}</td><td>${badge(v.vehicle_status)}</td>${isSuper()?`<td>${fmt(v.owner_company_name)}</td>`:""}</tr>`).join("")||tableEmpty(isSuper()?6:5);
+  html+='</tbody></table></div></div>';
+  html+='<div class="panel"><h3>Recent incident reports</h3><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Vehicle</th><th>Category</th><th>Status</th>';
+  if(isSuper())html+='<th>Company</th>';html+='</tr></thead><tbody>'+inc.slice(0,6).map(r=>`<tr><td><b>${fmt(r.reference_no)}</b></td><td>${fmt(r.incident_date)}</td><td>${fmt(r.vehicle_registration)}</td><td>${fmt(r.category)}</td><td>${badge(r.status)}</td>${isSuper()?`<td>${fmt(r.company_name)}</td>`:""}</tr>`).join("")||tableEmpty(isSuper()?6:5)+'</tbody></table></div></div>';
+  root.innerHTML=html;
+}
+async function renderApplications(){
+  const d=await api("/api/admin/applications");applicationsCache=d.applications||[];
+  document.getElementById("pageContent").innerHTML=pageHead("Company Applications","Review requests submitted by organisations.")+`<div class="panel"><div class="toolbar"><input id="appSearch" placeholder="Search company or contact…" oninput="filterTable('applicationsTable',this.value)"></div><div class="table-wrap"><table id="applicationsTable"><thead><tr><th>Company</th><th>Registration</th><th>Contact</th><th>Email / Phone</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody>${applicationsCache.map(a=>`<tr><td><b>${fmt(a.company_name)}</b></td><td>${fmt(a.registration_number)}</td><td>${fmt(a.contact_name)}</td><td>${fmt(a.contact_email)}<br>${fmt(a.contact_phone)}</td><td>${fmt(a.created_at)}</td><td>${badge(a.status)}</td><td>${a.status==="pending"?`<div class="actions"><button class="btn small orange" onclick="reviewApplication('${a.application_id}','approve')">Approve</button><button class="btn small danger" onclick="reviewApplication('${a.application_id}','reject')">Reject</button></div>`:"—"}</td></tr>`).join("")||tableEmpty(7)}</tbody></table></div></div>`;
+}
+function filterTable(id,q){const query=q.toLowerCase();document.querySelectorAll(`#${id} tbody tr`).forEach(tr=>tr.style.display=tr.innerText.toLowerCase().includes(query)?"":"none");}
+async function reviewApplication(id,decision){if(!confirm(`Are you sure you want to ${decision} this company application?`))return;try{const d=await api("/api/admin/applications/"+encodeURIComponent(id),{method:"POST",body:JSON.stringify({decision})});alert(d.message);renderApplications();}catch(e){alert(e.message);}}
+async function renderCompanies(){
+  await loadCompanies();const rows=companiesCache;
+  document.getElementById("pageContent").innerHTML=pageHead("All Companies","View, activate and suspend registered organisations.",`<button class="btn orange" onclick="navigate('register-company')">＋ Register company</button>`)+`<div class="panel"><div class="toolbar"><input placeholder="Search companies…" oninput="filterTable('companiesTable',this.value)"></div><div class="table-wrap"><table id="companiesTable"><thead><tr><th>Company</th><th>Registration</th><th>Contact</th><th>Users</th><th>Admins</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows.map(c=>`<tr><td><b>${fmt(c.company_name)}</b></td><td>${fmt(c.registration_number)}</td><td>${fmt(c.contact_email)}<br>${fmt(c.contact_phone)}</td><td>${c.total_users||0}</td><td>${c.total_admins||0}</td><td>${badge(c.approval_status)}</td><td><div class="actions"><button class="btn small light" onclick="showCompanyAdmins('${c.company_id}')">Admins</button>${c.approval_status==="suspended"?`<button class="btn small orange" onclick="changeCompanyStatus('${c.company_id}','approved')">Reactivate</button>`:`<button class="btn small danger" onclick="changeCompanyStatus('${c.company_id}','suspended')">Suspend</button>`}</div></td></tr>`).join("")||tableEmpty(7)}</tbody></table></div></div>`;
+}
+async function changeCompanyStatus(id,status){if(!confirm(`Change company status to ${status}?`))return;try{const d=await api(`/api/admin/companies/${encodeURIComponent(id)}/status`,{method:"POST",body:JSON.stringify({status})});alert(d.message);renderCompanies();}catch(e){alert(e.message);}}
+async function renderRegisterCompany(){
+  document.getElementById("pageContent").innerHTML=pageHead("Register Company","Create an approved company directly on the platform.")+`<div class="panel"><form id="companyForm"><div class="grid2">${field("Company name","companyName","", "text",true)}${field("Contact email","contactEmail","", "email",true)}${field("Registration number","registrationNumber")}${field("Contact phone","contactPhone")}</div><div id="companyFormMsg"></div><div class="form-actions"><button class="btn orange">Create company</button></div></form></div>`;
+  document.getElementById("companyForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/admin/companies",{method:"POST",body:JSON.stringify(formData(e.target))});setMessage("companyFormMsg",d.message,"success");e.target.reset();}catch(err){setMessage("companyFormMsg",err.message);}};
+}
+async function renderAdministrators(){
+  await loadCompanies();
+  document.getElementById("pageContent").innerHTML=pageHead("Company Administrators","Create and manage Company Admin accounts. Initial passwords are set by Super Admin.")+`<div class="panel"><div class="field"><label>Select company</label><select id="adminCompany" onchange="loadAdminsForSelected()"><option value="">Choose a company</option>${companiesCache.map(c=>`<option value="${c.company_id}">${esc(c.company_name)} (${esc(c.approval_status)})</option>`).join("")}</select></div><div id="adminArea"><div class="empty">Select a company to view its administrators.</div></div></div>`;
+}
+async function loadAdminsForSelected(){
+  const id=document.getElementById("adminCompany").value,area=document.getElementById("adminArea");if(!id){area.innerHTML="";return;}
+  try{const d=await api(`/api/admin/companies/${encodeURIComponent(id)}/admins`);area.innerHTML=`<h3>${esc(d.company.company_name)} — Administrators</h3><div class="toolbar"><button class="btn orange" onclick="openCreateAdmin('${id}')">＋ Create administrator</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th></tr></thead><tbody>${(d.administrators||[]).map(a=>`<tr><td>${fmt(a.full_name)}</td><td>${fmt(a.email)}</td><td>${badge(a.role)}</td><td>${badge(a.account_status)}</td><td>${fmt(a.created_at)}</td></tr>`).join("")||tableEmpty(5)}</tbody></table></div>`;}catch(e){area.innerHTML=notice(e.message,"error");}
+}
+function openCreateAdmin(companyId){openModal("Create Company Administrator",`<form id="createAdminForm">${field("Full name","fullName","","text",true)}${field("Email address","email","","email",true)}${field("Initial password (minimum 12 characters)","password","","password",true)}<div class="notice warn">The Company Admin can change this password later. The existing Super Admin account is not affected.</div><div id="createAdminMsg"></div><div class="form-actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn orange">Create account</button></div></form>`);document.getElementById("createAdminForm").onsubmit=async e=>{e.preventDefault();try{const d=await api(`/api/admin/companies/${encodeURIComponent(companyId)}/admins`,{method:"POST",body:JSON.stringify(formData(e.target))});setMessage("createAdminMsg",d.message,"success");e.target.reset();}catch(err){setMessage("createAdminMsg",err.message);}};}
+async function renderVehicles(){
+  await loadVehicles();const cols=isSuper()?["Registration","Cab","Chassis","Make / Model","Year","Type","Fuel","Status","Owner company","Access","Actions"]:["Registration","Cab","Chassis","Make / Model","Year","Type","Fuel","Status","Access","Actions"];
+  let rows=vehiclesCache.map(v=>`<tr><td><b>${fmt(v.truck_no)}</b></td><td>${fmt(v.cab_no)}</td><td>${fmt(v.chassis)}</td><td>${fmt([v.vehicle_make,v.vehicle_model].filter(Boolean).join(" "))}</td><td>${fmt(v.vehicle_year)}</td><td>${fmt(v.vehicle_type)}</td><td>${fmt(v.fuel_type)}</td><td>${badge(v.vehicle_status)}</td>${isSuper()?`<td>${fmt(v.owner_company_name)}</td>`:""}<td>${v.is_shared?badge(v.share_permission_level):badge("Owned")}</td><td><div class="actions">${!v.is_shared?`<button class="btn small light" onclick="editVehicle('${v.vehicle_id}')">Edit</button>`:""}${isSuper()?`<button class="btn small light" onclick="openAssign('${v.vehicle_id}')">Assign</button>`:""}</div></td></tr>`).join("");
+  document.getElementById("pageContent").innerHTML=pageHead("Vehicle Management",isSuper()?"Platform-wide vehicle register.":"Your company's vehicles and authorised shared vehicles.",`<button class="btn orange" onclick="navigate('vehicle-add')">＋ Add vehicle</button>`)+`<div class="panel"><div class="toolbar"><input placeholder="Search registration, cab, chassis, driver…" oninput="filterTable('vehiclesTable',this.value)"><select id="vehicleStatusFilter" onchange="filterVehicleStatus(this.value)"><option value="">All statuses</option><option>Available</option><option>On Trip</option><option>Under Maintenance</option><option>Inactive</option></select><button class="btn light" onclick="renderVehicles()">Refresh</button></div><div class="table-wrap"><table id="vehiclesTable"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows||tableEmpty(cols.length)}</tbody></table></div></div>`;
+}
+function filterVehicleStatus(s){document.querySelectorAll("#vehiclesTable tbody tr").forEach(tr=>tr.style.display=!s||tr.children[7]?.innerText===s?"":"none");}
+const VEHICLE_FIELDS=[["Registration number","truck_no",true],["Cab number","cab_no"],["Chassis number","chassis"],["Vehicle make","vehicle_make"],["Vehicle model","vehicle_model"],["Vehicle year","vehicle_year"],["Vehicle type","vehicle_type"],["Fuel type","fuel_type"],["Driver name","driver_name"],["Driver ID","driver_id"],["Fleet","fleet"],["Driver phone","driver_phone"],["Truck assignment","truck_assignment"],["Fleet officer","fleet_officer"],["Fleet manager","fleet_manager"]];
+function vehicleFormMarkup(v={},editing=false){
+  let fields=VEHICLE_FIELDS.map(([label,name,req])=>field(label,name,v[name]??"",name==="vehicle_year"?"number":"text",!!req)).join("");
+  fields=fields.replace(field("Fuel type","fuel_type",v.fuel_type||""),selectField("Fuel type","fuel_type",["","Diesel","CNG","Petrol","Electric"],v.fuel_type||""));
+  fields=fields.replace(field("Vehicle type","vehicle_type",v.vehicle_type||""),selectField("Vehicle type","vehicle_type",["","Truck","Trailer","Tanker","Van","Bus","Pickup","Other"],v.vehicle_type||""));
+  fields+=selectField("Vehicle status","vehicle_status",["Available","On Trip","Under Maintenance","Inactive"],v.vehicle_status||"Available");
+  if(isSuper()&&!editing)fields+=`<div class="field"><label>Owning company *</label><select name="companyId" required><option value="">Select company</option>${companiesCache.filter(c=>c.approval_status==="approved").map(c=>`<option value="${c.company_id}">${esc(c.company_name)}</option>`).join("")}</select></div>`;
+  return `<div class="grid2">${fields}</div>`;
+}
+async function renderVehicleForm(){
+  if(isSuper())await loadCompanies();
+  document.getElementById("pageContent").innerHTML=pageHead("Add Vehicle","Register a vehicle. Company Admins can add vehicles only to their own company.")+`<div class="panel"><form id="vehicleForm">${vehicleFormMarkup()}<div id="vehicleMsg"></div><div class="form-actions"><button class="btn orange">Save vehicle</button></div></form></div>`;
+  document.getElementById("vehicleForm").onsubmit=async e=>{e.preventDefault();const data=formData(e.target);if(!data.vehicle_year)data.vehicle_year=null;try{const d=await api("/api/vehicles",{method:"POST",body:JSON.stringify(data)});setMessage("vehicleMsg",d.message,"success");e.target.reset();}catch(err){setMessage("vehicleMsg",err.message);}};
+}
+async function editVehicle(id){const v=vehiclesCache.find(x=>x.vehicle_id===id);if(!v)return;openModal("Edit Vehicle",`<form id="editVehicleForm">${vehicleFormMarkup(v,true)}<div id="editVehicleMsg"></div><div class="form-actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn orange">Save changes</button></div></form>`);document.getElementById("editVehicleForm").onsubmit=async e=>{e.preventDefault();const data=formData(e.target);if(!data.vehicle_year)data.vehicle_year=null;try{const d=await api(`/api/vehicles/${encodeURIComponent(id)}/update`,{method:"POST",body:JSON.stringify(data)});setMessage("editVehicleMsg",d.message,"success");await loadVehicles();setTimeout(()=>{closeModal();renderVehicles();},700);}catch(err){setMessage("editVehicleMsg",err.message);}};}
+async function renderImport(){
+  if(isSuper())await loadCompanies();
+  document.getElementById("pageContent").innerHTML=pageHead("Bulk Import Vehicles","Upload a CSV file with vehicle records. Maximum 500 rows per import.")+`<div class="panel"><div class="notice">CSV headings supported: truck_no, cab_no, chassis, vehicle_make, vehicle_model, vehicle_year, vehicle_type, fuel_type, vehicle_status, driver_name, driver_id, fleet, driver_phone, truck_assignment, fleet_officer, fleet_manager.</div>${isSuper()?`<div class="field"><label>Owning company</label><select id="importCompany"><option value="">Select company</option>${companiesCache.filter(c=>c.approval_status==="approved").map(c=>`<option value="${c.company_id}">${esc(c.company_name)}</option>`).join("")}</select></div>`:""}<div class="field"><label>Select CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv"></div><div id="importMsg"></div><div class="form-actions"><button class="btn orange" onclick="importCSV()">Import vehicles</button></div></div><div id="importResults"></div>`;
+}
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());if(lines.length<2)return[];const parseLine=line=>{let out=[],cur="",quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){cur+='"';i++;}else if(ch==='"')quoted=!quoted;else if(ch===","&&!quoted){out.push(cur.trim());cur="";}else cur+=ch;}out.push(cur.trim());return out;};const heads=parseLine(lines[0]).map(x=>x.trim());return lines.slice(1).map(line=>{const vals=parseLine(line),obj={};heads.forEach((h,i)=>obj[h]=vals[i]??"");return obj;});}
+async function importCSV(){const file=document.getElementById("csvFile").files[0];if(!file){setMessage("importMsg","Choose a CSV file.");return;}try{const rows=parseCSV(await file.text());if(isSuper()&&!document.getElementById("importCompany").value)throw new Error("Select the owning company.");const payload={vehicles:rows};if(isSuper())payload.companyId=document.getElementById("importCompany").value;const d=await api("/api/vehicles/import",{method:"POST",body:JSON.stringify(payload)});setMessage("importMsg",d.message,"success");document.getElementById("importResults").innerHTML=`<div class="cards">${statCard("Submitted",d.totalSubmitted)}${statCard("Imported",d.importedCount)}${statCard("Rejected",d.rejectedCount)}</div><div class="panel"><h3>Rejected rows</h3><div class="table-wrap"><table><thead><tr><th>Row</th><th>Registration</th><th>Reason</th></tr></thead><tbody>${(d.rejected||[]).map(r=>`<tr><td>${r.row}</td><td>${fmt(r.registration)}</td><td>${fmt(r.reason)}</td></tr>`).join("")||tableEmpty(3,"All submitted rows were imported.")}</tbody></table></div></div>`;}catch(e){setMessage("importMsg",e.message);}}
+async function renderAssignments(){
+  await Promise.all([loadVehicles(),loadCompanies()]);
+  document.getElementById("pageContent").innerHTML=pageHead("Vehicle Assignment","Assign or reassign ownership of a vehicle to an approved company.")+`<div class="panel"><div class="notice warn">Reassigning a vehicle automatically revokes its existing active sharing permissions.</div><div class="table-wrap"><table><thead><tr><th>Registration</th><th>Cab</th><th>Current owner</th><th>Assign to</th><th>Action</th></tr></thead><tbody>${vehiclesCache.map(v=>`<tr><td><b>${fmt(v.truck_no)}</b></td><td>${fmt(v.cab_no)}</td><td>${fmt(v.owner_company_name)}</td><td><select id="assign-${v.vehicle_id}"><option value="">Select company</option>${companiesCache.filter(c=>c.approval_status==="approved").map(c=>`<option value="${c.company_id}" ${c.company_id===v.owner_company_id?"selected":""}>${esc(c.company_name)}</option>`).join("")}</select></td><td><button class="btn small orange" onclick="assignVehicle('${v.vehicle_id}')">Assign</button></td></tr>`).join("")||tableEmpty(5)}</tbody></table></div></div>`;
+}
+function openAssign(id){navigate("assignments");}
+async function assignVehicle(id){const companyId=document.getElementById("assign-"+id)?.value;if(!companyId){alert("Select a company.");return;}if(!confirm("Reassign this vehicle? Existing shares will be revoked."))return;try{const d=await api(`/api/admin/vehicles/${encodeURIComponent(id)}/assign`,{method:"POST",body:JSON.stringify({companyId})});alert(d.message);renderAssignments();}catch(e){alert(e.message);}}
+async function renderSharing(){
+  const [vs,cs,sh]=await Promise.all([loadVehicles(),loadCompanies(),api("/api/admin/shares")]);sharesCache=sh.shares||[];
+  document.getElementById("pageContent").innerHTML=pageHead("Vehicle Sharing","Authorise another company to view or operationally use a vehicle.")+`<div class="panel"><h3>Create or update sharing permission</h3><form id="shareForm"><div class="grid2"><div class="field"><label>Vehicle</label><select name="vehicleId" required><option value="">Select vehicle</option>${vs.map(v=>`<option value="${v.vehicle_id}">${esc(v.truck_no)} — ${esc(v.owner_company_name||"")}</option>`).join("")}</select></div><div class="field"><label>Recipient company</label><select name="recipientCompanyId" required><option value="">Select company</option>${cs.filter(c=>c.approval_status==="approved").map(c=>`<option value="${c.company_id}">${esc(c.company_name)}</option>`).join("")}</select></div>${selectField("Permission level","permissionLevel",["view_only","operational"],"view_only")}${field("Expiry date (optional)","expiryDate","","date")}</div><div id="shareMsg"></div><div class="form-actions"><button class="btn orange">Authorise sharing</button></div></form></div><div class="panel"><h3>Sharing records</h3><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Owner</th><th>Recipient</th><th>Permission</th><th>Expiry</th><th>Status</th><th>Approved by</th><th>Action</th></tr></thead><tbody>${sharesCache.map(s=>`<tr><td><b>${fmt(s.truck_no)}</b> / ${fmt(s.cab_no)}</td><td>${fmt(s.owner_company_name)}</td><td>${fmt(s.recipient_company_name)}</td><td>${badge(s.permission_level)}</td><td>${fmt(s.expiry_date)}</td><td>${badge(s.status)}</td><td>${fmt(s.approved_by_name)}</td><td>${s.status==="active"?`<button class="btn small danger" onclick="revokeShare('${s.share_id}')">Revoke</button>`:"—"}</td></tr>`).join("")||tableEmpty(8)}</tbody></table></div></div>`;
+  document.getElementById("shareForm").onsubmit=async e=>{e.preventDefault();const data=formData(e.target);if(!data.expiryDate)delete data.expiryDate;else data.expiryDate=new Date(data.expiryDate+"T23:59:59").toISOString();try{const d=await api("/api/admin/shares",{method:"POST",body:JSON.stringify(data)});setMessage("shareMsg",d.message,"success");renderSharing();}catch(err){setMessage("shareMsg",err.message);}};
+}
+async function revokeShare(id){if(!confirm("Revoke this vehicle sharing permission?"))return;try{const d=await api(`/api/admin/shares/${encodeURIComponent(id)}/revoke`,{method:"POST",body:"{}"});alert(d.message);renderSharing();}catch(e){alert(e.message);}}
+async function renderIncidents(){
+  await loadVehicles();
+  const d=await api("/api/incidents?limit=100");incidentsCache=d.incidents||[];
+  document.getElementById("pageContent").innerHTML=pageHead("Incident Reports","Review submitted fleet incidents. Company Admins see reports belonging to their company.")+`<div class="panel"><div class="toolbar"><input placeholder="Search reference, vehicle, location…" oninput="filterTable('incidentsTable',this.value)"><button class="btn light" onclick="openIncidentForm()">＋ New incident report</button></div><div class="table-wrap"><table id="incidentsTable"><thead><tr><th>Reference</th><th>Date / Time</th><th>Vehicle</th><th>Category</th><th>Location</th><th>Company</th><th>Submitted by</th><th>Status</th><th>View</th></tr></thead><tbody>${incidentsCache.map(r=>`<tr><td><b>${fmt(r.reference_no)}</b></td><td>${fmt(r.incident_date)}<br>${fmt(r.incident_time)}</td><td>${fmt(r.vehicle_registration)}</td><td>${fmt(r.category)}</td><td>${fmt(r.location)}</td><td>${fmt(r.company_name)}</td><td>${fmt(r.submitted_by_name)}</td><td>${badge(r.status)}</td><td><button class="btn small light" onclick="viewIncident('${r.report_id}')">Details</button></td></tr>`).join("")||tableEmpty(9)}</tbody></table></div></div>`;
+}
+async function openIncidentForm(){
+  await loadVehicles();
+  const vehicleOptions=vehiclesCache.length?vehiclesCache.map(v=>`<option value="${v.vehicle_id}">${esc(v.truck_no)} — ${esc(v.cab_no||"")}${v.is_shared?" (shared: "+esc(v.share_permission_level)+")":""}</option>`).join(""):"";
+  openModal("Submit Incident Report",`<form id="incidentForm"><div class="grid2">${field("Incident date","incidentDate",new Date().toISOString().slice(0,10),"date",true)}${field("Incident time","incidentTime","","time")}${field("Location","location","","text",true)}${selectField("Incident category","category",["","Road Traffic Accident","Vehicle Breakdown","Fire","Near Miss","Theft / Vandalism","Cargo Damage","Injury","Other"])}<div class="field"><label>Vehicle (optional)</label><select name="vehicleId"><option value="">Select vehicle</option>${vehicleOptions}</select></div>${field("Vehicle registration (if not listed)","vehicleRegistration")}${field("Driver name","driverName")}${field("Driver ID","driverId")}${field("Fleet","fleet")}${field("Cab number","cabNumber")}</div>${textareaField("Incident description","description")}<div class="grid2">${textareaField("Injuries","injuries")}${textareaField("Vehicle damage","vehicleDamage")}${textareaField("Immediate actions taken","immediateActions")}${textareaField("Witnesses","witnesses")}</div><div id="incidentFormMsg"></div><div class="form-actions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn orange">Submit report</button></div></form>`);
+  document.getElementById("incidentForm").onsubmit=async e=>{e.preventDefault();const data=formData(e.target);if(!data.vehicleId)delete data.vehicleId;try{const d=await api("/api/incidents",{method:"POST",body:JSON.stringify(data)});setMessage("incidentFormMsg",`${d.message} Reference: ${d.report.referenceNo}. Email notification: ${d.emailNotification}.`,"success");e.target.reset();}catch(err){setMessage("incidentFormMsg",err.message);}};
+}
+function viewIncident(id){const r=incidentsCache.find(x=>x.report_id===id);if(!r)return;openModal("Incident "+esc(r.reference_no),`<div class="grid2"><p><b>Date / time</b><br>${fmt(r.incident_date)} ${fmt(r.incident_time)}</p><p><b>Location</b><br>${fmt(r.location)}</p><p><b>Vehicle</b><br>${fmt(r.vehicle_registration)}</p><p><b>Category</b><br>${fmt(r.category)}</p><p><b>Driver</b><br>${fmt(r.driver_name)} / ${fmt(r.driver_id)}</p><p><b>Fleet / Cab</b><br>${fmt(r.fleet)} / ${fmt(r.cab_number)}</p><p><b>Injuries</b><br>${fmt(r.injuries)}</p><p><b>Vehicle damage</b><br>${fmt(r.vehicle_damage)}</p></div><div class="panel"><b>Description</b><p>${esc(r.description||"—")}</p><b>Immediate actions</b><p>${esc(r.immediate_actions||"—")}</p><b>Witnesses</b><p>${esc(r.witnesses||"—")}</p></div><p>Status: ${badge(r.status)}</p>`);}
+async function renderAI(){
+  document.getElementById("pageContent").innerHTML=pageHead("AI Fleet Assistant","Ask Cabwyse AI about accessible vehicles, fleet operations, breakdowns and incident response.")+`<div class="panel"><div id="chatBox" class="chat-box"><div class="bubble ai">Hello ${esc(currentUser.fullName||"")}. I am Cabwyse AI. Ask me about a vehicle using its registration, cab number or chassis number, or request fleet safety guidance.</div></div><form id="chatForm" class="chat-send"><input id="chatInput" placeholder="Ask about a vehicle or fleet operation…" maxlength="2000" required><button class="btn orange">Send</button></form></div>`;
+  document.getElementById("chatForm").onsubmit=async e=>{e.preventDefault();const input=document.getElementById("chatInput"),box=document.getElementById("chatBox"),message=input.value.trim();if(!message)return;appendBubble("user",message);input.value="";const wait=appendBubble("ai","Thinking…");try{const d=await api("/api/chat",{method:"POST",body:JSON.stringify({message})});wait.textContent=d.reply||"No response received.";}catch(err){wait.textContent=err.message;}box.scrollTop=box.scrollHeight;};
+}
+function appendBubble(type,text){const box=document.getElementById("chatBox"),el=document.createElement("div");el.className="bubble "+type;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;return el;}
+function renderSettings(){
+  const canChange=currentUser.role==="company_admin";
+  document.getElementById("pageContent").innerHTML=pageHead("Account Settings","Your Cabwyse AI account details and security.")+`<div class="panel"><h3>Profile</h3><div class="grid2"><p><b>Full name</b><br>${fmt(currentUser.fullName)}</p><p><b>Email</b><br>${fmt(currentUser.email)}</p><p><b>Role</b><br>${badge(roleName(currentUser.role))}</p><p><b>Company ID</b><br>${fmt(currentUser.companyId)}</p></div></div>${canChange?`<div class="panel"><h3>Change password</h3><form id="passwordForm"><div class="grid2">${field("Current password","currentPassword","","password",true)}${field("New password (minimum 12 characters)","newPassword","","password",true)}</div><div id="passwordMsg"></div><div class="form-actions"><button class="btn orange">Update password</button></div></form></div>`:`<div class="panel">${notice("Password changes for this account are not currently exposed by the backend. Super Admin account credentials remain unchanged. Contact the platform administrator if a password reset is required.")}</div>`}`;
+  if(canChange)document.getElementById("passwordForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/auth/change-password",{method:"POST",body:JSON.stringify(formData(e.target))});setMessage("passwordMsg",d.message,"success");e.target.reset();}catch(err){setMessage("passwordMsg",err.message);}};
+}
+async function showCompanyAdmins(id){navigate("administrators");setTimeout(()=>{const s=document.getElementById("adminCompany");if(s){s.value=id;loadAdminsForSelected();}},100);}
+boot();
+</script>
+</body>
+</html>
